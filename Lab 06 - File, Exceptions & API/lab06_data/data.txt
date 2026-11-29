@@ -1,0 +1,4 @@
+Karachi 17
+Lahore 13
+Islamabad 2
+Faisalabad 3

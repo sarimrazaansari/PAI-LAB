@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 06 Study Sheet — File Handling, Exceptions and Web APIs</title>
+<style>
+:root{
+  --bg:#090d14;--surface:#101722;--surface2:#151f2c;--surface3:#0d131d;--text:#e9eef7;--muted:#9aa9bc;
+  --border:#26364a;--blue:#61b5ff;--cyan:#73e6df;--gold:#f3ca72;--red:#ff7d86;--green:#79e59d;--violet:#c2a4ff;
+  --shadow:0 14px 40px rgba(0,0,0,.28);--radius:16px;--sidebar:292px
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:linear-gradient(180deg,#090d14 0%,#0b1019 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.62}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline} code,pre,kbd{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);padding:24px 18px;border-right:1px solid var(--border);background:rgba(9,13,20,.96);backdrop-filter:blur(12px);overflow:auto;z-index:10}
+.brand{padding:6px 8px 18px;border-bottom:1px solid var(--border);margin-bottom:14px}.brand .lab{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:800}.brand h1{font-size:1.17rem;line-height:1.28;margin:8px 0 6px}.brand p{font-size:.82rem;color:var(--muted);margin:0}
+.search{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);outline:none;margin:10px 0 14px}.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(97,181,255,.12)}
+.nav-label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:16px 10px 8px}.nav a{display:block;padding:8px 10px;border-radius:8px;color:#c7d2df;font-size:.87rem;margin:2px 0}.nav a:hover,.nav a.active{background:#152235;color:#fff;text-decoration:none}.nav a.cheat{color:var(--gold);font-weight:800}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.side-actions button{border:1px solid var(--border);background:var(--surface2);color:var(--text);padding:9px;border-radius:9px;cursor:pointer}.side-actions button:hover{border-color:var(--blue)}
+.main{margin-left:var(--sidebar);padding:38px 44px 80px;max-width:1500px}.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#10243a 0%,#132031 46%,#18172c 100%);border:1px solid #29435f;border-radius:24px;padding:38px 38px 30px;box-shadow:var(--shadow);margin-bottom:28px}.hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:-110px;top:-130px;background:radial-gradient(circle,rgba(115,230,223,.22),rgba(115,230,223,0) 68%)}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.76rem}.hero h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.05;margin:8px 0 13px;max-width:900px}.hero p{max-width:860px;color:#c4d0de;font-size:1.03rem}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badge{padding:6px 10px;border-radius:999px;background:#0f1a28;border:1px solid #33516f;color:#dfeaf7;font-size:.78rem}.badge.gold{border-color:#6f5a2c;color:#ffe0a1}.badge.green{border-color:#285d3b;color:#aef2c1}
+.section{scroll-margin-top:24px;margin:28px 0;padding:28px;background:rgba(16,23,34,.86);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.12)}.section.hidden-by-search{display:none}.section h2{font-size:1.72rem;margin:0 0 8px}.section h3{margin:25px 0 9px;font-size:1.16rem;color:#f3f6fb}.section p{color:#ccd6e1}.kicker{color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.lead{font-size:1.02rem;color:#d8e1ec!important}.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mini{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:15px}.mini h4{margin:0 0 6px;color:#fff}.mini p,.mini li{font-size:.92rem;color:#b9c5d3}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px;margin:14px 0}table{width:100%;border-collapse:collapse;background:#0e1520;font-size:.92rem}th,td{padding:11px 13px;border-bottom:1px solid #213146;vertical-align:top;text-align:left}th{background:#142034;color:#f4f7fb;position:sticky;top:0}tr:last-child td{border-bottom:0}td code{color:#b9e6ff}
+.code-card{background:#070b11;border:1px solid #26384e;border-radius:12px;overflow:hidden;margin:14px 0}.code-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#111b28;border-bottom:1px solid #26384e;color:#b9c7d8;font-size:.78rem;font-weight:700}.copy-btn{border:1px solid #38516e;background:#17283a;color:#d9e5f3;border-radius:7px;padding:5px 9px;cursor:pointer}.copy-btn:hover{border-color:var(--cyan)}pre{margin:0;padding:16px;overflow:auto;font-size:.86rem;line-height:1.56;tab-size:4}pre code{color:#d6e3ef}
+.callout{border-left:4px solid var(--blue);background:#0f1c2a;padding:13px 15px;border-radius:8px;margin:14px 0}.callout strong{display:block;margin-bottom:3px}.callout.warn{border-left-color:var(--gold);background:#201b10}.callout.danger{border-left-color:var(--red);background:#241216}.callout.good{border-left-color:var(--green);background:#0f2017}.callout.exam{border-left-color:var(--violet);background:#18142a}
+ul,ol{padding-left:22px}li{margin:5px 0}.formula{display:inline-block;padding:3px 7px;background:#0a111b;border:1px solid #253750;border-radius:6px;color:#bce9ff}
+.practice{border:1px dashed #49627f;background:#0c1420;border-radius:12px;padding:15px;margin-top:15px}.practice strong{color:var(--cyan)}
+.task{background:#0e1723;border:1px solid #273b52;border-radius:12px;padding:17px;margin:12px 0}.task h4{margin:0 0 7px;color:#fff}.task .tags{font-size:.76rem;color:var(--gold);font-weight:700}.task p,.task li{color:#bfccd9}
+.status{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:3px 8px;border-radius:999px;font-size:.8rem;font-weight:800}.s2{background:#13321f;color:#93efad}.s3{background:#26301a;color:#d4ed93}.s4{background:#382011;color:#ffc68b}.s5{background:#39141a;color:#ff9aa2}
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}.step{padding:14px 9px;border:1px solid var(--border);background:#101a27;border-radius:10px;text-align:center;font-size:.84rem}.step b{display:block;color:var(--cyan);font-size:1rem;margin-bottom:3px}.arrow{display:none}
+.source-wrap details{border:1px solid var(--border);border-radius:12px;background:#0b121c}.source-wrap summary{cursor:pointer;padding:15px 16px;font-weight:800;color:var(--gold)}.source-cell{border-top:1px solid #1f3045}.source-cell-head{padding:8px 15px;background:#111b28;color:#9fb0c2;font-size:.76rem;font-weight:800;letter-spacing:.08em}.source-cell pre{max-height:520px}.markdown-source{white-space:pre-wrap;color:#c5d0dc}
+.cheat-section{border-color:#6c572a;background:linear-gradient(180deg,#17150f 0%,#111722 42%,#101722 100%)}.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cheat-card{background:#0c121a;border:1px solid #3c4654;border-radius:12px;padding:15px}.cheat-card h3{margin-top:0;color:var(--gold)}.memory{font-weight:800;color:#fff}.tiny{font-size:.84rem;color:var(--muted)}
+.footer{text-align:center;color:#78889c;margin:28px 0 0;font-size:.86rem}.mobile-top{display:none}.progress{position:fixed;top:0;left:var(--sidebar);height:3px;background:var(--cyan);width:0;z-index:30;box-shadow:0 0 12px rgba(115,230,223,.7)}
+kbd{border:1px solid #445166;border-bottom-width:2px;background:#111927;border-radius:5px;padding:1px 5px;color:#edf3fa}
+@media (max-width:980px){.sidebar{display:none}.main{margin:0;padding:70px 18px 60px}.mobile-top{display:flex;position:fixed;top:0;left:0;right:0;height:52px;background:rgba(9,13,20,.96);border-bottom:1px solid var(--border);z-index:20;align-items:center;justify-content:space-between;padding:0 14px}.mobile-top a{font-weight:800;color:var(--gold)}.progress{left:0}.two-col,.three-col,.cheat-grid{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr 1fr}.hero{padding:26px 22px}.section{padding:21px}}
+@media print{.sidebar,.mobile-top,.progress,.copy-btn,.side-actions{display:none!important}.main{margin:0;max-width:none;padding:0}.hero,.section{box-shadow:none;break-inside:avoid;background:#fff;color:#000;border-color:#ccc}.hero p,.section p,.mini p,.task p,.task li,.mini li{color:#222!important}body{background:#fff;color:#000}pre{white-space:pre-wrap;background:#f5f5f5;color:#000}.source-wrap{display:none}a{color:#000}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="mobile-top"><a href="#top">Lab 06</a><a href="#cheat-sheet">Cheat Sheet ↓</a></div>
+<aside class="sidebar">
+  <div class="brand"><div class="lab">FAST — NUCES · Karachi</div><h1>Lab 06 Study Sheet</h1><p>File Handling · Exceptions · CSV · JSON · APIs</p></div>
+  <input id="search" class="search" type="search" placeholder="Search this study sheet…" aria-label="Search study sheet">
+  <div class="nav-label">Navigate</div>
+  <nav class="nav" id="nav">
+    <a href="#overview">Overview</a><a href="#opening">1 · Opening Files</a><a href="#reading">2 · Reading Text</a><a href="#writing">3 · Writing Text</a><a href="#exceptions">4 · Exceptions</a><a href="#paths">5 · Paths</a><a href="#csv">6 · CSV</a><a href="#json">7 · JSON</a><a href="#apis">8 · Web APIs</a><a href="#pipeline">9 · Complete Pipeline</a><a href="#class-tasks">10 · Class Tasks</a><a href="#home-tasks">11 · Home Tasks</a><a href="#source-transcript">Full Source Cells</a><a class="cheat" href="#cheat-sheet">★ Final Cheat Sheet</a>
+  </nav>
+  <div class="side-actions"><button id="printBtn">Print</button><button id="expandBtn">Expand source</button></div>
+</aside>
+<main class="main" id="top">
+<section class="hero" id="overview">
+  <div class="eyebrow">Exam-ready · Source-grounded</div>
+  <h2>File Handling, Exceptions & Web APIs</h2>
+  <p>A complete revision sheet built from <b>Lab 06</b>. It keeps every topic in the notebook, explains the patterns you are expected to recognize in an exam, and ends with a last-minute methods + syntax cheat sheet.</p>
+  <div class="badges"><span class="badge gold">File modes</span><span class="badge">Text I/O</span><span class="badge">Exceptions</span><span class="badge">Paths</span><span class="badge">CSV</span><span class="badge">JSON</span><span class="badge">requests</span><span class="badge green">Pipeline</span></div>
+</section>
+
+<section class="section" data-searchable id="source-rules">
+<div class="kicker">Before you start</div><h2>Notebook setup & rules</h2>
+<p class="lead">The notebook creates a folder named <code>lab06_data</code> beside the notebook, changes into it, and writes everything there so your own files are not overwritten.</p>
+<div class="code-card"><div class="code-head"><span>Notebook setup</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import os
+
+os.makedirs('lab06_data', exist_ok=True)
+os.chdir('lab06_data')       # everything below is written here
+
+print("working folder:", os.getcwd())</code></pre></div>
+<div class="two-col">
+  <div class="mini"><h4>How to run the lab</h4><p>Read the explanation, execute the code cell with <kbd>Shift</kbd> + <kbd>Enter</kbd>, and compare the result with what you expected. Cells marked <b>Your turn</b> are practice.</p></div>
+  <div class="mini"><h4>Offline API fallback</h4><p>If the lab machine has no internet, the API section uses a stored <code>SAMPLE</code> reply so the notebook can still run top to bottom.</p></div>
+</div>
+</section>
+
+<section class="section" data-searchable id="opening">
+<div class="kicker">Section 1</div><h2>Opening a File — <code>with</code> and Modes</h2>
+<p><code>open()</code> returns a file object. A <code>with</code> block closes that file automatically at the end of the block, even if an error occurs inside.</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Meaning</th><th>If file exists</th><th>If it does not exist</th><th>Exam memory cue</th></tr></thead><tbody>
+<tr><td><code>'r'</code></td><td>Read (default)</td><td>Opens it</td><td><code>FileNotFoundError</code></td><td><b>R</b>ead only; file must already exist.</td></tr>
+<tr><td><code>'w'</code></td><td>Write</td><td><b>Erases completely</b></td><td>Creates it</td><td><b>W = wipe</b> existing content, then write.</td></tr>
+<tr><td><code>'a'</code></td><td>Append</td><td>Adds at end</td><td>Creates it</td><td><b>A = add</b> without deleting old data.</td></tr>
+<tr><td><code>'x'</code></td><td>Create only</td><td><code>FileExistsError</code></td><td>Creates it</td><td>Use when overwrite must be prevented.</td></tr>
+<tr><td><code>'r+'</code></td><td>Read + write</td><td>Opens, keeps content</td><td><code>FileNotFoundError</code></td><td>Existing file required.</td></tr>
+</tbody></table></div>
+<div class="code-card"><div class="code-head"><span>&#x27;with&#x27; closes files automatically</span><button class="copy-btn" type="button">Copy</button></div><pre><code># create the file the rest of this notebook reads
+with open('marks.txt', 'w') as f:
+    f.write("Ali 78\nSara 92\nBilal 65\n")
+
+with open('marks.txt') as f:
+    data = f.read()
+
+print(f.closed)        # True - with closed it on the way out
+print(repr(data))</code></pre></div>
+<div class="code-card"><div class="code-head"><span>&#x27;w&#x27; erases; &#x27;a&#x27; adds</span><button class="copy-btn" type="button">Copy</button></div><pre><code># 'w' erases, 'a' adds - the most expensive mistake in this lab
+with open('demo.txt', 'w') as f:
+    f.write("first line\n")
+
+with open('demo.txt', 'a') as f:
+    f.write("second line\n")
+
+print(open('demo.txt').read())
+
+with open('demo.txt', 'w') as f:     # the same file, mode 'w'
+    f.write("everything above is gone\n")
+
+print(open('demo.txt').read())</code></pre></div>
+<div class="callout danger"><strong>Most expensive mistake in this lab</strong><div>Opening an existing file with <code>'w'</code> destroys the old contents. If you need to keep the old content and add more, use <code>'a'</code>.</div></div>
+</section>
+
+<section class="section" data-searchable id="reading">
+<div class="kicker">Section 2</div><h2>Reading Text Files</h2>
+<p>There are three patterns in the notebook. For large files, <code>for line in f:</code> is the default choice because it keeps only one line in memory at a time.</p>
+<div class="three-col"><div class="mini"><h4><code>f.read()</code></h4><p>Reads the whole file into one string.</p></div><div class="mini"><h4><code>f.readlines()</code></h4><p>Returns a list of lines; newline characters are included.</p></div><div class="mini"><h4><code>for line in f</code></h4><p>Processes one line at a time; memory-friendly.</p></div></div>
+<div class="code-card"><div class="code-head"><span>Three reading patterns</span><button class="copy-btn" type="button">Copy</button></div><pre><code>with open('marks.txt') as f:
+    content = f.read()                 # the whole file as one string
+print(repr(content))
+
+with open('marks.txt') as f:
+    lines = f.readlines()              # a list of lines, newlines included
+print(lines)
+
+with open('marks.txt') as f:
+    for line in f:                     # one line at a time
+        print(repr(line))</code></pre></div>
+<h3>2.1 Cleaning what you read</h3>
+<p>Each line normally ends with <code>\n</code>, and everything read from a text file begins as a string. The normal pattern is: <b>strip → skip blank → split → convert</b>.</p>
+<div class="code-card"><div class="code-head"><span>Clean, split, convert, average</span><button class="copy-btn" type="button">Copy</button></div><pre><code>total, count = 0, 0
+
+with open('marks.txt') as f:
+    for line in f:
+        line = line.strip()            # drop the newline and any spaces
+        if not line:                   # skip blank lines
+            continue
+        name, mark = line.split()
+        total += int(mark)             # convert the text into a number
+        count += 1
+        print(name, "scored", mark)
+
+print("average:", round(total / count, 2))</code></pre></div>
+<div class="code-card"><div class="code-head"><span>Why strip() matters</span><button class="copy-btn" type="button">Copy</button></div><pre><code># why strip() matters
+raw = "78\n"
+print(raw == "78", raw.strip() == "78")
+print(int(raw))          # int() happens to tolerate it...
+print(len(raw), len(raw.strip()))    # ...but the string is not what you think</code></pre></div>
+<div class="callout exam"><strong>Exam pattern</strong><div><span class='memory'>Read → clean → validate → convert → compute.</span> A common source of errors is converting before you have checked that the line is usable.</div></div>
+<div class="practice"><strong>Your turn from the notebook:</strong> write the four city lines to <code>cities.txt</code>, read them back, and print only cities with population above 10 million.<br><code>Karachi 17 · Lahore 13 · Islamabad 2 · Faisalabad 3</code></div>
+</section>
+
+<section class="section" data-searchable id="writing">
+<div class="kicker">Section 3</div><h2>Writing Text Files</h2>
+<p><code>write()</code> writes exactly the string you give it. It does <b>not</b> add a newline for you. Numeric values must be converted to text with <code>str()</code>.</p>
+<div class="code-card"><div class="code-head"><span>write() and append</span><button class="copy-btn" type="button">Copy</button></div><pre><code>marks = {'Ali': 78, 'Sara': 92, 'Bilal': 65}
+
+with open('report.txt', 'w') as f:
+    f.write("MARKS REPORT\n")
+    f.write("=" * 20 + "\n")
+    for name, mark in marks.items():
+        f.write(name + "," + str(mark) + "\n")     # str() is required
+
+with open('report.txt', 'a') as f:
+    f.write("end of report\n")
+
+print(open('report.txt').read())</code></pre></div>
+<h3><code>writelines()</code></h3>
+<p>In the notebook, <code>writelines()</code> receives a list of strings. The newline characters must already be present in those strings.</p>
+<div class="code-card"><div class="code-head"><span>writelines()</span><button class="copy-btn" type="button">Copy</button></div><pre><code># writelines() takes a list - the newlines must already be in the strings
+rows = [f"{name},{mark}\n" for name, mark in marks.items()]
+
+with open('report2.txt', 'w') as f:
+    f.writelines(rows)
+
+print(open('report2.txt').read())</code></pre></div>
+<h3>Type mistake: writing a number directly</h3>
+<div class="code-card"><div class="code-head"><span>TypeError example</span><button class="copy-btn" type="button">Copy</button></div><pre><code># forgetting str() - run it to meet the error
+try:
+    with open('bad.txt', 'w') as f:
+        f.write(42)
+except TypeError as err:
+    print("TypeError:", err)</code></pre></div>
+<div class="callout warn"><strong>Remember</strong><div><code>f.write(42)</code> raises <code>TypeError</code>. Use <code>f.write(str(42))</code>.</div></div>
+</section>
+
+<section class="section" data-searchable id="exceptions">
+<div class="kicker">Section 4</div><h2>Exception Handling</h2>
+<p>An exception stops the current work and searches for code prepared to handle it. File operations raise exceptions often, so file handling and exception handling naturally belong together.</p>
+<div class="pipeline"><div class="step"><b>try</b>Run risky code</div><div class="step"><b>except</b>Runs only on matching error</div><div class="step"><b>else</b>Runs only if no error</div><div class="step"><b>finally</b>Always runs</div><div class="step"><b>raise</b>Create/forward an exception</div></div>
+<div class="code-card"><div class="code-head"><span>FileNotFoundError example</span><button class="copy-btn" type="button">Copy</button></div><pre><code>try:
+    with open('missing.txt') as f:
+        print(f.read())
+except FileNotFoundError:
+    print("that file does not exist - check the name and the folder")
+
+print("the program carries on")</code></pre></div>
+<h3>4.1 Catch the exception you expect — not everything</h3>
+<div class="code-card"><div class="code-head"><span>Multiple specific exceptions</span><button class="copy-btn" type="button">Copy</button></div><pre><code>def read_number(filename):
+    try:
+        with open(filename) as f:
+            return int(f.read().strip())
+    except FileNotFoundError:
+        print("no such file:", filename)
+    except ValueError:
+        print("the file does not contain a whole number")
+    except (PermissionError, IsADirectoryError) as err:
+        print("could not open it:", err)
+    return None
+
+with open('good.txt', 'w') as f:
+    f.write("42")
+with open('bad_number.txt', 'w') as f:
+    f.write("forty two")
+
+print(read_number('good.txt'))
+print(read_number('bad_number.txt'))
+print(read_number('nowhere.txt'))</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Exception</th><th>What it means in this lab</th><th>Typical response</th></tr></thead><tbody>
+<tr><td><code>FileNotFoundError</code></td><td>Requested file does not exist.</td><td>Report filename / return safe fallback.</td></tr>
+<tr><td><code>ValueError</code></td><td>Text cannot be converted to expected value, e.g. <code>int('forty two')</code>.</td><td>Skip bad record or ask again.</td></tr>
+<tr><td><code>PermissionError</code></td><td>Program is not allowed to access the file.</td><td>Report and stop that operation.</td></tr>
+<tr><td><code>IsADirectoryError</code></td><td>Path points to a directory when a file was expected.</td><td>Report incorrect path.</td></tr>
+<tr><td><code>TypeError</code></td><td>Wrong data type supplied, e.g. writing an int to a text file.</td><td>Convert/fix type.</td></tr>
+</tbody></table></div>
+<h3>4.2 <code>as err</code>, <code>else</code>, and <code>finally</code></h3>
+<div class="code-card"><div class="code-head"><span>except / else / finally</span><button class="copy-btn" type="button">Copy</button></div><pre><code>def divide(a, b):
+    try:
+        result = a / b
+    except ZeroDivisionError as err:
+        print("failed:", err)
+        return None
+    else:
+        print("no error, the result is ready")
+        return result
+    finally:
+        print("finally always runs")
+
+print(divide(10, 4))
+print(divide(10, 0))</code></pre></div>
+<h3>4.3 Raising your own exception</h3>
+<p>Create a custom exception by inheriting from <code>Exception</code>, then use <code>raise</code> when your own condition should be treated as an error.</p>
+<div class="code-card"><div class="code-head"><span>Custom EmptyFileError</span><button class="copy-btn" type="button">Copy</button></div><pre><code>class EmptyFileError(Exception):
+    """Raised when a data file contains no usable rows."""
+
+def load_marks(filename):
+    with open(filename) as f:
+        rows = [line.strip() for line in f if line.strip()]
+    if not rows:
+        raise EmptyFileError(filename + " contains no rows")
+    return rows
+
+open('empty.txt', 'w').close()        # an empty file
+
+print(load_marks('marks.txt'))
+
+try:
+    load_marks('empty.txt')
+except EmptyFileError as err:
+    print("EmptyFileError:", err)</code></pre></div>
+<div class="practice"><strong>Your turn from the notebook:</strong> write <code>safe_int(text)</code> that returns the integer, or prints a message and returns <code>None</code> when the text is not a whole number. Test <code>"12"</code>, <code>"3.5"</code>, and <code>"abc"</code>.</div>
+<div class="callout exam"><strong>High-value exam distinction</strong><div><code>except</code> is for failures, <code>else</code> is for success-only work, and <code>finally</code> is for work that must happen no matter what.</div></div>
+</section>
+
+<section class="section" data-searchable id="paths">
+<div class="kicker">Section 5</div><h2>Paths — Where Your Files Actually Live</h2>
+<p>A bare filename is relative to the program's current working directory. Getting that folder wrong is the most common reason for <code>FileNotFoundError</code>.</p>
+<div class="code-card"><div class="code-head"><span>Inspect current path</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import os
+
+print("current folder :", os.getcwd())
+print("marks.txt here?:", os.path.exists('marks.txt'))
+print("full path      :", os.path.abspath('marks.txt'))
+print("contents       :", sorted(os.listdir('.'))[:6])</code></pre></div>
+<div class="code-card"><div class="code-head"><span>Join paths and create folders</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import os
+
+# os.path.join uses the right separator for this operating system
+path = os.path.join('data', 'reports', 'marks.txt')
+print(path)
+
+os.makedirs('data/reports', exist_ok=True)     # create the folders if needed
+
+with open(path, 'w') as f:
+    f.write("Ali 78\n")
+
+print(os.path.exists(path), os.path.getsize(path), "bytes")
+print(os.path.splitext(path))
+
+# On Windows, write paths as raw strings: r'C:\Users\you\data.txt'</code></pre></div>
+<div class="two-col"><div class="mini"><h4>Portable path building</h4><p><code>os.path.join(...)</code> uses the correct separator for the operating system.</p></div><div class="mini"><h4>Windows path literal</h4><p>The notebook recommends raw strings such as <code>r'C:\Users\you\data.txt'</code>.</p></div></div>
+</section>
+
+<section class="section" data-searchable id="csv">
+<div class="kicker">Section 6</div><h2>CSV Files</h2>
+<p>A CSV is a table stored as text. Use Python's <code>csv</code> module rather than hand-written <code>split(',')</code>, because legitimate field values may themselves contain commas.</p>
+<h3>Writing with <code>csv.writer</code></h3>
+<div class="code-card"><div class="code-head"><span>csv.writer and writerows</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import csv
+
+rows = [['name', 'subject', 'mark'],
+        ['Ali', 'Physics', 78],
+        ['Sara', 'Maths', 92],
+        ['Khan, Ali', 'Chemistry', 65]]      # note the comma inside a value
+
+with open('marks.csv', 'w', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerows(rows)
+
+print(open('marks.csv').read())</code></pre></div>
+<h3>Why manual splitting breaks</h3>
+<div class="code-card"><div class="code-head"><span>Why split(&quot;,&quot;) fails</span><button class="copy-btn" type="button">Copy</button></div><pre><code># what hand-splitting does to that third student
+with open('marks.csv') as f:
+    next(f)
+    for line in f:
+        print(line.strip().split(','))       # 'Khan, Ali' has been torn in two</code></pre></div>
+<h3>Reading with <code>csv.reader</code></h3>
+<div class="code-card"><div class="code-head"><span>csv.reader</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import csv
+
+with open('marks.csv', newline='') as f:
+    reader = csv.reader(f)
+    header = next(reader)                    # pull the header off first
+    print("columns:", header)
+    for row in reader:
+        print(row, "-&gt; mark as a number:", int(row[2]))</code></pre></div>
+<h3>6.1 <code>DictReader</code> and <code>DictWriter</code> — rows as dictionaries</h3>
+<div class="code-card"><div class="code-head"><span>csv.DictReader</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import csv
+
+with open('marks.csv', newline='') as f:
+    reader = csv.DictReader(f)               # the header becomes the keys
+    total = 0
+    for row in reader:
+        print(row['name'], "-&gt;", row['mark'])
+        total += int(row['mark'])
+print("total:", total)</code></pre></div>
+<div class="code-card"><div class="code-head"><span>csv.DictWriter</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import csv
+
+records = [{'name': 'Hina', 'subject': 'Maths', 'mark': 88},
+           {'name': 'Usman', 'subject': 'Physics', 'mark': 54}]
+
+with open('marks2.csv', 'w', newline='') as f:
+    writer = csv.DictWriter(f, fieldnames=['name', 'subject', 'mark'])
+    writer.writeheader()
+    writer.writerows(records)
+
+print(open('marks2.csv').read())</code></pre></div>
+<div class="practice"><strong>Your turn from the notebook:</strong> read <code>marks.csv</code> with <code>DictReader</code> and write <code>passed.csv</code> containing only rows with mark ≥ 70, including the header.</div>
+<div class="callout exam"><strong>CSV exam pattern</strong><div>Use <code>newline=''</code> when opening CSV files in the notebook examples, then let <code>csv.reader</code>/<code>DictReader</code> handle commas and quoting.</div></div>
+</section>
+
+<section class="section" data-searchable id="json">
+<div class="kicker">Section 7</div><h2>JSON Files</h2>
+<p>JSON is text representing nested data, and it is the format used by most web APIs in this lab.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Direction</th><th>Works on</th><th>Memory rule</th></tr></thead><tbody>
+<tr><td><code>json.dump(obj, f)</code></td><td>Python → JSON</td><td>Open file</td><td>No <b>s</b> = file stream</td></tr>
+<tr><td><code>json.load(f)</code></td><td>JSON → Python</td><td>Open file</td><td>No <b>s</b> = file stream</td></tr>
+<tr><td><code>json.dumps(obj)</code></td><td>Python → JSON</td><td>Returns string</td><td><b>s</b> = string</td></tr>
+<tr><td><code>json.loads(text)</code></td><td>JSON → Python</td><td>Reads string</td><td><b>s</b> = string</td></tr>
+</tbody></table></div>
+<p class="memory">The pair with the <b>s</b> works on <b>s</b>trings.</p>
+<div class="code-card"><div class="code-head"><span>json.dump to a file</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import json
+
+students = [
+    {'name': 'Ali',  'marks': [78, 45, 90], 'active': True},
+    {'name': 'Sara', 'marks': [88, 92, 95], 'active': False},
+]
+
+with open('students.json', 'w') as f:
+    json.dump(students, f, indent=2)
+
+print(open('students.json').read())</code></pre></div>
+<div class="code-card"><div class="code-head"><span>json.load from a file</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import json
+
+with open('students.json') as f:
+    loaded = json.load(f)
+
+print(type(loaded), len(loaded))
+print(loaded[0]['name'], loaded[0]['marks'])
+print(loaded[1]['active'], type(loaded[1]['active']))</code></pre></div>
+<div class="code-card"><div class="code-head"><span>json.dumps / json.loads strings</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import json
+
+text = json.dumps({'name': 'Ali', 'cgpa': 3.4})     # to a string
+print(text, type(text))
+
+back = json.loads(text)                             # and back again
+print(back['cgpa'] + 0.1)</code></pre></div>
+<h3>Round-trip type changes</h3>
+<div class="code-card"><div class="code-head"><span>JSON round-trip type changes</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import json
+
+# what survives a round trip, and what does not
+original = {'tuple': (1, 2), 'int_key': {1: 'a'}, 'none': None}
+restored = json.loads(json.dumps(original))
+print(restored)
+print(type(restored['tuple']), list(restored['int_key'].keys()))</code></pre></div>
+<p>The notebook demonstrates that tuples become lists after a JSON round trip and integer dictionary keys become strings.</p>
+<h3>7.1 When JSON goes wrong</h3>
+<div class="code-card"><div class="code-head"><span>JSON error handling</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import json
+
+with open('broken.json', 'w') as f:
+    f.write('{"name": "Ali", }')          # a trailing comma is not valid JSON
+
+try:
+    with open('broken.json') as f:
+        json.load(f)
+except json.JSONDecodeError as err:
+    print("JSONDecodeError:", err)
+
+try:
+    json.dumps({'subjects': {'Physics', 'Maths'}})    # a set cannot be stored
+except TypeError as err:
+    print("TypeError:", err)</code></pre></div>
+<div class="two-col"><div class="mini"><h4><code>JSONDecodeError</code></h4><p>Raised when JSON text is invalid, such as a trailing comma in the notebook example.</p></div><div class="mini"><h4><code>TypeError</code></h4><p>Raised when an unsupported Python value is serialized; the notebook uses a <code>set</code> as the example.</p></div></div>
+</section>
+
+<section class="section" data-searchable id="apis">
+<div class="kicker">Section 8</div><h2>Web APIs with <code>requests</code></h2>
+<p>Your program sends a request to a URL; the server returns a status code and usually a JSON body. <code>requests</code> is not part of the standard library; the notebook says to install it once using <code>pip install requests</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Code family</th><th>Meaning in the notebook</th><th>Examples</th></tr></thead><tbody>
+<tr><td><span class="status s2">2xx</span></td><td>Success</td><td><code>200</code></td></tr><tr><td><span class="status s3">3xx</span></td><td>Redirect</td><td>—</td></tr><tr><td><span class="status s4">4xx</span></td><td>Your mistake / client-side failure</td><td><code>404</code> not found, <code>401</code> no key, <code>429</code> too many requests</td></tr><tr><td><span class="status s5">5xx</span></td><td>Server problem</td><td>—</td></tr>
+</tbody></table></div>
+<h3>Online/offline probe and stored sample</h3>
+<div class="code-card"><div class="code-head"><span>Online/offline API setup</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import json
+
+SAMPLE = {
+    "login": "python", "name": "Python", "public_repos": 24,
+    "created_at": "2008-07-23T14:17:49Z", "location": "Netherlands",
+    "blog": "https://www.python.org/", "followers": 20000,
+}
+
+try:
+    import requests
+    probe = requests.get("https://api.github.com/users/python", timeout=8)
+    ONLINE = probe.status_code == 200
+except Exception as err:
+    ONLINE = False
+    print("offline mode:", type(err).__name__)
+
+print("ONLINE =", ONLINE)</code></pre></div>
+<h3>First request</h3>
+<div class="code-card"><div class="code-head"><span>First request and r.json()</span><button class="copy-btn" type="button">Copy</button></div><pre><code># a first request - or the stored sample if this machine is offline
+if ONLINE:
+    r = requests.get("https://api.github.com/users/python", timeout=10)
+    print("status code :", r.status_code)
+    print("content type:", r.headers['Content-Type'])
+    data = r.json()               # JSON text -&gt; a Python dictionary
+else:
+    data = SAMPLE
+    print("using the stored sample reply")
+
+print(type(data))
+print(data['login'], "-", data['public_repos'], "public repos")</code></pre></div>
+<h3>8.1 Check status before parsing the body</h3>
+<div class="code-card"><div class="code-head"><span>Check status code before parsing</span><button class="copy-btn" type="button">Copy</button></div><pre><code>if ONLINE:
+    r = requests.get("https://api.github.com/users/this-user-does-not-exist-xyz",
+                     timeout=10)
+    print(r.status_code, r.ok)
+    if r.status_code == 200:
+        print(r.json()['login'])
+    else:
+        print("the request failed, so the body was not parsed")
+else:
+    print("skipped - no network")</code></pre></div>
+<h3>8.2 A function that handles request failures</h3>
+<div class="code-card"><div class="code-head"><span>Robust fetch_user()</span><button class="copy-btn" type="button">Copy</button></div><pre><code>def fetch_user(username, timeout=10):
+    """Return the user dictionary, or None if anything goes wrong."""
+    if not ONLINE:
+        return SAMPLE if username == 'python' else None
+
+    url = "https://api.github.com/users/" + username
+    try:
+        r = requests.get(url, timeout=timeout)
+        r.raise_for_status()          # turns 4xx and 5xx into an exception
+        return r.json()
+    except requests.exceptions.Timeout:
+        print("the server took too long to answer")
+    except requests.exceptions.ConnectionError:
+        print("no network connection")
+    except requests.exceptions.HTTPError as err:
+        print("refused:", err.response.status_code, "for", username)
+    except json.JSONDecodeError:
+        print("the reply was not JSON")
+    return None
+
+
+for name in ['python', 'this-user-does-not-exist-xyz']:
+    user = fetch_user(name)
+    print(name, "-&gt;", (user['public_repos'] if user else "nothing to show"))</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>requests item</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>requests.get(url, timeout=10)</code></td><td>Send an HTTP GET request and limit how long you wait.</td></tr>
+<tr><td><code>r.status_code</code></td><td>Numeric HTTP status.</td></tr><tr><td><code>r.ok</code></td><td>Convenience success indicator used in the notebook.</td></tr><tr><td><code>r.headers['Content-Type']</code></td><td>Read the response content type.</td></tr><tr><td><code>r.json()</code></td><td>Parse JSON response into Python data.</td></tr><tr><td><code>r.raise_for_status()</code></td><td>Convert 4xx/5xx responses into an <code>HTTPError</code>.</td></tr>
+</tbody></table></div>
+<div class="callout good"><strong>Be a good API citizen</strong><div>Set a <code>timeout</code>; do not put a bare request inside a fast loop; add a short <code>time.sleep()</code> between calls; and cache replies to a file during development so repeated tests do not repeatedly hit the service.</div></div>
+</section>
+
+<section class="section" data-searchable id="pipeline">
+<div class="kicker">Section 9</div><h2>A Complete Pipeline — Fetch, Parse, Store</h2>
+<p>The notebook combines the ideas into one flow: fetch data, survive failures, keep the raw API reply as JSON, create a tidy summary as CSV, and keep printing inside <code>main()</code>.</p>
+<div class="pipeline"><div class="step"><b>1</b>collect()</div><div class="step"><b>2</b>save_raw()</div><div class="step"><b>3</b>summarise()</div><div class="step"><b>4</b>save_csv()</div><div class="step"><b>5</b>main()</div></div>
+<div class="code-card"><div class="code-head"><span>Complete fetch → parse → store pipeline</span><button class="copy-btn" type="button">Copy</button></div><pre><code>import csv, json
+
+
+def collect(names):
+    """Return a list of user dictionaries, skipping any that fail."""
+    found = []
+    for name in names:
+        user = fetch_user(name)
+        if user:
+            found.append(user)
+    return found
+
+
+def save_raw(users, filename='raw_users.json'):
+    """Keep the untouched reply so the API need not be called again."""
+    with open(filename, 'w') as f:
+        json.dump(users, f, indent=2)
+
+
+def summarise(users):
+    """Pull out only the fields we care about."""
+    return [{'login': u['login'],
+             'repos': u['public_repos'],
+             'created': u['created_at'][:10]} for u in users]
+
+
+def save_csv(rows, filename='users.csv'):
+    with open(filename, 'w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=['login', 'repos', 'created'])
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def main():
+    users = collect(['python', 'no-such-user-xyz'])
+    if not users:
+        print("nothing was fetched")
+        return
+    save_raw(users)
+    rows = summarise(users)
+    save_csv(rows)
+    for row in sorted(rows, key=lambda r: r['repos'], reverse=True):
+        print(row['login'], row['repos'], row['created'])
+
+
+main()
+print()
+print(open('users.csv').read())</code></pre></div>
+<div class="two-col"><div class="mini"><h4>Separation of concerns</h4><p>Each function has one job: collect, save raw JSON, transform, save CSV, or coordinate.</p></div><div class="mini"><h4>Sort for reporting</h4><p>The pipeline sorts rows by repository count with <code>sorted(..., key=lambda ..., reverse=True)</code>.</p></div></div>
+</section>
+
+<section class="section" data-searchable id="class-tasks">
+<div class="kicker">Section 10</div><h2>Class Tasks C1–C5</h2>
+<p>Notebook rules: complete all five in the lab session; every file operation must use <code>with</code>; every <code>except</code> must name the exception; every task must survive being run twice; and run <b>Kernel ▸ Restart & Run All</b> before demonstrating.</p>
+<div class="task"><div class="tags">C1 · reading · writing · cleaning</div><h4>A Text-File Report</h4><ul><li>Create <code>students.txt</code> in code with at least six <code>name,subject,mark</code> lines.</li><li>Deliberately include: a blank line, a missing-field line, and a non-numeric mark.</li><li>Read line by line and print: line count, valid-record count, overall average, highest/lowest scorer, and each rejected line.</li><li>Catch each failure using the correct named exception.</li><li>Append the summary to <code>report_c1.txt</code> so rerunning adds another report instead of erasing the first.</li></ul></div>
+<div class="task"><div class="tags">C2 · exception handling</div><h4>A Robust Reader</h4><ul><li>Write <code>load_marks(filename)</code> returning a list of <code>(name, mark)</code> tuples.</li><li>Handle <code>FileNotFoundError</code> separately and return an empty list.</li><li>On <code>ValueError</code>, skip only that line, keep going, and count skips.</li><li>Handle <code>PermissionError</code>.</li><li>Create <code>EmptyFileError(Exception)</code> for a parsed file with no usable rows.</li><li>Use <code>finally</code> to print lines examined whatever happens.</li><li>Call it for a good file, a file with bad lines, an empty file, and a missing filename, with all four calls continuing.</li></ul></div>
+<div class="task"><div class="tags">C3 · csv module</div><h4>Marks to CSV and Back</h4><ul><li>Create at least six student dictionaries using keys <code>roll, name, subject, mark</code>; one name must contain a comma, e.g. <code>"Khan, Ali"</code>.</li><li>Write <code>marks_c3.csv</code> with <code>DictWriter</code> and a header.</li><li>Read it with <code>DictReader</code>, never <code>split(',')</code>.</li><li>Print class average, students-per-subject using a dictionary, and top scorer per subject.</li><li>Write <code>toppers.csv</code> with only the top scorers.</li><li>Show the comma-containing name survived and comment why manual splitting would break.</li></ul></div>
+<div class="task"><div class="tags">C4 · nested data</div><h4>A JSON Address Book</h4><ul><li>Create at least four people; each name maps to <code>age</code>, a list of <code>subjects</code>, and nested <code>contact</code> with <code>email</code> and <code>city</code>.</li><li>Save to <code>people.json</code> with <code>indent=2</code>, reload, and print names/cities, oldest person, and anyone sharing that age.</li><li>Add a person, save again, reload to prove persistence.</li><li>Demonstrate invalid JSON loading and <code>json.dumps</code> on a dictionary containing a set, each inside <code>try/except</code>.</li></ul></div>
+<div class="task"><div class="tags">C5 · requests end to end</div><h4>A Live API Client</h4><ul><li>Write <code>fetch_user(username)</code> for <code>https://api.github.com/users/&lt;username&gt;</code>.</li><li>Return user dictionary or <code>None</code>; check status and catch <code>Timeout</code>, <code>ConnectionError</code>, and <code>HTTPError</code> separately.</li><li>Call three usernames, with one guaranteed not to exist.</li><li>For users found, print login, public repository count, and creation date.</li><li>Save full replies to <code>users_c5.json</code> and a summary table to <code>users_c5.csv</code>.</li><li>If offline, use the earlier <code>SAMPLE</code> so parsing/saving/error-handling can still be demonstrated without changing the main code pattern.</li></ul></div>
+</section>
+
+<section class="section" data-searchable id="home-tasks">
+<div class="kicker">Section 11</div><h2>Home Tasks</h2>
+<p>These are written in separate scripts named <code>RollNo_Lab06_Qn.py</code> (example: <code>22K-1234_Lab06_Q7.py</code>). Handle every exception that can reasonably occur, submit data files with the code, and begin every file with a comment containing your name, roll number, and question number.</p>
+<ol>
+<li><b>Text statistics:</b> read a text file and print character, word, and line counts; handle every possible exception.</li>
+<li><b>Find/replace:</b> replace every occurrence of a user-supplied word/phrase with another in the same file and report the number of replacements.</li>
+<li><b>Dictionary from two lists:</b> take two equal-length lists and pair them element-by-element using your own logic — no <code>zip()</code> and no library — then store the dictionary in a text file.</li>
+<li><b>Employee biodata:</b> save name, CNIC, age, salary; append a contact number; read everything back. Comment what mode <code>'w'</code> would have done at the append step.</li>
+<li><b>JSON ages:</b> save name/age pairs as JSON, reload, print oldest person and shared ages using your own loops — no <code>max()</code> and no <code>Counter</code>.</li>
+<li><b>Question logger:</b> append a sentence to <code>questions.txt</code> only if it is a question; loop until the user types <code>quit</code>, then print the file.</li>
+<li><b>Single-letter repair:</b> read <code>replacement_needed.txt</code>, determine the one-letter correction using your own logic, write corrected sentence to a new file, inside a function you call.</li>
+<li><b>Safe division:</b> take two numbers and divide; handle <code>ZeroDivisionError</code> and <code>ValueError</code>; keep asking until both inputs are valid.</li>
+<li><b>Pass/fail CSV:</b> read <code>roll,name,subject,mark</code> with <code>DictReader</code>, write passed (≥50) and failed CSVs, print row counts, handle a missing file and malformed row.</li>
+<li><b>Format conversion:</b> <code>students.csv → students.json → plain-text report</code>; verify identical record counts at every stage.</li>
+<li><b>Log analyser:</b> lines are <code>date time level message</code> with <code>INFO/WARNING/ERROR</code>; count each level, show first/last ERROR, and every line matching a user-entered date; handle malformed lines.</li>
+<li><b>Public API:</b> use <code>requests</code> on a no-key public API; check status, parse JSON, print three fields, save full reply, and catch <code>Timeout</code>, <code>ConnectionError</code>, and <code>HTTPError</code> separately; fail gracefully offline.</li>
+</ol>
+</section>
+
+<section class="section source-wrap" data-searchable id="source-transcript">
+<div class="kicker">Completeness appendix</div><h2>Full Notebook Source Cells</h2>
+<p>To ensure no notebook detail is lost, the complete 67-cell source transcript is included below. Expand it only when you want to compare wording/code directly with the instructor notebook.</p>
+<details id="sourceDetails"><summary>Expand all original notebook cells (0–66)</summary><article class="source-cell"><div class="source-cell-head">Cell 0 · MARKDOWN</div><pre class="markdown-source">
+FAST — NUCES, Karachi Campus
+&lt;div style="border-bottom:3px solid #1F3864;padding-bottom:10px"&gt;
+&lt;h1 style="color:#1F3864;margin-bottom:2px"&gt;Lab 06 — File Handling, Exceptions and Web APIs&lt;/h1&gt;
+Department of Artificial Intelligence &amp;amp; Data Science&lt;br&gt;
+
+&lt;i&gt;Prepared by Khadeejah Ashraf, Lab Instructor&lt;/i&gt;
+&lt;/div&gt;
+
+Read the explanation, run the code cell below it with **Shift + Enter**, and compare what you
+get with what you expected. Cells marked **Your turn** are for you to fill in.
+
+**Contents**
+
+1. Opening a file — `with` and the modes  
+2. Reading text files  
+3. Writing text files  
+4. Exception handling  
+5. Paths — where your files actually live  
+6. CSV files  
+7. JSON files  
+8. Web APIs with `requests`  
+9. A complete pipeline  
+10. Class Tasks (C1 – C5)  
+11. Home Tasks
+
+&gt; **Every file this notebook creates is written into a folder called `lab06_data`** beside the
+&gt; notebook, so nothing of yours is overwritten. Run the next cell first.
+&gt;
+&gt; **If the lab machines have no internet**, the API section falls back to a stored sample
+&gt; reply, so the whole notebook still runs from top to bottom.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 1 · CODE</div><pre><code>import os
+
+os.makedirs('lab06_data', exist_ok=True)
+os.chdir('lab06_data')       # everything below is written here
+
+print("working folder:", os.getcwd())</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 2 · MARKDOWN</div><pre class="markdown-source">---
+## 1. Opening a File — `with` and the Modes
+
+`open()` returns a file object that must be closed. `with` closes it for you at the end of the
+block, even if an error is raised inside.
+
+| Mode | Meaning | If the file exists | If it does not |
+|---|---|---|---|
+| `'r'` | Read (default) | Opens it | `FileNotFoundError` |
+| `'w'` | Write | **Erases it completely** | Creates it |
+| `'a'` | Append | Adds at the end | Creates it |
+| `'x'` | Create only | `FileExistsError` | Creates it |
+| `'r+'` | Read and write | Opens it, keeps the content | `FileNotFoundError` |</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 3 · CODE</div><pre><code># create the file the rest of this notebook reads
+with open('marks.txt', 'w') as f:
+    f.write("Ali 78\nSara 92\nBilal 65\n")
+
+with open('marks.txt') as f:
+    data = f.read()
+
+print(f.closed)        # True - with closed it on the way out
+print(repr(data))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 4 · CODE</div><pre><code># 'w' erases, 'a' adds - the most expensive mistake in this lab
+with open('demo.txt', 'w') as f:
+    f.write("first line\n")
+
+with open('demo.txt', 'a') as f:
+    f.write("second line\n")
+
+print(open('demo.txt').read())
+
+with open('demo.txt', 'w') as f:     # the same file, mode 'w'
+    f.write("everything above is gone\n")
+
+print(open('demo.txt').read())</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 5 · MARKDOWN</div><pre class="markdown-source">---
+## 2. Reading Text Files
+
+Three ways to read. The `for line in f:` form holds only one line in memory at a time, so it is
+the one to reach for by default.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 6 · CODE</div><pre><code>with open('marks.txt') as f:
+    content = f.read()                 # the whole file as one string
+print(repr(content))
+
+with open('marks.txt') as f:
+    lines = f.readlines()              # a list of lines, newlines included
+print(lines)
+
+with open('marks.txt') as f:
+    for line in f:                     # one line at a time
+        print(repr(line))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 7 · MARKDOWN</div><pre class="markdown-source">### 2.1 Cleaning what you read
+
+Every line ends with `\n`, and every value is a **string**. Stripping and converting is the
+normal first step, not an optional extra.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 8 · CODE</div><pre><code>total, count = 0, 0
+
+with open('marks.txt') as f:
+    for line in f:
+        line = line.strip()            # drop the newline and any spaces
+        if not line:                   # skip blank lines
+            continue
+        name, mark = line.split()
+        total += int(mark)             # convert the text into a number
+        count += 1
+        print(name, "scored", mark)
+
+print("average:", round(total / count, 2))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 9 · CODE</div><pre><code># why strip() matters
+raw = "78\n"
+print(raw == "78", raw.strip() == "78")
+print(int(raw))          # int() happens to tolerate it...
+print(len(raw), len(raw.strip()))    # ...but the string is not what you think</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 10 · MARKDOWN</div><pre class="markdown-source">**Your turn.** Write the four lines below into `cities.txt`, then read the file back and print
+only the cities whose population is above 10 million.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 11 · CODE</div><pre><code>data = "Karachi 17\nLahore 13\nIslamabad 2\nFaisalabad 3\n"
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 12 · MARKDOWN</div><pre class="markdown-source">---
+## 3. Writing Text Files
+
+`write()` adds exactly the string you give it — no newline is added for you, and a number must
+be converted with `str()`.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 13 · CODE</div><pre><code>marks = {'Ali': 78, 'Sara': 92, 'Bilal': 65}
+
+with open('report.txt', 'w') as f:
+    f.write("MARKS REPORT\n")
+    f.write("=" * 20 + "\n")
+    for name, mark in marks.items():
+        f.write(name + "," + str(mark) + "\n")     # str() is required
+
+with open('report.txt', 'a') as f:
+    f.write("end of report\n")
+
+print(open('report.txt').read())</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 14 · CODE</div><pre><code># writelines() takes a list - the newlines must already be in the strings
+rows = [f"{name},{mark}\n" for name, mark in marks.items()]
+
+with open('report2.txt', 'w') as f:
+    f.writelines(rows)
+
+print(open('report2.txt').read())</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 15 · CODE</div><pre><code># forgetting str() - run it to meet the error
+try:
+    with open('bad.txt', 'w') as f:
+        f.write(42)
+except TypeError as err:
+    print("TypeError:", err)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 16 · MARKDOWN</div><pre class="markdown-source">---
+## 4. Exception Handling
+
+An exception stops the current work and looks for code prepared to deal with it. File work
+raises them constantly, which is why the two topics share a lab.
+
+`try` → `except` (only when something went wrong) → `else` (only when nothing did) →
+`finally` (always).</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 17 · CODE</div><pre><code>try:
+    with open('missing.txt') as f:
+        print(f.read())
+except FileNotFoundError:
+    print("that file does not exist - check the name and the folder")
+
+print("the program carries on")</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 18 · MARKDOWN</div><pre class="markdown-source">### 4.1 Catch the exception you expect, not everything</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 19 · CODE</div><pre><code>def read_number(filename):
+    try:
+        with open(filename) as f:
+            return int(f.read().strip())
+    except FileNotFoundError:
+        print("no such file:", filename)
+    except ValueError:
+        print("the file does not contain a whole number")
+    except (PermissionError, IsADirectoryError) as err:
+        print("could not open it:", err)
+    return None
+
+with open('good.txt', 'w') as f:
+    f.write("42")
+with open('bad_number.txt', 'w') as f:
+    f.write("forty two")
+
+print(read_number('good.txt'))
+print(read_number('bad_number.txt'))
+print(read_number('nowhere.txt'))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 20 · MARKDOWN</div><pre class="markdown-source">### 4.2 `as err`, `else` and `finally`</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 21 · CODE</div><pre><code>def divide(a, b):
+    try:
+        result = a / b
+    except ZeroDivisionError as err:
+        print("failed:", err)
+        return None
+    else:
+        print("no error, the result is ready")
+        return result
+    finally:
+        print("finally always runs")
+
+print(divide(10, 4))
+print(divide(10, 0))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 22 · MARKDOWN</div><pre class="markdown-source">### 4.3 Raising your own</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 23 · CODE</div><pre><code>class EmptyFileError(Exception):
+    """Raised when a data file contains no usable rows."""
+
+def load_marks(filename):
+    with open(filename) as f:
+        rows = [line.strip() for line in f if line.strip()]
+    if not rows:
+        raise EmptyFileError(filename + " contains no rows")
+    return rows
+
+open('empty.txt', 'w').close()        # an empty file
+
+print(load_marks('marks.txt'))
+
+try:
+    load_marks('empty.txt')
+except EmptyFileError as err:
+    print("EmptyFileError:", err)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 24 · MARKDOWN</div><pre class="markdown-source">**Your turn.** Write `safe_int(text)` that returns the number, or `None` with a printed message
+when the text is not a whole number. Test it on `"12"`, `"3.5"` and `"abc"`.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 25 · CODE</div><pre><code># Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 26 · MARKDOWN</div><pre class="markdown-source">---
+## 5. Paths — Where Your Files Actually Live
+
+A bare filename is relative to the folder the program runs from. Getting this wrong is the most
+common cause of `FileNotFoundError`.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 27 · CODE</div><pre><code>import os
+
+print("current folder :", os.getcwd())
+print("marks.txt here?:", os.path.exists('marks.txt'))
+print("full path      :", os.path.abspath('marks.txt'))
+print("contents       :", sorted(os.listdir('.'))[:6])</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 28 · CODE</div><pre><code>import os
+
+# os.path.join uses the right separator for this operating system
+path = os.path.join('data', 'reports', 'marks.txt')
+print(path)
+
+os.makedirs('data/reports', exist_ok=True)     # create the folders if needed
+
+with open(path, 'w') as f:
+    f.write("Ali 78\n")
+
+print(os.path.exists(path), os.path.getsize(path), "bytes")
+print(os.path.splitext(path))
+
+# On Windows, write paths as raw strings: r'C:\Users\you\data.txt'</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 29 · MARKDOWN</div><pre class="markdown-source">---
+## 6. CSV Files
+
+A table stored as text. Use the `csv` module rather than `split(',')` — a value that *contains*
+a comma breaks hand-rolled splitting immediately.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 30 · CODE</div><pre><code>import csv
+
+rows = [['name', 'subject', 'mark'],
+        ['Ali', 'Physics', 78],
+        ['Sara', 'Maths', 92],
+        ['Khan, Ali', 'Chemistry', 65]]      # note the comma inside a value
+
+with open('marks.csv', 'w', newline='') as f:
+    writer = csv.writer(f)
+    writer.writerows(rows)
+
+print(open('marks.csv').read())</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 31 · CODE</div><pre><code># what hand-splitting does to that third student
+with open('marks.csv') as f:
+    next(f)
+    for line in f:
+        print(line.strip().split(','))       # 'Khan, Ali' has been torn in two</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 32 · CODE</div><pre><code>import csv
+
+with open('marks.csv', newline='') as f:
+    reader = csv.reader(f)
+    header = next(reader)                    # pull the header off first
+    print("columns:", header)
+    for row in reader:
+        print(row, "-&gt; mark as a number:", int(row[2]))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 33 · MARKDOWN</div><pre class="markdown-source">### 6.1 `DictReader` and `DictWriter` — rows as dictionaries</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 34 · CODE</div><pre><code>import csv
+
+with open('marks.csv', newline='') as f:
+    reader = csv.DictReader(f)               # the header becomes the keys
+    total = 0
+    for row in reader:
+        print(row['name'], "-&gt;", row['mark'])
+        total += int(row['mark'])
+print("total:", total)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 35 · CODE</div><pre><code>import csv
+
+records = [{'name': 'Hina', 'subject': 'Maths', 'mark': 88},
+           {'name': 'Usman', 'subject': 'Physics', 'mark': 54}]
+
+with open('marks2.csv', 'w', newline='') as f:
+    writer = csv.DictWriter(f, fieldnames=['name', 'subject', 'mark'])
+    writer.writeheader()
+    writer.writerows(records)
+
+print(open('marks2.csv').read())</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 36 · MARKDOWN</div><pre class="markdown-source">**Your turn.** Read `marks.csv` with `DictReader` and write a new file `passed.csv` containing
+only the rows whose mark is 70 or more, header included.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 37 · CODE</div><pre><code># Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 38 · MARKDOWN</div><pre class="markdown-source">---
+## 7. JSON Files
+
+JSON is text that represents nested data — and it is what almost every web API speaks.
+
+| Function | Direction | Works on |
+|---|---|---|
+| `json.dump(obj, f)` | Python → JSON | an open file |
+| `json.load(f)` | JSON → Python | an open file |
+| `json.dumps(obj)` | Python → JSON | returns a string |
+| `json.loads(text)` | JSON → Python | reads a string |
+
+The pair with the **s** works on **s**trings. That is the whole distinction.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 39 · CODE</div><pre><code>import json
+
+students = [
+    {'name': 'Ali',  'marks': [78, 45, 90], 'active': True},
+    {'name': 'Sara', 'marks': [88, 92, 95], 'active': False},
+]
+
+with open('students.json', 'w') as f:
+    json.dump(students, f, indent=2)
+
+print(open('students.json').read())</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 40 · CODE</div><pre><code>import json
+
+with open('students.json') as f:
+    loaded = json.load(f)
+
+print(type(loaded), len(loaded))
+print(loaded[0]['name'], loaded[0]['marks'])
+print(loaded[1]['active'], type(loaded[1]['active']))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 41 · CODE</div><pre><code>import json
+
+text = json.dumps({'name': 'Ali', 'cgpa': 3.4})     # to a string
+print(text, type(text))
+
+back = json.loads(text)                             # and back again
+print(back['cgpa'] + 0.1)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 42 · CODE</div><pre><code>import json
+
+# what survives a round trip, and what does not
+original = {'tuple': (1, 2), 'int_key': {1: 'a'}, 'none': None}
+restored = json.loads(json.dumps(original))
+print(restored)
+print(type(restored['tuple']), list(restored['int_key'].keys()))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 43 · MARKDOWN</div><pre class="markdown-source">### 7.1 When JSON goes wrong</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 44 · CODE</div><pre><code>import json
+
+with open('broken.json', 'w') as f:
+    f.write('{"name": "Ali", }')          # a trailing comma is not valid JSON
+
+try:
+    with open('broken.json') as f:
+        json.load(f)
+except json.JSONDecodeError as err:
+    print("JSONDecodeError:", err)
+
+try:
+    json.dumps({'subjects': {'Physics', 'Maths'}})    # a set cannot be stored
+except TypeError as err:
+    print("TypeError:", err)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 45 · MARKDOWN</div><pre class="markdown-source">---
+## 8. Web APIs with `requests`
+
+Your program sends a request to a URL; the server sends back a status code and, usually, a JSON
+body. `requests` is not in the standard library — install it once with `pip install requests`.
+
+**Status codes:** `2xx` success · `3xx` redirect · `4xx` your mistake (`404` not found, `401`
+no key, `429` too many requests) · `5xx` the server's problem.
+
+The cell below decides once whether this machine can reach the internet. Everything after it
+works either way.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 46 · CODE</div><pre><code>import json
+
+SAMPLE = {
+    "login": "python", "name": "Python", "public_repos": 24,
+    "created_at": "2008-07-23T14:17:49Z", "location": "Netherlands",
+    "blog": "https://www.python.org/", "followers": 20000,
+}
+
+try:
+    import requests
+    probe = requests.get("https://api.github.com/users/python", timeout=8)
+    ONLINE = probe.status_code == 200
+except Exception as err:
+    ONLINE = False
+    print("offline mode:", type(err).__name__)
+
+print("ONLINE =", ONLINE)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 47 · CODE</div><pre><code># a first request - or the stored sample if this machine is offline
+if ONLINE:
+    r = requests.get("https://api.github.com/users/python", timeout=10)
+    print("status code :", r.status_code)
+    print("content type:", r.headers['Content-Type'])
+    data = r.json()               # JSON text -&gt; a Python dictionary
+else:
+    data = SAMPLE
+    print("using the stored sample reply")
+
+print(type(data))
+print(data['login'], "-", data['public_repos'], "public repos")</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 48 · MARKDOWN</div><pre class="markdown-source">### 8.1 Check the status code *before* parsing the body</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 49 · CODE</div><pre><code>if ONLINE:
+    r = requests.get("https://api.github.com/users/this-user-does-not-exist-xyz",
+                     timeout=10)
+    print(r.status_code, r.ok)
+    if r.status_code == 200:
+        print(r.json()['login'])
+    else:
+        print("the request failed, so the body was not parsed")
+else:
+    print("skipped - no network")</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 50 · MARKDOWN</div><pre class="markdown-source">### 8.2 A function that handles every way a request can fail</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 51 · CODE</div><pre><code>def fetch_user(username, timeout=10):
+    """Return the user dictionary, or None if anything goes wrong."""
+    if not ONLINE:
+        return SAMPLE if username == 'python' else None
+
+    url = "https://api.github.com/users/" + username
+    try:
+        r = requests.get(url, timeout=timeout)
+        r.raise_for_status()          # turns 4xx and 5xx into an exception
+        return r.json()
+    except requests.exceptions.Timeout:
+        print("the server took too long to answer")
+    except requests.exceptions.ConnectionError:
+        print("no network connection")
+    except requests.exceptions.HTTPError as err:
+        print("refused:", err.response.status_code, "for", username)
+    except json.JSONDecodeError:
+        print("the reply was not JSON")
+    return None
+
+
+for name in ['python', 'this-user-does-not-exist-xyz']:
+    user = fetch_user(name)
+    print(name, "-&gt;", (user['public_repos'] if user else "nothing to show"))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 52 · MARKDOWN</div><pre class="markdown-source">**Be a good citizen.** A public API is someone else's machine: set a `timeout`, never put a
+bare request inside a fast loop, add a short `time.sleep()` between calls, and cache the reply
+to a file while you are developing so a hundred test runs cost one request.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 53 · MARKDOWN</div><pre class="markdown-source">---
+## 9. A Complete Pipeline — Fetch, Parse, Store
+
+Fetch the data, survive the failures, keep the raw reply as JSON, write the tidy summary as
+CSV. Only `main()` prints.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 54 · CODE</div><pre><code>import csv, json
+
+
+def collect(names):
+    """Return a list of user dictionaries, skipping any that fail."""
+    found = []
+    for name in names:
+        user = fetch_user(name)
+        if user:
+            found.append(user)
+    return found
+
+
+def save_raw(users, filename='raw_users.json'):
+    """Keep the untouched reply so the API need not be called again."""
+    with open(filename, 'w') as f:
+        json.dump(users, f, indent=2)
+
+
+def summarise(users):
+    """Pull out only the fields we care about."""
+    return [{'login': u['login'],
+             'repos': u['public_repos'],
+             'created': u['created_at'][:10]} for u in users]
+
+
+def save_csv(rows, filename='users.csv'):
+    with open(filename, 'w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=['login', 'repos', 'created'])
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def main():
+    users = collect(['python', 'no-such-user-xyz'])
+    if not users:
+        print("nothing was fetched")
+        return
+    save_raw(users)
+    rows = summarise(users)
+    save_csv(rows)
+    for row in sorted(rows, key=lambda r: r['repos'], reverse=True):
+        print(row['login'], row['repos'], row['created'])
+
+
+main()
+print()
+print(open('users.csv').read())</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 55 · MARKDOWN</div><pre class="markdown-source">---
+# 10. Class Tasks
+
+Complete all five during the lab session and demonstrate them to the instructor before you
+leave. Every file operation must use `with`, every `except` must name the exception it guards
+against, and every task must survive being run twice in a row. Run
+**Kernel ▸ Restart &amp; Run All** before you call the instructor.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 56 · MARKDOWN</div><pre class="markdown-source">### C1 — A Text-File Report
+*reading · writing · cleaning*
+
+Create `students.txt` from your own code with at least six lines of the form
+`name,subject,mark` — and deliberately include a blank line, a line with a missing field, and a
+line whose mark is not a number.
+
+Read it back line by line and print: the number of lines, the number of **valid** records, the
+overall average mark, the highest and lowest scorer, and every line that had to be rejected.
+Catch each failure with the right exception, not with a bare `except`.
+
+Finish by writing the summary to `report_c1.txt` in **append** mode, so that running the
+program again adds a second report instead of erasing the first.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 57 · CODE</div><pre><code># C1 - A Text-File Report
+# Name:
+# Roll number:
+
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 58 · MARKDOWN</div><pre class="markdown-source">### C2 — A Robust Reader
+*exception handling*
+
+Write `load_marks(filename)` returning a list of `(name, mark)` tuples, handling separately:
+
+* `FileNotFoundError` — report it and return an empty list
+* `ValueError` — skip that one line, keep going, and count how many were skipped
+* `PermissionError`
+* your own `EmptyFileError(Exception)`, raised when the file parses but holds no usable rows
+
+Use `finally` to print how many lines were examined, whatever happened. Call the function four
+times — a good file, a file with bad lines, an empty file, and a name that does not exist — and
+make sure all four run one after another without the notebook stopping.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 59 · CODE</div><pre><code># C2 - A Robust Reader
+# Name:
+# Roll number:
+
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 60 · MARKDOWN</div><pre class="markdown-source">### C3 — Marks to CSV and Back
+*the csv module*
+
+Build at least six student dictionaries with the keys `roll`, `name`, `subject`, `mark` — one
+name must contain a comma, such as `"Khan, Ali"` — and write them to `marks_c3.csv` with
+`DictWriter`, header included.
+
+Reading the file back with `DictReader` (never with `split(',')`), print the class average, the
+number of students per subject using a dictionary, and the top scorer in each subject. Then
+write `toppers.csv` containing only those top scorers.
+
+Show that the comma-containing name survived the round trip, and explain in a comment why
+splitting on commas by hand would have broken.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 61 · CODE</div><pre><code># C3 - Marks to CSV and Back
+# Name:
+# Roll number:
+
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 62 · MARKDOWN</div><pre class="markdown-source">### C4 — A JSON Address Book
+*nested data*
+
+Build a dictionary of at least four people, each name mapping to a dictionary with `age`, a
+list of `subjects`, and a nested `contact` dictionary holding `email` and `city`. Save it to
+`people.json` with `indent=2`, load it back, and print everyone's name and city, the oldest
+person, and anyone who shares that age. Then add a new person, save again, and reload to prove
+the addition persisted.
+
+Also demonstrate two failures inside `try` / `except`: loading a deliberately corrupted JSON
+file, and calling `json.dumps` on a dictionary containing a set.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 63 · CODE</div><pre><code># C4 - A JSON Address Book
+# Name:
+# Roll number:
+
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 64 · MARKDOWN</div><pre class="markdown-source">### C5 — A Live API Client
+*requests end to end*
+
+Write `fetch_user(username)` against `https://api.github.com/users/&lt;username&gt;` that returns the
+user dictionary or `None`, checking the status code and catching `Timeout`, `ConnectionError`
+and `HTTPError` **separately**.
+
+Call it for three usernames, one of which must not exist. For every user found, print the login
+name, the number of public repositories and the creation date; save the full replies to
+`users_c5.json`; and write a summary table of the found users to `users_c5.csv`.
+
+If this machine has no internet, use the `SAMPLE` dictionary defined earlier so that your
+parsing, saving and error handling can still be demonstrated in full — your code must not
+change between the two cases apart from where the data comes from.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 65 · CODE</div><pre><code># C5 - A Live API Client
+# Name:
+# Roll number:
+
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 66 · MARKDOWN</div><pre class="markdown-source">---
+# 11. Home Tasks
+
+These are **not** done in this notebook. Write each one in a separate script named
+`RollNo_Lab06_Qn.py` (for example `22K-1234_Lab06_Q7.py`), handle every exception that can
+reasonably occur, submit the data files alongside the code, and begin every file with a comment
+giving your name, roll number and question number.
+
+1. Read a text file and print the number of characters, words and lines in it. Handle every possible exception.
+2. Read a text file, replace every occurrence of a word or phrase given by the user with another, write the result back to the same file, and report how many replacements were made.
+3. Take two lists of equal length from the user, build a dictionary pairing them element by element — **your own logic, no `zip()` and no library** — and store that dictionary in a text file.
+4. Take an employee's biodata (name, CNIC number, age, salary) and save it to a text file; then **append** a contact number; then read the whole file back and print it. Explain in a comment what mode `'w'` would have done at the second step.
+5. Take name-and-age pairs such as `{'Ali': 23, 'Saad': 24, 'Salman': 15, 'Shams': 25, 'Sadiq': 46, 'Hammad': 23}`, save them as JSON, load them back, and print the oldest person and anyone who shares an age — working out the maximum and the duplicates with your own loops, not with `max()` or `Counter`.
+6. Write a function that asks for a sentence and appends it to `questions.txt` only if it is a question. Call it in a loop until the user types `quit`, then print the whole file.
+7. `replacement_needed.txt` contains one sentence with a single mistake: one letter must be replaced for it to make sense. Read it, work out and perform the replacement with your own logic, and write the corrected sentence to a new file. Put your code in a function and call it.
+8. Take two numbers from the user and divide them, handling `ZeroDivisionError` and `ValueError`. Keep asking until both inputs are valid, then report the result.
+9. Read a CSV of students (`roll,name,subject,mark`) with `DictReader` and write two new CSV files — one of those who passed (50 or more) and one of those who failed. Print how many rows went into each, and handle a missing file and a malformed row.
+10. Convert between formats: read `students.csv`, write the same data as `students.json`, read that JSON back, and write it out as a plain text report with one line per student. Verify the record count is identical at every stage.
+11. Write a log analyser. Create a text file whose lines are `date time level message` with levels `INFO`, `WARNING`, `ERROR`. Report how many lines carried each level, the first and last `ERROR` message, and every line for a date entered by the user. Handle lines that do not match the expected shape.
+12. Using `requests`, fetch a public API that needs no key, check the status code, parse the JSON, print three interesting fields, and save the full reply to a file. Catch `Timeout`, `ConnectionError` and `HTTPError` separately, and print a clear message rather than crashing when the machine is offline.
+
+---
+&lt;div style="text-align:center;color:#666"&gt;&lt;i&gt;End of Lab 06 — FAST NUCES, Karachi Campus&lt;/i&gt;&lt;/div&gt;</pre></article></details>
+</section>
+
+<section class="section cheat-section" data-searchable id="cheat-sheet">
+<div class="kicker">Very last moment before the exam</div><h2>★ Final Cheat Sheet — Methods, Syntax & What to Remember</h2>
+<p class="lead">Use this section for the final 5–10 minutes before the exam. It compresses the lab into patterns you can reproduce quickly.</p>
+
+<h3>A. File opening & modes</h3>
+<div class="table-wrap"><table><thead><tr><th>Syntax</th><th>What it does</th><th>Critical reminder</th></tr></thead><tbody>
+<tr><td><code>with open('file.txt') as f:</code></td><td>Open for reading; closes automatically.</td><td>Default mode is <code>'r'</code>.</td></tr>
+<tr><td><code>open(name, 'r')</code></td><td>Read existing file.</td><td>Missing file → <code>FileNotFoundError</code>.</td></tr>
+<tr><td><code>open(name, 'w')</code></td><td>Write from start.</td><td><b>Erases existing content.</b></td></tr>
+<tr><td><code>open(name, 'a')</code></td><td>Append to end.</td><td>Keeps old content; creates missing file.</td></tr>
+<tr><td><code>open(name, 'x')</code></td><td>Create only.</td><td>Existing file → <code>FileExistsError</code>.</td></tr>
+<tr><td><code>open(name, 'r+')</code></td><td>Read + write existing file.</td><td>Missing file → <code>FileNotFoundError</code>.</td></tr>
+<tr><td><code>f.closed</code></td><td>Boolean showing whether file is closed.</td><td>After leaving <code>with</code>, it is <code>True</code>.</td></tr>
+</tbody></table></div>
+
+<h3>B. Reading, cleaning & writing</h3>
+<div class="table-wrap"><table><thead><tr><th>Method / syntax</th><th>Meaning</th><th>Exam cue</th></tr></thead><tbody>
+<tr><td><code>f.read()</code></td><td>Whole file → one string.</td><td>Simple, but holds everything in memory.</td></tr>
+<tr><td><code>f.readlines()</code></td><td>Whole file → list of lines.</td><td>Newline characters stay in lines.</td></tr>
+<tr><td><code>for line in f:</code></td><td>One line at a time.</td><td>Preferred default for larger files.</td></tr>
+<tr><td><code>line.strip()</code></td><td>Remove leading/trailing whitespace including <code>\n</code>.</td><td>Usually first cleaning step.</td></tr>
+<tr><td><code>line.split()</code></td><td>Split on whitespace.</td><td>Useful for <code>name mark</code>.</td></tr>
+<tr><td><code>int(text)</code></td><td>Convert string to integer.</td><td>Bad text → <code>ValueError</code>.</td></tr>
+<tr><td><code>f.write(text)</code></td><td>Write exactly one string.</td><td>No automatic newline; numbers need <code>str()</code>.</td></tr>
+<tr><td><code>f.writelines(rows)</code></td><td>Write multiple strings.</td><td>Each string must already contain needed <code>\n</code>.</td></tr>
+<tr><td><code>str(value)</code></td><td>Convert value to text.</td><td>Required before writing numbers to text file.</td></tr>
+<tr><td><code>repr(value)</code></td><td>Show representation including escapes.</td><td>Useful to see <code>\n</code>.</td></tr>
+<tr><td><code>round(x, 2)</code></td><td>Round a number to 2 decimal places.</td><td>Used for averages.</td></tr>
+</tbody></table></div>
+
+<h3>C. Exception handling syntax</h3>
+<div class="cheat-grid"><div class="cheat-card"><h3>Core pattern</h3><pre><code>try:
+    risky_code()
+except ValueError as err:
+    handle(err)
+else:
+    success_only()
+finally:
+    always_run()</code></pre></div><div class="cheat-card"><h3>Custom exception</h3><pre><code>class EmptyFileError(Exception):
+    pass
+
+if not rows:
+    raise EmptyFileError("no usable rows")</code></pre></div></div>
+<div class="table-wrap"><table><thead><tr><th>Exception</th><th>When to remember it</th></tr></thead><tbody>
+<tr><td><code>FileNotFoundError</code></td><td>Reading an absent file.</td></tr><tr><td><code>FileExistsError</code></td><td>Using <code>'x'</code> when file already exists.</td></tr><tr><td><code>ValueError</code></td><td>Invalid numeric conversion / malformed value.</td></tr><tr><td><code>TypeError</code></td><td>Wrong Python type, e.g. <code>f.write(42)</code> or serializing a JSON set.</td></tr><tr><td><code>PermissionError</code></td><td>No permission to access path.</td></tr><tr><td><code>IsADirectoryError</code></td><td>Directory supplied where a file is expected.</td></tr><tr><td><code>ZeroDivisionError</code></td><td>Division by zero (home task 8).</td></tr><tr><td><code>json.JSONDecodeError</code></td><td>Invalid JSON text.</td></tr><tr><td><code>requests.exceptions.Timeout</code></td><td>Server took too long.</td></tr><tr><td><code>requests.exceptions.ConnectionError</code></td><td>No network / connection problem.</td></tr><tr><td><code>requests.exceptions.HTTPError</code></td><td><code>raise_for_status()</code> converted 4xx/5xx to exception.</td></tr>
+</tbody></table></div>
+
+<h3>D. Path & OS methods</h3>
+<div class="table-wrap"><table><thead><tr><th>Syntax</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>os.makedirs(path, exist_ok=True)</code></td><td>Create folders; do not fail if already present.</td></tr>
+<tr><td><code>os.chdir(path)</code></td><td>Change current working folder.</td></tr>
+<tr><td><code>os.getcwd()</code></td><td>Return current working folder.</td></tr>
+<tr><td><code>os.path.exists(path)</code></td><td>Check whether path exists.</td></tr>
+<tr><td><code>os.path.abspath(path)</code></td><td>Convert to absolute/full path.</td></tr>
+<tr><td><code>os.listdir('.')</code></td><td>List entries in current folder.</td></tr>
+<tr><td><code>os.path.join(a, b, c)</code></td><td>Build OS-correct path.</td></tr>
+<tr><td><code>os.path.getsize(path)</code></td><td>Get file size in bytes.</td></tr>
+<tr><td><code>os.path.splitext(path)</code></td><td>Split path into base and extension.</td></tr>
+</tbody></table></div>
+
+<h3>E. CSV methods</h3>
+<div class="table-wrap"><table><thead><tr><th>Syntax</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>csv.writer(f)</code></td><td>Create row-based CSV writer.</td></tr><tr><td><code>writer.writerows(rows)</code></td><td>Write many row lists.</td></tr><tr><td><code>csv.reader(f)</code></td><td>Read rows as lists.</td></tr><tr><td><code>next(reader)</code></td><td>Pull one row, used to remove the header first.</td></tr><tr><td><code>csv.DictReader(f)</code></td><td>Read each row as a dictionary using header as keys.</td></tr><tr><td><code>csv.DictWriter(f, fieldnames=[...])</code></td><td>Create dictionary-based writer with chosen column order.</td></tr><tr><td><code>writer.writeheader()</code></td><td>Write CSV header.</td></tr><tr><td><code>writer.writerows(records)</code></td><td>Write dictionary records.</td></tr><tr><td><code>open(..., newline='')</code></td><td>Opening style used by all CSV examples in this lab.</td></tr>
+</tbody></table></div>
+<p class="memory">Never manually split CSV rows on commas when fields may contain commas.</p>
+
+<h3>F. JSON methods</h3>
+<div class="table-wrap"><table><thead><tr><th>Syntax</th><th>Direction</th><th>Returns / writes</th></tr></thead><tbody>
+<tr><td><code>json.dump(obj, f, indent=2)</code></td><td>Python → JSON</td><td>Writes to file.</td></tr>
+<tr><td><code>json.load(f)</code></td><td>JSON → Python</td><td>Returns Python data from file.</td></tr>
+<tr><td><code>json.dumps(obj)</code></td><td>Python → JSON</td><td>Returns JSON string.</td></tr>
+<tr><td><code>json.loads(text)</code></td><td>JSON → Python</td><td>Returns Python data from string.</td></tr>
+</tbody></table></div>
+<p class="memory">DUMP/LOAD = file. DUMPS/LOADS = String.</p>
+
+<h3>G. API / requests methods</h3>
+<div class="table-wrap"><table><thead><tr><th>Syntax</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>requests.get(url, timeout=10)</code></td><td>Send GET request with time limit.</td></tr><tr><td><code>r.status_code</code></td><td>HTTP status number.</td></tr><tr><td><code>r.ok</code></td><td>Quick success check used by the notebook.</td></tr><tr><td><code>r.headers['Content-Type']</code></td><td>Read content-type header.</td></tr><tr><td><code>r.json()</code></td><td>Convert JSON response body to Python.</td></tr><tr><td><code>r.raise_for_status()</code></td><td>Raise <code>HTTPError</code> for 4xx/5xx.</td></tr>
+</tbody></table></div>
+<div class="cheat-grid"><div class="cheat-card"><h3>Safe request pattern</h3><pre><code>try:
+    r = requests.get(url, timeout=10)
+    r.raise_for_status()
+    data = r.json()
+except requests.exceptions.Timeout:
+    ...
+except requests.exceptions.ConnectionError:
+    ...
+except requests.exceptions.HTTPError as err:
+    ...
+except json.JSONDecodeError:
+    ...</code></pre></div><div class="cheat-card"><h3>Status families</h3><p><b>2xx</b> success<br><b>3xx</b> redirect<br><b>4xx</b> client/request issue<br><b>5xx</b> server issue</p><p class="tiny">Examples from the notebook: 404 not found · 401 no key · 429 too many requests.</p></div></div>
+
+<h3>H. Small Python methods used in the lab</h3>
+<div class="table-wrap"><table><thead><tr><th>Syntax</th><th>Purpose in the notebook</th></tr></thead><tbody>
+<tr><td><code>dict.items()</code></td><td>Loop through dictionary key/value pairs.</td></tr><tr><td><code>list.append(x)</code></td><td>Add one item to a list.</td></tr><tr><td><code>sorted(rows, key=lambda r: r['repos'], reverse=True)</code></td><td>Sort by a selected field, largest first.</td></tr><tr><td><code>type(x)</code></td><td>Inspect runtime type.</td></tr><tr><td><code>len(x)</code></td><td>Count items/characters.</td></tr><tr><td><code>open('empty.txt','w').close()</code></td><td>Create an empty file in the notebook example.</td></tr><tr><td><code>time.sleep(...)</code></td><td>Suggested delay between repeated API calls.</td></tr>
+</tbody></table></div>
+
+<h3>I. Five must-memorize templates</h3>
+<div class="cheat-grid">
+<div class="cheat-card"><h3>1 · Read text safely</h3><pre><code>try:
+    with open(filename) as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            ...
+except FileNotFoundError:
+    ...</code></pre></div>
+<div class="cheat-card"><h3>2 · Write / append</h3><pre><code>with open('out.txt', 'w') as f:
+    f.write('value=' + str(value) + '\n')
+
+with open('out.txt', 'a') as f:
+    f.write('another line\n')</code></pre></div>
+<div class="cheat-card"><h3>3 · CSV dictionary pattern</h3><pre><code>with open('data.csv', newline='') as f:
+    for row in csv.DictReader(f):
+        print(row['name'])
+
+with open('out.csv','w',newline='') as f:
+    w = csv.DictWriter(f, fieldnames=fields)
+    w.writeheader()
+    w.writerows(rows)</code></pre></div>
+<div class="cheat-card"><h3>4 · JSON file pattern</h3><pre><code>with open('data.json','w') as f:
+    json.dump(data, f, indent=2)
+
+with open('data.json') as f:
+    data = json.load(f)</code></pre></div>
+<div class="cheat-card"><h3>5 · Fetch → parse → store</h3><pre><code>user = fetch_user(name)
+if user:
+    users.append(user)
+
+save_raw(users)
+rows = summarise(users)
+save_csv(rows)</code></pre></div>
+<div class="cheat-card"><h3>60-second memory map</h3><p><span class="memory">Files:</span> with + correct mode<br><span class="memory">Read:</span> strip → validate → convert<br><span class="memory">Errors:</span> catch specific exceptions<br><span class="memory">CSV:</span> use csv module, not split(',')<br><span class="memory">JSON:</span> s = strings<br><span class="memory">API:</span> timeout → status → JSON → exceptions<br><span class="memory">Pipeline:</span> collect → raw JSON → summary → CSV</p></div>
+</div>
+
+<div class="callout danger"><strong>Last-second traps to avoid</strong><div><b>1)</b> Using <code>'w'</code> when you mean append. <b>2)</b> Forgetting <code>str()</code> before <code>write()</code>. <b>3)</b> Using bare <code>except</code>. <b>4)</b> Using <code>split(',')</code> for real CSV. <b>5)</b> Mixing up <code>dump/load</code> with <code>dumps/loads</code>. <b>6)</b> Calling an API without a timeout. <b>7)</b> Parsing response JSON before checking request success.</div></div>
+</section>
+
+<div class="footer">End of Lab 06 — FAST NUCES, Karachi Campus · Prepared from the uploaded instructor notebook</div>
+</main>
+<script>
+const sections=[...document.querySelectorAll('[data-searchable]')];
+const search=document.getElementById('search');
+if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();sections.forEach(s=>{s.classList.toggle('hidden-by-search',q && !s.innerText.toLowerCase().includes(q));});});}
+
+document.querySelectorAll('.copy-btn').forEach(btn=>btn.addEventListener('click',async()=>{const code=btn.closest('.code-card').querySelector('code').innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',900);}catch(e){btn.textContent='Select text';}}));
+
+document.getElementById('printBtn')?.addEventListener('click',()=>window.print());
+document.getElementById('expandBtn')?.addEventListener('click',()=>{const d=document.getElementById('sourceDetails');d.open=!d.open;document.getElementById('expandBtn').textContent=d.open?'Collapse source':'Expand source';});
+
+const navLinks=[...document.querySelectorAll('.nav a')];
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-30% 0px -60% 0px',threshold:0});
+document.querySelectorAll('section[id]').forEach(s=>observer.observe(s));
+
+window.addEventListener('scroll',()=>{const h=document.documentElement;const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;document.getElementById('progress').style.width=pct+'%';});
+
+document.addEventListener('keydown',e=>{if(e.key==='/' && document.activeElement!==search){e.preventDefault();search?.focus();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='p'){/* browser print */}});
+</script>
+</body></html>

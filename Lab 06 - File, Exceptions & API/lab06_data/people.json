@@ -1,0 +1,56 @@
+{
+  "Ali": {
+    "age": 21,
+    "subjects": [
+      "Python",
+      "Maths"
+    ],
+    "contact": {
+      "email": "ali@example.com",
+      "city": "Karachi"
+    }
+  },
+  "Sara": {
+    "age": 24,
+    "subjects": [
+      "Physics",
+      "Python"
+    ],
+    "contact": {
+      "email": "sara@example.com",
+      "city": "Lahore"
+    }
+  },
+  "Bilal": {
+    "age": 24,
+    "subjects": [
+      "Chemistry",
+      "Maths"
+    ],
+    "contact": {
+      "email": "bilal@example.com",
+      "city": "Islamabad"
+    }
+  },
+  "Hina": {
+    "age": 19,
+    "subjects": [
+      "English",
+      "Python"
+    ],
+    "contact": {
+      "email": "hina@example.com",
+      "city": "Karachi"
+    }
+  },
+  "Usman": {
+    "age": 22,
+    "subjects": [
+      "Computer Science"
+    ],
+    "contact": {
+      "email": "usman@example.com",
+      "city": "Peshawar"
+    }
+  }
+}

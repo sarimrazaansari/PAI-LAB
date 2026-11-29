@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumPy + Pandas — Complete Lab Study Sheet</title>
+<style>
+:root{--bg:#0a0c10;--panel:#111318;--panel2:#171b24;--line:#252a35;--text:#d4dae8;--muted:#9ba6ba;--gold:#e8c56d;--blue:#5fb3ff;--red:#ff6b6b;--green:#6bffb8;--purple:#c4a7ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.68 "Segoe UI",Arial,sans-serif}a{color:var(--blue)}code,pre,.mono{font-family:Consolas,"JetBrains Mono",monospace}code{color:var(--green);background:#0b0e13;padding:.12em .32em;border-radius:5px}pre{background:#090b0f;border:1px solid var(--line);padding:16px;border-radius:12px;overflow:auto;line-height:1.55;color:#dfe6f5;font-size:.9rem}pre code{background:none;color:inherit;padding:0}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1500px;margin:auto}.sidebar{height:100vh;position:sticky;top:0;overflow:auto;padding:22px 16px;background:#0d1016;border-right:1px solid var(--line)}.brand{font-weight:800;color:var(--gold);font-size:1.1rem;margin:0 0 16px}.sidebar a{display:block;text-decoration:none;color:var(--muted);padding:6px 9px;border-radius:7px;font-size:.9rem}.sidebar a:hover{background:var(--panel2);color:var(--text)}main{padding:32px clamp(18px,4vw,60px) 90px;min-width:0}.hero{padding:34px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(130deg,#171b24,#0e1118);margin-bottom:24px}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;font-weight:700}.hero h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.12;margin:.5rem 0}.hero p{max-width:850px;color:var(--muted)}h2{margin-top:54px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:1.8rem}h3{color:var(--blue);margin-top:30px}h4{color:var(--gold);margin-bottom:8px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.callout{border-left:3px solid var(--gold);background:#171710;padding:12px 15px;border-radius:0 9px 9px 0;margin:14px 0}.good{border-left-color:var(--green);background:#0d1915}.warn{border-left-color:var(--red);background:#1b1114}.muted{color:var(--muted)}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.94rem}th,td{text-align:left;border:1px solid var(--line);padding:9px 11px;vertical-align:top}th{background:#1b202b;color:var(--gold)}tr:nth-child(even) td{background:#0e1117}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted);font-size:.8rem}.search{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#090b0f;color:var(--text);margin:10px 0 14px}.quiz button,.topbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer}.answer{display:none;color:var(--green);margin-top:8px}.show{display:block}.cheat td:first-child{white-space:nowrap;color:var(--green)}.task{border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0;background:var(--panel)}.task h3{margin-top:0}.small{font-size:.9rem;color:var(--muted)}.top{position:fixed;bottom:18px;right:18px;background:var(--gold);color:#111;border:0;padding:10px 14px;border-radius:99px;cursor:pointer;font-weight:700}
+@media(max-width:900px){.layout{display:block}.sidebar{display:none}main{padding:18px}.grid{grid-template-columns:1fr}.hero{padding:23px}pre{font-size:.82rem}}
+@media print{body{background:white;color:#111}.sidebar,.top{display:none}.layout{display:block}main{padding:0}.hero,.card,.task,pre{background:white;color:#111;border:1px solid #bbb;break-inside:avoid}code{color:#111;background:#eee}a{color:#111}h2,h3,h4{color:#111}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar">
+<div class="brand">NUMPY × PANDAS</div>
+<input class="search" id="navSearch" placeholder="Filter sections…" aria-label="Filter navigation">
+<div id="navLinks">
+<a href="#start">Start here</a><a href="#numpy-basics">1 · NumPy basics</a><a href="#numpy-index">2 · Indexing & views</a><a href="#numpy-shape">3 · Shape & broadcasting</a><a href="#numpy-vector">4 · Vectorization & statistics</a><a href="#numpy-random">5 · Random & linear algebra</a><a href="#numpy-examples">6 · Worked examples</a><a href="#numpy-tasks">7 · NumPy class tasks</a><a href="#pandas-basics">8 · Pandas basics</a><a href="#pandas-inspect">9 · Inspect, select, filter</a><a href="#pandas-clean">10 · Clean & transform</a><a href="#pandas-group">11 · Sort & group</a><a href="#pandas-merge">12 · Merge, reshape, save</a><a href="#pandas-tasks">13 · Pandas class tasks</a><a href="#cheat">14 · Exam cheat sheet</a>
+</div>
+</nav>
+<main>
+<header class="hero" id="start">
+<div class="eyebrow">Beginner-friendly · Based on Lab 07 + Lab 08 notebooks</div>
+<h1>NumPy & Pandas<br>Complete Lab Study Sheet</h1>
+<p>Start from zero, learn what each operation means, understand the notebook examples, and finish with solved class tasks and a compact exam cheat sheet. The notebooks' <b>“Your turn” and home-task sections are intentionally excluded</b>; the five class tasks in each lab are solved here.</p>
+<div><span class="pill">Python</span> <span class="pill">NumPy arrays</span> <span class="pill">Pandas tables</span> <span class="pill">Exam revision</span></div>
+</header>
+
+<section class="card">
+<h3>How to use this sheet</h3>
+<ol><li>Read the explanation before copying code.</li><li>Run code in a notebook after importing the library.</li><li>Always check <code>shape</code> when working with arrays/tables.</li><li>For NumPy class tasks, the point is to use vectorized expressions rather than Python loops unless the task explicitly asks for timing loops.</li><li>The Pandas class tasks expect the three CSV files supplied with Lab 08: <code>students.csv</code>, <code>enrollments.csv</code>, and <code>courses.csv</code>.</li></ol>
+<pre><code>import numpy as np
+import pandas as pd
+import os
+import sys</code></pre>
+</section>
+
+<h2 id="numpy-basics">1. NumPy: why it exists and how arrays work</h2>
+<p><b>NumPy</b> means Numerical Python. It gives us compact, fast arrays and mathematical operations over whole arrays. A Python list can hold mixed types and is flexible; a NumPy <code>ndarray</code> normally holds one common data type and stores values in a regular block of memory. This makes numeric work faster and often more memory-efficient.</p>
+<div class="grid">
+<div class="card"><h3>Python list</h3><pre><code>values = [10, 20, 30]
+print(values * 2)
+# [10, 20, 30, 10, 20, 30]</code></pre><p>Multiplying a list repeats it.</p></div>
+<div class="card"><h3>NumPy array</h3><pre><code>a = np.array([10, 20, 30])
+print(a * 2)
+# [20 40 60]</code></pre><p>Multiplication is element-by-element arithmetic.</p></div>
+</div>
+<h3>1.1 Creating arrays</h3>
+<pre><code>np.array([2, 4, 6])          # build from values
+np.arange(2, 10, 2)          # [2, 4, 6, 8]; stop is excluded
+np.linspace(0, 1, 5)         # 5 evenly spaced values, endpoints included
+np.zeros((2, 3))             # 2 rows x 3 columns, all zero
+np.ones((2, 3))              # all ones
+np.full((2, 3), 7)           # fill with 7
+np.eye(3)                    # 3 x 3 identity matrix
+np.empty((2, 3))             # allocated, values are not initialized
+np.zeros_like(a)             # same shape as a, filled with zeros
+np.arange(12).reshape(3, 4)  # create 12 values, arrange as 3 x 4</code></pre>
+<p><code>arange(start, stop, step)</code> is like a numeric range; the stop is excluded. <code>linspace(start, stop, num)</code> chooses an exact number of points and normally includes both endpoints. <code>reshape</code> changes the arrangement, not the number of elements.</p>
+<h3>1.2 Dimensions, shape, size and dtype</h3>
+<table><tr><th>Term</th><th>Meaning</th><th>Example</th></tr><tr><td><code>ndim</code></td><td>Number of axes/dimensions</td><td><code>[1,2,3]</code> has 1; a grid has 2</td></tr><tr><td><code>shape</code></td><td>Length along each axis</td><td>3 × 4 table → <code>(3, 4)</code></td></tr><tr><td><code>size</code></td><td>Total number of elements</td><td>shape (3,4) → 12</td></tr><tr><td><code>dtype</code></td><td>Stored element type</td><td><code>int64</code>, <code>float64</code>, <code>uint8</code></td></tr><tr><td><code>nbytes</code></td><td>Bytes used by array element storage</td><td>12 int64 values usually 96 bytes</td></tr></table>
+<pre><code>a = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.ndim)    # 2
+print(a.shape)   # (2, 3)
+print(a.size)    # 6
+print(a.dtype)   # integer dtype chosen by NumPy
+print(a.nbytes)  # size * bytes per element</code></pre>
+<p>A vector with shape <code>(3,)</code> is one-dimensional; it is not automatically a row matrix <code>(1,3)</code> or column matrix <code>(3,1)</code>.</p>
+<h3>1.3 Data types and overflow</h3>
+<ul><li>NumPy chooses a common type for an array. Mixing numbers with text often turns all elements into strings.</li><li>Assigning a decimal into an integer array converts it to an integer, discarding the fractional part: <code>9.9</code> becomes <code>9</code>.</li><li><code>uint8</code> stores integers 0–255, commonly for image pixels. Small fixed-width integer types can overflow/wrap; don't rely on overflow for ordinary calculations.</li><li>Use an explicit dtype when needed: <code>np.array([1,2], dtype=np.float32)</code>.</li></ul>
+<h3>1.4 Structured arrays (brief note)</h3>
+<p>A structured array lets each record have named fields with different types, for example a student name, height and class. It is useful for fixed record-like data, although Pandas is usually more convenient for table analysis.</p>
+<pre><code>students = np.array(
+    [("Ali", 170.5, 2), ("Sara", 162.0, 1)],
+    dtype=[("name", "U20"), ("height", "f4"), ("class", "i4")]
+)
+print(students["name"])</code></pre>
+
+<h2 id="numpy-index">2. NumPy indexing, slicing, masks, and copies</h2>
+<h3>2.1 Indexing and slicing</h3>
+<p>Python positions start at zero. In a 2-D array use <code>a[row, column]</code>. A slice <code>start:stop</code> includes the start but excludes the stop. Negative positions count from the end.</p>
+<pre><code>a = np.arange(1, 13).reshape(3, 4)
+print(a[0, 0])     # 1: first row, first column
+print(a[1, 2])     # 7: second row, third column
+print(a[0])        # entire first row
+print(a[:, 1])     # every row, column 1
+print(a[:2, -2:])  # first two rows, last two columns
+print(a.T)         # transpose: rows and columns swap</code></pre>
+<p>Read <code>:</code> as “take all positions along this axis.” So <code>a[:, 1]</code> means all rows, column 1.</p>
+<h3>2.2 Views versus copies — a common exam trap</h3>
+<p>A <b>view</b> is another window onto the same memory. Changing it can change the original. A <b>copy</b> owns separate data.</p>
+<pre><code>a = np.arange(6)
+view = a[1:4]       # basic slice: view
+view[0] = 99
+print(a)             # original changes
+
+b = np.arange(6)
+copy = b[[1, 2, 3]]  # fancy indexing: copy
+copy[0] = 99
+print(b)             # unchanged</code></pre>
+<table><tr><th>Operation</th><th>Typical result</th></tr><tr><td>Basic slice: <code>a[2:5]</code>, <code>a[:, 1]</code></td><td>View</td></tr><tr><td>Boolean mask: <code>a[a &gt; 5]</code></td><td>Copy</td></tr><tr><td>Fancy indexing: <code>a[[0, 3, 5]]</code></td><td>Copy</td></tr><tr><td><code>a.copy()</code>, <code>a.flatten()</code></td><td>Copy</td></tr><tr><td><code>a.ravel()</code>, transpose and many reshapes</td><td>View when possible; otherwise a copy may be needed</td></tr></table>
+<p>When you need an independent slice, write <code>part = a[:2].copy()</code>.</p>
+<h3>2.3 Boolean masks and fancy indexing</h3>
+<p>A boolean condition produces a True/False array. Using it inside brackets selects only values where the condition is True. Combine multiple conditions with <code>&amp;</code> (AND), <code>|</code> (OR), and <code>~</code> (NOT); wrap each condition in parentheses.</p>
+<pre><code>a = np.array([12, 55, 43, 80, 67])
+print(a[a > 50])                        # [55 80 67]
+print(a[(a >= 40) & (a <= 70)])          # [55 43 67]
+print(a[(a < 40) | (a > 70)])            # [12 80]
+print(np.count_nonzero(a < 50))          # count of failing values
+print(np.where(a < 50, 50, a))           # replace values below 50 with 50</code></pre>
+<p><code>np.where(condition, value_if_true, value_if_false)</code> chooses element by element. It returns a new array; it does not modify the original unless you assign the result back.</p>
+
+<h2 id="numpy-shape">3. Reshaping, axes and broadcasting</h2>
+<h3>3.1 Reshape, flatten and transpose</h3>
+<pre><code>a = np.arange(24)
+m = a.reshape(4, 6)       # 4 rows, 6 columns
+cube = a.reshape(2, 3, 4)
+guess = a.reshape(6, -1)  # NumPy infers the missing dimension: 6 x 4
+flat_view = m.ravel()     # flatten; view when possible
+flat_copy = m.flatten()   # flatten into a copy
+transposed = m.T          # shape (6, 4)
+print(m.shape, cube.shape, guess.shape, transposed.shape)</code></pre>
+<p>The product of the new dimensions must equal the original number of values. The special dimension <code>-1</code> tells NumPy to calculate that dimension automatically.</p>
+<h3>3.2 What does axis mean?</h3>
+<p>For a 2-D array, <code>axis=0</code> collapses rows and leaves one result per column; <code>axis=1</code> collapses columns and leaves one result per row. Imagine the axis named is the direction you reduce across.</p>
+<pre><code>a = np.array([[1, 2, 3], [4, 5, 6]])
+print(a.sum())          # 21: all values
+print(a.sum(axis=0))    # [5 7 9]: sum each column
+print(a.sum(axis=1))    # [6 15]: sum each row
+print(a.mean(axis=0))   # mean of each column</code></pre>
+<h3>3.3 Broadcasting</h3>
+<p><b>Broadcasting</b> lets NumPy combine arrays of different shapes without manually repeating data. Compare shapes from the rightmost dimension toward the left. Each pair must be equal, or one of them must be 1. Missing dimensions behave like 1. If neither rule applies, NumPy raises <code>ValueError</code>.</p>
+<table><tr><th>Shapes</th><th>Works?</th><th>Result</th><th>Why</th></tr><tr><td><code>(4,6)</code> + <code>(6,)</code></td><td>Yes</td><td><code>(4,6)</code></td><td>6 matches last dimension</td></tr><tr><td><code>(4,6)</code> + <code>(4,)</code></td><td>No</td><td>—</td><td>6 and 4 conflict</td></tr><tr><td><code>(4,6)</code> + <code>(4,1)</code></td><td>Yes</td><td><code>(4,6)</code></td><td>1 expands across columns</td></tr><tr><td><code>(3,1)</code> + <code>(1,5)</code></td><td>Yes</td><td><code>(3,5)</code></td><td>Both singleton dimensions expand</td></tr></table>
+<pre><code>col = np.array([[10], [20], [30]])  # (3,1)
+row = np.array([1, 2, 3, 4])        # (4,)
+print((col + row).shape)            # (3,4)
+print(np.ones((4, 6)) + np.ones((4, 1))) # works
+# Add a new axis to turn a vector (4,) into a column (4,1):
+v = np.array([1, 2, 3, 4])
+print(v[:, np.newaxis].shape)       # (4,1)</code></pre>
+<h3>3.4 keepdims</h3>
+<p>When reducing one axis, <code>keepdims=True</code> keeps that axis with length 1. That often makes the result broadcastable back against the original array.</p>
+<pre><code>a = np.array([[1, 2, 3], [4, 5, 6]])
+row_means = a.mean(axis=1, keepdims=True)  # shape (2,1)
+centred = a - row_means                    # subtract each row's mean
+print(centred)</code></pre>
+
+<h2 id="numpy-vector">4. Vectorization, universal functions and statistics</h2>
+<p><b>Vectorization</b> means writing one expression that operates on all elements instead of explicitly looping in Python. NumPy arrays use a common dtype and many operations run in compiled code, so vectorized code is usually shorter and faster.</p>
+<pre><code>a = np.array([1, 4, 9, 16])
+print(np.sqrt(a))                    # square roots
+print(np.exp([0, 1]))                # exponential e^x
+print(np.round(np.log(a), 3))        # natural logarithm, rounded
+print(np.abs([-3, 3]))               # absolute value
+print(np.maximum([1,5,3], [4,2,3])) # elementwise maximum
+print(2 * a + 1)                     # vectorized formula</code></pre>
+<h3>4.1 Aggregation and useful statistics</h3>
+<table><tr><th>Method</th><th>Meaning</th></tr><tr><td><code>sum()</code></td><td>Total</td></tr><tr><td><code>mean()</code></td><td>Arithmetic average</td></tr><tr><td><code>median()</code> / <code>np.median(a)</code></td><td>Middle value</td></tr><tr><td><code>std()</code> / <code>np.std(a)</code></td><td>Standard deviation</td></tr><tr><td><code>var()</code> / <code>np.var(a)</code></td><td>Variance</td></tr><tr><td><code>min()</code>, <code>max()</code></td><td>Smallest/largest value</td></tr><tr><td><code>argmax()</code>, <code>argmin()</code></td><td>Index of largest/smallest value in flattened order by default</td></tr><tr><td><code>np.count_nonzero(condition)</code></td><td>Count True values</td></tr><tr><td><code>np.cumsum(a)</code></td><td>Running cumulative total</td></tr><tr><td><code>np.sort(a)</code></td><td>Sorted copy</td></tr><tr><td><code>np.argsort(a)</code></td><td>Indices that would sort the values</td></tr><tr><td><code>np.clip(a, low, high)</code></td><td>Limit values to a range</td></tr><tr><td><code>np.allclose(a,b)</code></td><td>Check numeric arrays are approximately equal</td></tr><tr><td><code>np.array_equal(a,b)</code></td><td>Check exact equality and shape</td></tr></table>
+<pre><code>data = np.array([12, 7, 40, 3, 25, 18])
+print(data.mean(), data.std(), data.var())
+print(np.median(data), data.min(), data.max())
+print(np.sort(data))
+print(np.argsort(data))
+print(np.cumsum(data))
+idx = data.argmax()
+print("largest value:", data[idx])</code></pre>
+<p>To convert a flattened index back to a 2-D coordinate, use <code>np.unravel_index(a.argmax(), a.shape)</code>.</p>
+<h3>4.2 Random numbers</h3>
+<p>The notebook uses NumPy's modern generator API. A fixed seed makes results repeatable, which is valuable for debugging and reproducible lab answers.</p>
+<pre><code>rng = np.random.default_rng(seed=42)
+rng.integers(1, 7, size=5)                  # 5 integers, 1 through 6
+rng.random(3)                               # 3 floats in [0,1)
+rng.normal(loc=70, scale=10, size=4)        # normal distribution
+rng.choice([2, 5, 9, 10], size=(2, 2))      # choose from given values
+deck = np.arange(10)
+rng.shuffle(deck)                           # shuffles deck in place
+shuffled_copy = rng.permutation(5)          # returns a permutation</code></pre>
+<h3>4.3 Image arrays and integer safety</h3>
+<p>A colour image can be represented as an array with shape <code>(height, width, 3)</code>; the last axis represents red, green and blue channels. Pixel values are often <code>uint8</code> (0–255). Before adding brightness, widen the integer type, clip to the legal range, and convert back.</p>
+<pre><code>image = rng.integers(0, 256, size=(4,4,3), dtype=np.uint8)
+grey = image.mean(axis=2)        # average R, G, B for each pixel
+red_top_left = image[:2, :2, 0]  # red channel in top-left block
+right = np.clip(image.astype(np.int16) + 40, 0, 255).astype(np.uint8)</code></pre>
+
+<h2 id="numpy-random">5. Linear algebra essentials</h2>
+<p>For arrays, <code>*</code> means element-wise multiplication. <code>@</code> means matrix multiplication. For matrix multiplication, <code>(m,n) @ (n,p)</code> gives shape <code>(m,p)</code>; the inner dimensions must match.</p>
+<pre><code>A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+print(A * B)       # elementwise product
+print(A @ B)       # matrix product
+print(np.dot(A,B)) # same matrix product for these 2-D arrays
+
+A = np.array([[4., 7.], [2., 6.]])
+print(np.linalg.det(A))   # determinant
+print(np.linalg.inv(A))   # inverse (if nonsingular)
+vals, vecs = np.linalg.eig(A)  # eigenvalues and eigenvectors
+coef = np.array([[2., 1.], [1., 3.]])
+rhs = np.array([8., 13.])
+solution = np.linalg.solve(coef, rhs) # solve coef @ x = rhs
+print(np.allclose(coef @ solution, rhs))</code></pre>
+<p><code>np.linalg.solve(A, b)</code> is generally preferable to explicitly calculating an inverse when solving a linear system.</p>
+
+<h2 id="numpy-examples">6. NumPy worked examples</h2>
+<h3>6.1 Standardization</h3>
+<p>Standardizing each column means subtracting its column mean and dividing by its standard deviation. Each non-constant column will then have mean about 0 and standard deviation about 1.</p>
+<pre><code>data = rng.integers(30, 100, size=(6, 3))
+standard = (data - data.mean(axis=0)) / data.std(axis=0)
+print(standard.round(2))
+print(standard.mean(axis=0).round(10))
+print(standard.std(axis=0).round(10))</code></pre>
+<p>Use <code>axis=0</code> because the goal is to standardize each column/subject independently. A constant column has standard deviation zero and needs special handling to avoid division by zero.</p>
+
+<h2 id="numpy-tasks">7. NumPy class tasks — solved</h2>
+<div class="callout good">Run the setup imports first. The class tasks are solved using the notebook's stated requirements. Where a task asks for no loops, the solution uses NumPy expressions instead of Python loops.</div>
+<div class="task"><h3>C1 — Array Workshop</h3><p>Create arrays without typing every value, inspect attributes, demonstrate dtype behavior and compare approximate memory use.</p><pre><code>arrays = [
+    np.arange(22, 50, 2),
+    np.arange(1, 19, 2).reshape(3, 3),
+    np.linspace(0, 2, 10),
+    np.eye(4),
+    np.zeros((2, 3, 4))
+]
+for arr in arrays:
+    print("\\nArray:\\n", arr)
+    print("shape:", arr.shape, "ndim:", arr.ndim, "size:", arr.size,
+          "dtype:", arr.dtype, "nbytes:", arr.nbytes)
+
+integer_array = np.array([1, 2, 3])
+integer_array[0] = 9.9
+print("decimal into integer:", integer_array) # 9.9 is truncated to 9
+print("int8 overflow:", np.array([120, 125], dtype=np.int8) + 10)
+print("mixed values:", np.array([1, 2, "three"])) # common text dtype
+
+python_list = list(range(10000))
+numpy_array = np.arange(10000)
+list_bytes = sys.getsizeof(python_list) + sum(sys.getsizeof(v) for v in python_list)
+array_bytes = numpy_array.nbytes
+print("list bytes:", list_bytes, "array bytes:", array_bytes,
+      "ratio:", round(list_bytes / array_bytes, 2))</code></pre><p class="small">The task itself asks to loop over the five created arrays to print each one's properties, so that loop is appropriate. Memory estimates depend on Python/platform details.</p></div>
+<div class="task"><h3>C2 — The Marks Table</h3><pre><code>rng = np.random.default_rng(42)
+marks = rng.integers(30, 101, size=(6, 4))
+print("Marks:\\n", marks)
+print("Third student:", marks[2])
+print("Second subject:", marks[:, 1])
+print("First 3 students, last 2 subjects:\\n", marks[:3, -2:])
+print("Marks >= 50:", marks[marks >= 50])
+print("Marks from 60 to 85:", marks[(marks >= 60) & (marks <= 85)])
+print("Failing count:", np.count_nonzero(marks < 50))
+print("Failing marks lifted to 50:\\n", np.where(marks < 50, 50, marks))
+
+view_source = marks.copy()
+first_two = view_source[:2]
+first_two[:] = 999
+print("Original after view change:\\n", view_source)
+
+copy_source = marks.copy()
+first_two_copy = copy_source[:2].copy()
+first_two_copy[:] = 999
+print("Original after copy change:\\n", copy_source)
+# Basic slices are views; boolean masks and fancy indexing return copies.</code></pre></div>
+<div class="task"><h3>C3 — Reshaping and Broadcasting Drills</h3><pre><code>a = np.arange(24)
+m46 = a.reshape(4, 6)
+m234 = a.reshape(2, 3, 4)
+m6 = a.reshape(6, -1)
+print(m46.shape, m234.shape, m6.shape)
+
+r = m46.ravel()
+f = m46.flatten()
+print("ravel shares memory:", np.shares_memory(r, m46))
+print("flatten shares memory:", np.shares_memory(f, m46))
+print("transposed shape:", m46.T.shape)
+
+# Test broadcast shapes and catch invalid pairs.
+for left_shape, right_shape in [
+    ((4, 6), (6,)), ((4, 6), (4,)),
+    ((4, 6), (4, 1)), ((3, 1), (1, 5))
+]:
+    try:
+        print(left_shape, "+", right_shape,
+              "->", (np.ones(left_shape) + np.ones(right_shape)).shape)
+    except ValueError as err:
+        print(left_shape, "+", right_shape, "-> ValueError:", err)
+
+print("repair shape:", (np.ones((4, 6)) + np.ones((4, 1))).shape)
+marks_table = np.arange(12).reshape(4, 3) + 60
+weights = np.array([0.25, 0.35, 0.40])
+weighted = marks_table * weights
+print("Weighted marks:\\n", weighted)
+print("Weighted totals:", weighted.sum(axis=1))</code></pre><p><b>Expected broadcast verdict:</b> (4,6)+(6,) works; (4,6)+(4,) fails; (4,6)+(4,1) works; (3,1)+(1,5) produces (3,5). For a per-row value in a 4×6 table, reshape the (4,) vector to (4,1) with <code>[:, np.newaxis]</code>.</p></div>
+<div class="task"><h3>C4 — Vectorization Contest</h3><p>This solution compares a Python loop with a vectorized NumPy expression for each requested operation. Timing varies by machine; the speed-up is not a fixed number.</p><pre><code>import time
+
+rng = np.random.default_rng(7)
+x = rng.standard_normal(1_000_000)
+results = []
+
+def timed_pair(label, loop_fn, vector_fn, check_fn):
+    start = time.perf_counter()
+    loop_result = loop_fn()
+    loop_time = time.perf_counter() - start
+    start = time.perf_counter()
+    vector_result = vector_fn()
+    vector_time = time.perf_counter() - start
+    print(label, "agrees:", check_fn(loop_result, vector_result))
+    speedup = loop_time / vector_time if vector_time else float("inf")
+    results.append((label, loop_time, vector_time, speedup))
+
+timed_pair("3x^2+2x+1",
+    lambda: np.array([3*v*v + 2*v + 1 for v in x]),
+    lambda: 3*x**2 + 2*x + 1, np.allclose)
+timed_pair("count > 0.5",
+    lambda: sum(v > 0.5 for v in x),
+    lambda: np.count_nonzero(x > 0.5), lambda a,b: a == b)
+
+mean_x = x.mean()
+timed_pair("sum squares above mean",
+    lambda: sum(v*v for v in x if v > mean_x),
+    lambda: np.sum(x[x > mean_x]**2), np.allclose)
+timed_pair("negative to zero",
+    lambda: np.array([v if v >= 0 else 0 for v in x]),
+    lambda: np.where(x < 0, 0, x), np.allclose)
+
+print("Operation | Loop seconds | NumPy seconds | Speed-up")
+for label, lt, vt, speed in results:
+    print(f"{label} | {lt:.6f} | {vt:.6f} | {speed:.2f}x")
+# NumPy arrays use homogeneous typed elements. Vectorized loops run in compiled code;
+# Python loops run in the interpreter and repeatedly handle Python objects.</code></pre></div>
+<div class="task"><h3>C5 — A Class Result Sheet</h3><pre><code>subjects = ["Physics", "Chemistry", "Maths", "English", "Computing"]
+rng = np.random.default_rng(2026)
+marks = rng.integers(0, 101, size=(10, 5))
+roll_numbers = np.arange(1, 11)
+
+print("Original marks:\\n", marks)
+print("Totals:", marks.sum(axis=1))
+print("Averages:", marks.mean(axis=1).round(2))
+print("Subject means:", dict(zip(subjects, marks.mean(axis=0).round(2))))
+print("Subject highest:", dict(zip(subjects, marks.max(axis=0))))
+print("Subject lowest:", dict(zip(subjects, marks.min(axis=0))))
+
+means = marks.mean(axis=0, keepdims=True)
+stds = marks.std(axis=0, keepdims=True)
+standardised = np.divide(marks-means, stds,
+    out=np.zeros_like(marks, dtype=float), where=stds != 0)
+print("Standardised:\\n", standardised.round(3))
+
+grades = np.where(marks >= 90, "A", np.where(marks >= 80, "B",
+         np.where(marks >= 70, "C", np.where(marks >= 60, "D", "F"))))
+print("Grades:\\n", grades)
+topper_index = np.argmax(marks.sum(axis=1))
+print("Topper roll number:", roll_numbers[topper_index])
+weakest_index = np.argmin(marks.mean(axis=0))
+print("Hardest subject:", subjects[weakest_index])
+
+weights = np.ones(len(subjects))
+weights[weakest_index] = 1.05
+bonus_marks = np.clip(marks * weights, 0, 100)
+print("After bonus:\\n", bonus_marks)
+np.savetxt("Lab07_final_marks.txt", bonus_marks, fmt="%.2f")
+loaded = np.loadtxt("Lab07_final_marks.txt")
+print("Round trip matches:", np.allclose(bonus_marks, loaded))</code></pre><p><b>Interpretation:</b> row-wise totals/averages use <code>axis=1</code>; per-subject statistics use <code>axis=0</code>. <code>argmax</code> returns an index, so use it to index the roll-number or subject list. The grading cutoffs are exactly those stated in the class task.</p></div>
+
+<h2 id="pandas-basics">8. Pandas: Series, DataFrame and alignment</h2>
+<p><b>Pandas</b> is built for labelled, tabular data. NumPy is the array/math layer; Pandas adds row labels, column names, missing-data tools, joins and reports.</p>
+<h3>8.1 Series</h3>
+<p>A <b>Series</b> is one labelled column: values plus an index. A <b>DataFrame</b> is a table of columns that share a row index.</p>
+<pre><code>s = pd.Series([78, 45, 90], index=["Ali", "Sara", "Bilal"])
+print(s)
+print(s["Sara"])  # label-based lookup
+print(s.mean())   # average of values</code></pre>
+<p>Important: Pandas arithmetic aligns Series by their index labels, not simply by their position. If two Series have different labels, the result aligns matching labels and unmatched labels may become <code>NaN</code>.</p>
+<pre><code>a = pd.Series([10, 20], index=["x", "y"])
+b = pd.Series([1, 2], index=["y", "x"])
+print(a + b)  # x: 12, y: 21 because labels align</code></pre>
+<h3>8.2 DataFrame</h3>
+<pre><code>df = pd.DataFrame({
+    "name": ["Ali", "Sara", "Bilal"],
+    "marks": [78, 45, 90],
+    "section": ["A", "B", "A"]
+})
+print(df)
+print(df.shape)      # (rows, columns)
+print(df.columns)    # column labels
+print(df.index)      # row labels
+print(df.size)       # rows * columns
+print(df.dtypes)     # dtype of each column</code></pre>
+<p>A dictionary of equal-length lists is a common way to create a DataFrame. The index is row labels (0, 1, 2 by default); it is not automatically a data column.</p>
+<h3>8.3 Loading and saving files</h3>
+<table><tr><th>Read</th><th>Write</th><th>Use</th></tr><tr><td><code>pd.read_csv(path)</code></td><td><code>df.to_csv(path, index=False)</code></td><td>CSV text table</td></tr><tr><td><code>pd.read_json(path)</code></td><td><code>df.to_json(path)</code></td><td>JSON data</td></tr><tr><td><code>pd.read_excel(path)</code></td><td><code>df.to_excel(path, index=False)</code></td><td>Excel workbook</td></tr></table>
+<p><code>index=False</code> prevents the DataFrame's row index from being written as an extra CSV column. Keep the index only when it is meaningful or intentionally part of the report.</p>
+
+<h2 id="pandas-inspect">9. Inspect, select and filter DataFrames</h2>
+<h3>9.1 Inspect before analysis</h3>
+<pre><code>students = pd.read_csv("students.csv")
+print(students.shape)
+print(students.head())       # first 5 rows
+print(students.head(3))      # first 3 rows
+print(students.tail())       # last 5 rows
+students.info()              # non-null counts and dtypes
+print(students.describe())   # numeric summary
+print(students["section"].value_counts())
+print("unique cities:", students["city"].nunique())
+print(students["section"].unique())</code></pre>
+<p><code>info()</code> tells you column types and non-missing counts. <code>describe()</code> gives numeric summaries, but not every numeric column is a meaningful measurement: averaging admission years may not answer a useful question. <code>value_counts()</code> reveals spelling variants that <code>info()</code> cannot.</p>
+<h3>9.2 Series versus DataFrame selection</h3>
+<pre><code>students["name"]                 # one Series
+students[["name", "cgpa"]]       # two-column DataFrame
+students[["name", "cgpa"]].head(3)</code></pre>
+<p>Single brackets with a string select one column and return a Series. Double brackets with a list of column names return a DataFrame, even for one requested column.</p>
+<h3>9.3 loc versus iloc</h3>
+<table><tr><th>Method</th><th>Uses</th><th>Example</th><th>Slice end?</th></tr><tr><td><code>loc</code></td><td>Index labels and column labels</td><td><code>df.loc[0, "name"]</code></td><td>Label slices include end label</td></tr><tr><td><code>iloc</code></td><td>Integer positions, starting at zero</td><td><code>df.iloc[0, 1]</code></td><td>Position slices exclude end</td></tr></table>
+<pre><code>print(students.loc[0, "name"])       # row label 0, column name
+print(students.iloc[0, 1])           # first row, second column
+print(students.loc[0:2, ["name","cgpa"]]) # labels 0 through 2
+print(students.iloc[0:2, 0:3])       # positions 0,1 and columns 0,1,2
+
+idx = students.set_index("roll_no")
+print(idx.loc["22K-1014", "name"])   # index label is a roll number</code></pre>
+<h3>9.4 Filtering</h3>
+<pre><code>students[students["cgpa"] > 3.5]
+students[(students["cgpa"] > 3.0) & (students["city"] == "Karachi")]
+students[students["city"].isin(["Lahore", "Quetta"])]
+students[students["cgpa"].between(2.5, 3.0)]
+students.query("cgpa > 3.5 and city == 'Karachi'")</code></pre>
+<p>Use <code>&amp;</code> for AND and <code>|</code> for OR in Pandas boolean masks; put each condition in parentheses. Python's <code>and</code>/<code>or</code> tries to evaluate a whole Series as one True/False value and raises an error. <code>isin([...])</code> checks membership in a list of values; <code>between(low, high)</code> selects a range (inclusive by default).</p>
+
+<h2 id="pandas-clean">10. Missing values, duplicates, and column transformation</h2>
+<h3>10.1 Find and handle missing values</h3>
+<pre><code>print(students.isna().sum())          # missing count per column
+print(students.isna().sum().sum())    # total missing cells
+print(students[students["cgpa"].isna()])
+print(students.dropna().shape)        # drop rows with any missing value
+print(students.dropna(subset=["cgpa"]).shape) # only require CGPA present
+
+filled = students.copy()
+filled["cgpa"] = filled["cgpa"].fillna(filled["cgpa"].mean().round(2))
+filled["city"] = filled["city"].fillna("Unknown")</code></pre>
+<p><code>isna()</code> marks missing cells; <code>sum()</code> counts True values. A blanket <code>dropna()</code> can remove rows because of a missing value in an otherwise unimportant column. Use <code>subset</code> to specify which columns are essential. Filling with the mean is defensible for a numeric measurement such as CGPA when the lab specifies it; a missing city should not be guessed, so use the explicit label <code>"Unknown"</code>.</p>
+<h3>10.2 Duplicates and text cleanup</h3>
+<pre><code>print(students.duplicated().sum())
+print(students[students.duplicated(keep=False)])
+clean = students.drop_duplicates().copy()
+clean["section"] = clean["section"].str.strip().str.upper()
+print(clean["section"].unique())
+print(clean["section"].value_counts())</code></pre>
+<p><code>drop_duplicates()</code> returns rows with duplicate records removed. <code>keep=False</code> marks every member of a duplicate group. The <code>.str</code> accessor applies string operations to each value in a text column: <code>strip()</code> removes leading/trailing whitespace, and <code>upper()</code> standardizes case. Cleaning matters: <code>"BAI-3A"</code>, <code>" bai-3a "</code>, and <code>"BAI-3a"</code> otherwise count as different categories.</p>
+<h3>10.3 Transform columns with apply, map and str</h3>
+<pre><code>enroll = pd.read_csv("enrollments.csv").dropna(subset=["marks"]).copy()
+enroll["passed"] = enroll["marks"] >= 50
+
+def grade(mark):
+    if mark >= 80: return "A"
+    if mark >= 70: return "B"
+    if mark >= 60: return "C"
+    if mark >= 50: return "D"
+    return "F"
+
+enroll["grade"] = enroll["marks"].apply(grade)
+points = {"A": 4.0, "B": 3.0, "C": 2.0, "D": 1.0, "F": 0.0}
+enroll["points"] = enroll["grade"].map(points)
+
+st = students.drop_duplicates().copy()
+st["first_name"] = st["name"].str.split().str[0]
+st["initials"] = (st["name"].str.split().str[0].str[0] +
+                  st["name"].str.split().str[-1].str[0])</code></pre>
+<p><code>apply(function)</code> runs a function on each Series value. Use it when the transformation needs custom logic, such as grade bands. <code>map(dictionary)</code> replaces each value using a lookup table, such as letter grade to grade points. <code>.str.split()</code> splits text into pieces; <code>.str[0]</code> picks the first piece or character after splitting.</p>
+
+<h2 id="pandas-group">11. Sorting and grouping</h2>
+<h3>11.1 Sorting</h3>
+<pre><code>students.sort_values("cgpa")                         # ascending by default
+students.sort_values("cgpa", ascending=False)       # highest first
+students.sort_values(["section", "cgpa"],
+                     ascending=[True, False])       # section A-Z, CGPA high-low
+students.nlargest(3, "cgpa")                        # top 3 CGPAs</code></pre>
+<p>Sorting methods return a new DataFrame; save the result or use it directly. For multiple keys, supply a matching list of ascending flags.</p>
+<h3>11.2 groupby: split, apply, combine</h3>
+<p><code>groupby</code> separates rows by category, calculates a statistic for each group, and combines the results. It replaces a manual loop for common reports.</p>
+<pre><code>enroll.groupby("course_code")["marks"].mean().round(2)
+enroll.groupby("course_code")["marks"].agg(["count", "mean", "min", "max"]).round(2)
+
+report = enroll.groupby("course_code").agg(
+    students=("roll_no", "count"),
+    avg_marks=("marks", "mean"),
+    best=("marks", "max"),
+    avg_attendance=("attendance", "mean"),
+    pass_rate=("marks", lambda m: (m >= 50).mean() * 100)
+).round(2)
+
+enroll.groupby(["course_code", "grade"]).size()</code></pre>
+<p><code>agg()</code> applies one or more summaries. Named aggregation uses <code>output_name=("source_column", "function")</code>, producing clear column names. A boolean condition has True=1 and False=0 for numeric means, so <code>(m &gt;= 50).mean() * 100</code> computes a pass percentage. Grouping on two columns creates a multi-level index. <code>size()</code> counts rows in each group.</p>
+
+<h2 id="pandas-merge">12. Merging, reshaping and saving</h2>
+<h3>12.1 Merge tables using a shared key</h3>
+<p>In the lab data, enrolments contain roll numbers and course codes; student names live in the students table and course titles/departments live in the courses table. <code>merge</code> joins the tables using matching key values.</p>
+<table><tr><th>how</th><th>Rows retained</th></tr><tr><td><code>inner</code> (default)</td><td>Only keys present in both tables</td></tr><tr><td><code>left</code></td><td>Every left-table row, unmatched right fields become NaN</td></tr><tr><td><code>right</code></td><td>Every right-table row</td></tr><tr><td><code>outer</code></td><td>Keys/rows from either side</td></tr></table>
+<pre><code>courses = pd.read_csv("courses.csv")
+merged = enroll.merge(courses, on="course_code")
+
+e = pd.read_csv("enrollments.csv")
+s = pd.read_csv("students.csv").drop_duplicates()
+left = e.merge(s, on="roll_no", how="left")
+print(left[left["name"].isna()]) # enrolments without a matching student
+
+check = e.merge(s, on="roll_no", how="outer", indicator=True)
+print(check["_merge"].value_counts()) # left_only, right_only, both
+
+full = (e.dropna(subset=["marks"])
+          .merge(s, on="roll_no", how="inner")
+          .merge(courses, on="course_code", how="inner"))</code></pre>
+<p><code>indicator=True</code> adds a column named <code>_merge</code> that tells whether each row came from the left table only, right table only, or both. Always compare <code>shape</code> before and after a merge: a smaller inner merge means unmatched keys were discarded. The lab notes that two enrolments have roll numbers absent from the student file; identify those rows instead of silently losing them.</p>
+<h3>12.2 Pivot tables and cross-tabs</h3>
+<pre><code>pt = full.pivot_table(index="section", columns="department",
+                      values="marks", aggfunc="mean").round(1)
+print(pt)
+print(pd.crosstab(full["section"], full["course_code"]))</code></pre>
+<p><code>pivot_table</code> summarizes a numeric value over two categorical dimensions: rows, columns, and an aggregation such as mean or sum. <code>crosstab</code> counts combinations by default, e.g. enrolments per section and course.</p>
+<h3>12.3 Saving and a complete pipeline</h3>
+<pre><code>full.to_csv("merged_data.csv", index=False)
+report.to_csv("course_report.csv") # index retained here because course code is the index
+
+# Common analysis pipeline:
+# load -> inspect -> clean -> merge -> derive columns -> group/report -> save</code></pre>
+<p>The central lesson in Lab 08: data cleaning is not optional housekeeping. Inconsistent section labels can split one real section into multiple groups without triggering an error, making a report wrong while the code still runs.</p>
+
+<h2 id="pandas-tasks">13. Pandas class tasks — solved</h2>
+<div class="callout">The code below assumes the three lab CSV files are in the current working directory. It prints intermediate shapes as the notebook requests. Because the files themselves determine exact row counts and values, outputs are generated when you run the code.</div>
+<div class="task"><h3>C1 — First Contact</h3><pre><code>students = pd.read_csv("students.csv")
+enrollments = pd.read_csv("enrollments.csv")
+courses = pd.read_csv("courses.csv")
+
+for label, df in [("students", students), ("enrollments", enrollments), ("courses", courses)]:
+    print("\\n", label)
+    print("shape:", df.shape)
+    print("columns:", list(df.columns))
+    print("dtypes:\\n", df.dtypes)
+    print("first 3 rows:\\n", df.head(3))
+    print("missing by column:\\n", df.isna().sum())
+
+print("Students per section:\\n", students["section"].value_counts())
+print("Distinct cities:", students["city"].nunique())
+print("CGPA high / low / average:",
+      students["cgpa"].max(), students["cgpa"].min(), students["cgpa"].mean())
+print("Top 3 CGPA:\\n", students.nlargest(3, "cgpa")[["name", "cgpa"]])</code></pre><p class="small">For the required short markdown description, record what you observe in the actual CSVs: missing values, the duplicated student row, inconsistent section spellings, and enrolment roll numbers that have no matching student.</p></div>
+<div class="task"><h3>C2 — Cleaning the Student File</h3><pre><code>students = pd.read_csv("students.csv")
+print("original shape:", students.shape)
+print("section before:\\n", students["section"].value_counts(dropna=False))
+print("missing before:", students.isna().sum().sum())
+
+clean = students.drop_duplicates().copy()
+print("after duplicates:", clean.shape)
+
+clean["section"] = clean["section"].str.strip().str.upper()
+print("after section cleanup:", clean.shape)
+
+clean["city"] = clean["city"].fillna("Unknown")
+clean["cgpa"] = clean["cgpa"].fillna(clean["cgpa"].mean().round(2))
+print("final shape:", clean.shape)
+print("section after:\\n", clean["section"].value_counts(dropna=False))
+print("missing after:", clean.isna().sum().sum())
+# City is unknown rather than guessed; mean CGPA is the lab's defensible numeric fill.
+clean.to_csv("students_clean.csv", index=False)</code></pre></div>
+<div class="task"><h3>C3 — Selection and Filtering Drills</h3><pre><code>clean = pd.read_csv("students_clean.csv")
+
+q1 = clean.loc[clean["section"] == "BAI-3A", ["name", "cgpa"]]
+print("Q1 shape:", q1.shape, "\\n", q1)
+
+q2 = clean[(clean["city"].isin(["Karachi", "Lahore"])) & (clean["cgpa"] > 3.0)]
+print("Q2 shape:", q2.shape, "\\n", q2)
+
+q3 = clean[(clean["admission_year"] == 2022) &
+           (clean["cgpa"].between(2.5, 3.5))]
+print("Q3 shape:", q3.shape, "\\n", q3)
+
+q4 = clean.query("city in ['Karachi', 'Lahore'] and cgpa > 3.0")
+print("Q4 shape:", q4.shape, "\\n", q4)
+
+# loc selects labels; iloc selects integer positions. Set roll_no as the index.
+idx = clean.set_index("roll_no")
+print("Q5 loc (label 10):", idx.loc[10, "name"] if 10 in idx.index else
+      "No roll_no label 10; use the original row label before set_index.")
+# Row position 10, independent of the roll number label:
+print("Q5 iloc row position 10:", idx.iloc[10]["name"])</code></pre><p class="small">Important clarification: the notebook says “student in row 10” after setting <code>roll_no</code> as the index. <code>loc[10]</code> means roll number label 10, which likely does not exist when roll numbers look like <code>22K-...</code>. To select the eleventh row, use <code>iloc[10]</code>; to retrieve a specific student by roll number, use <code>loc["22K-..."]</code>. This distinction is exactly what the task asks you to explain.</p></div>
+<div class="task"><h3>C4 — The Course Report</h3><pre><code>enroll = pd.read_csv("enrollments.csv").dropna(subset=["marks"]).copy()
+print("enroll shape:", enroll.shape)
+
+def grade(mark):
+    if mark >= 80: return "A"
+    if mark >= 70: return "B"
+    if mark >= 60: return "C"
+    if mark >= 50: return "D"
+    return "F"
+
+enroll["grade"] = enroll["marks"].apply(grade)
+enroll["passed"] = enroll["marks"] >= 50
+
+report = enroll.groupby("course_code").agg(
+    students=("roll_no", "count"),
+    avg_mark=("marks", "mean"),
+    highest_mark=("marks", "max"),
+    avg_attendance=("attendance", "mean"),
+    pass_rate=("passed", lambda s: s.mean() * 100)
+).round(2).sort_values("avg_mark") # hardest -> easiest
+print(report)
+
+grade_counts = enroll.groupby(["course_code", "grade"]).size().unstack(fill_value=0)
+print("Grade counts per course:\\n", grade_counts)
+print("Course with most F grades:", grade_counts["F"].idxmax())</code></pre></div>
+<div class="task"><h3>C5 — The Full Picture</h3><pre><code>e = pd.read_csv("enrollments.csv")
+s = pd.read_csv("students_clean.csv")
+c = pd.read_csv("courses.csv")
+print("inputs:", e.shape, s.shape, c.shape)
+
+e_marks = e.dropna(subset=["marks"]).copy()
+print("enrolments with marks:", e_marks.shape)
+
+# Diagnose the missing student keys before using inner merge.
+left_check = e_marks.merge(s, on="roll_no", how="left", indicator=True)
+unmatched = left_check[left_check["_merge"] == "left_only"]
+print("no matching student:", unmatched[["roll_no", "course_code", "marks"]])
+# These records may be typos or enrolments for students absent from students.csv;
+# verify against the source rather than inventing identities.
+
+with_students = e_marks.merge(s, on="roll_no", how="inner")
+print("after student merge:", with_students.shape)
+full = with_students.merge(c, on="course_code", how="inner")
+print("after course merge:", full.shape)
+
+print("Average marks by department:\\n", full.groupby("department")["marks"].mean().round(2))
+print("Average marks by section:\\n", full.groupby("section")["marks"].mean().round(2))
+
+per_student = full.groupby(["roll_no", "name"]).agg(
+    courses=("course_code", "count"),
+    avg_marks=("marks", "mean")
+).round(2).reset_index()
+print("Top five students:\\n",
+      per_student.sort_values("avg_marks", ascending=False).head(5))
+
+pt = full.pivot_table(index="section", columns="department",
+                      values="marks", aggfunc="mean").round(1)
+print("Pivot table:\\n", pt)
+
+full.to_csv("merged_data.csv", index=False)
+report = full.groupby("course_code").agg(
+    students=("roll_no", "count"),
+    avg_marks=("marks", "mean"),
+    best=("marks", "max"),
+    avg_attendance=("attendance", "mean"),
+    pass_rate=("marks", lambda m: (m >= 50).mean() * 100)
+).round(2)
+report.to_csv("course_report.csv")</code></pre></div>
+
+<h2 id="cheat">14. Exam cheat sheet — quick recall</h2>
+<p>Use the filter box below to search this reference. The table intentionally collects the methods and patterns covered across the two lab notebooks.</p>
+<input class="search" id="cheatSearch" placeholder="Search e.g. reshape, dropna, groupby, merge…">
+<table class="cheat" id="cheatTable"><thead><tr><th>Method / pattern</th><th>Remember it as</th><th>Example</th></tr></thead><tbody>
+<tr><td>np.array</td><td>Build array from values</td><td><code>np.array([1,2,3])</code></td></tr>
+<tr><td>np.arange</td><td>Range; stop excluded</td><td><code>np.arange(0,10,2)</code></td></tr>
+<tr><td>np.linspace</td><td>Exact number of evenly spaced points</td><td><code>np.linspace(0,1,5)</code></td></tr>
+<tr><td>np.zeros / ones / full</td><td>Create initialized arrays</td><td><code>np.zeros((2,3))</code></td></tr>
+<tr><td>np.eye</td><td>Identity matrix</td><td><code>np.eye(3)</code></td></tr>
+<tr><td>np.empty</td><td>Allocate uninitialized values</td><td><code>np.empty((2,3))</code></td></tr>
+<tr><td>reshape</td><td>Change shape; same element count</td><td><code>a.reshape(3,4)</code></td></tr>
+<tr><td>ravel / flatten</td><td>Flatten; ravel view when possible, flatten copy</td><td><code>a.ravel()</code></td></tr>
+<tr><td>.T</td><td>Transpose axes</td><td><code>a.T</code></td></tr>
+<tr><td>ndim / shape / size / dtype / nbytes</td><td>Dimensions / shape / count / type / storage bytes</td><td><code>a.shape</code></td></tr>
+<tr><td>Boolean mask</td><td>Select values passing condition; returns copy</td><td><code>a[a&gt;5]</code></td></tr>
+<tr><td>np.where</td><td>Vectorized if-else</td><td><code>np.where(a&gt;50,a,0)</code></td></tr>
+<tr><td>np.count_nonzero</td><td>Count True / nonzero entries</td><td><code>np.count_nonzero(a&lt;50)</code></td></tr>
+<tr><td>np.newaxis</td><td>Add length-one axis for broadcasting</td><td><code>v[:,np.newaxis]</code></td></tr>
+<tr><td>sum / mean / std / var</td><td>Total / average / spread / variance</td><td><code>a.mean(axis=0)</code></td></tr>
+<tr><td>axis=0 / axis=1</td><td>Down rows per column / across columns per row</td><td><code>a.sum(axis=1)</code></td></tr>
+<tr><td>keepdims=True</td><td>Keep reduced axis as length 1</td><td><code>a.mean(axis=1,keepdims=True)</code></td></tr>
+<tr><td>min / max / median</td><td>Smallest / largest / middle</td><td><code>np.median(a)</code></td></tr>
+<tr><td>argmin / argmax</td><td>Index of extreme value</td><td><code>a.argmax()</code></td></tr>
+<tr><td>sort / argsort</td><td>Sorted values / sorting indices</td><td><code>np.argsort(a)</code></td></tr>
+<tr><td>cumsum</td><td>Running total</td><td><code>np.cumsum(a)</code></td></tr>
+<tr><td>sqrt / exp / log / abs / round</td><td>Elementwise math</td><td><code>np.sqrt(a)</code></td></tr>
+<tr><td>maximum</td><td>Elementwise larger of arrays</td><td><code>np.maximum(a,b)</code></td></tr>
+<tr><td>np.clip</td><td>Clamp into interval</td><td><code>np.clip(a,0,100)</code></td></tr>
+<tr><td>default_rng</td><td>Seeded random generator</td><td><code>rng=np.random.default_rng(42)</code></td></tr>
+<tr><td>integers / random / normal / choice</td><td>Random integers / uniform / normal / sample values</td><td><code>rng.integers(0,100,5)</code></td></tr>
+<tr><td>shuffle / permutation</td><td>Shuffle in place / shuffled copy</td><td><code>rng.shuffle(a)</code></td></tr>
+<tr><td>* vs @</td><td>Elementwise multiplication vs matrix product</td><td><code>A @ B</code></td></tr>
+<tr><td>np.dot</td><td>Dot/matrix product</td><td><code>np.dot(A,B)</code></td></tr>
+<tr><td>np.linalg.det / inv / eig / solve</td><td>Determinant / inverse / eigenpairs / solve linear system</td><td><code>np.linalg.solve(A,b)</code></td></tr>
+<tr><td>np.allclose / array_equal</td><td>Approximate numeric equality / exact equality</td><td><code>np.allclose(a,b)</code></td></tr>
+<tr><td>np.savetxt / loadtxt</td><td>Save/load numeric text arrays</td><td><code>np.loadtxt("x.txt")</code></td></tr>
+<tr><td>pd.Series / pd.DataFrame</td><td>One labelled column / labelled table</td><td><code>pd.DataFrame({"x":[1,2]})</code></td></tr>
+<tr><td>read_csv / read_json / read_excel</td><td>Load file formats</td><td><code>pd.read_csv("data.csv")</code></td></tr>
+<tr><td>to_csv / to_json / to_excel</td><td>Save file formats</td><td><code>df.to_csv("out.csv",index=False)</code></td></tr>
+<tr><td>shape / columns / index / size / dtypes</td><td>Table dimensions and metadata</td><td><code>df.shape</code></td></tr>
+<tr><td>head / tail / info / describe</td><td>Preview / ending rows / schema / numeric summary</td><td><code>df.info()</code></td></tr>
+<tr><td>value_counts / unique / nunique</td><td>Frequency counts / distinct values / number of distinct values</td><td><code>df["city"].nunique()</code></td></tr>
+<tr><td>df["col"] / df[[...]]</td><td>Series / DataFrame</td><td><code>df[["name","cgpa"]]</code></td></tr>
+<tr><td>loc / iloc</td><td>Labels / integer positions</td><td><code>df.iloc[0,1]</code></td></tr>
+<tr><td>isin / between / query</td><td>Membership / range / readable filter</td><td><code>df[df["cgpa"].between(2,3)]</code></td></tr>
+<tr><td>isna / sum</td><td>Find missing cells / count them</td><td><code>df.isna().sum().sum()</code></td></tr>
+<tr><td>dropna / dropna(subset=)</td><td>Remove incomplete rows / require selected columns</td><td><code>df.dropna(subset=["marks"])</code></td></tr>
+<tr><td>fillna</td><td>Replace missing values</td><td><code>s.fillna(s.mean())</code></td></tr>
+<tr><td>duplicated / drop_duplicates</td><td>Detect / remove duplicate rows</td><td><code>df.drop_duplicates()</code></td></tr>
+<tr><td>.str.strip / upper / split</td><td>Clean whitespace / uppercase / split text</td><td><code>df["section"].str.strip().str.upper()</code></td></tr>
+<tr><td>apply / map</td><td>Custom function / dictionary mapping</td><td><code>s.map({"A":4,"F":0})</code></td></tr>
+<tr><td>sort_values / nlargest</td><td>Sort rows / top N values</td><td><code>df.nlargest(3,"cgpa")</code></td></tr>
+<tr><td>groupby / agg / size</td><td>Group summaries / several stats / group row counts</td><td><code>df.groupby("course")["marks"].mean()</code></td></tr>
+<tr><td>named aggregation</td><td>Output column = (input column, function)</td><td><code>avg=("marks","mean")</code></td></tr>
+<tr><td>merge</td><td>Join tables on shared key</td><td><code>a.merge(b,on="roll_no",how="left")</code></td></tr>
+<tr><td>indicator=True</td><td>Show which side matched</td><td><code>a.merge(b,indicator=True)</code></td></tr>
+<tr><td>pivot_table</td><td>Summarize values in a two-way grid</td><td><code>df.pivot_table(index="section",columns="department",values="marks",aggfunc="mean")</code></td></tr>
+<tr><td>pd.crosstab</td><td>Count category combinations</td><td><code>pd.crosstab(df["section"],df["course_code"])</code></td></tr>
+<tr><td>set_index / reset_index</td><td>Promote column to index / turn index back into column</td><td><code>df.set_index("roll_no")</code></td></tr>
+</tbody></table>
+<h3>Fast exam reminders</h3>
+<div class="grid">
+<div class="card"><h4>NumPy</h4><ul><li><code>arange</code>: stop excluded; <code>linspace</code>: exact count, endpoint included.</li><li>2-D <code>axis=0</code> → one result per column; <code>axis=1</code> → one per row.</li><li>Broadcast from right: dimensions equal or one is 1.</li><li>Basic slice usually view; boolean/fancy selection copy.</li><li><code>*</code> elementwise; <code>@</code> matrix multiplication.</li><li><code>argmax</code> gives index, not the maximum value.</li></ul></div>
+<div class="card"><h4>Pandas</h4><ul><li><code>df["x"]</code> is Series; <code>df[["x"]]</code> is DataFrame.</li><li><code>loc</code> label, <code>iloc</code> position.</li><li>Use <code>&amp;</code>/<code>|</code> and parenthesize each condition.</li><li>Clean text before grouping; otherwise categories split.</li><li><code>apply</code> custom function; <code>map</code> dictionary lookup.</li><li>Check <code>shape</code> after merges; inner joins can drop unmatched rows.</li><li><code>index=False</code> avoids saving a plain row index to CSV.</li></ul></div>
+</div>
+<div class="card quiz"><h3>Quick self-check</h3>
+<p><b>1.</b> What is the shape of <code>np.arange(12).reshape(3,4)</code>?</p><button onclick="toggle('a1')">Reveal answer</button><p class="answer" id="a1"> (3, 4), because there are 3 rows and 4 columns.</p>
+<p><b>2.</b> In a 2-D array, what does <code>sum(axis=0)</code> return?</p><button onclick="toggle('a2')">Reveal answer</button><p class="answer" id="a2">One sum per column; rows are reduced.</p>
+<p><b>3.</b> Which Pandas method uses integer positions: <code>loc</code> or <code>iloc</code>?</p><button onclick="toggle('a3')">Reveal answer</button><p class="answer" id="a3"><code>iloc</code>.</p>
+<p><b>4.</b> Why use <code>dropna(subset=["marks"])</code> instead of <code>dropna()</code>?</p><button onclick="toggle('a4')">Reveal answer</button><p class="answer" id="a4">It drops rows only when marks are missing, preserving rows that may have missing values in other columns.</p>
+<p><b>5.</b> Which merge keeps every row from the left table?</p><button onclick="toggle('a5')">Reveal answer</button><p class="answer" id="a5"><code>how="left"</code>.</p>
+</div>
+<footer class="small" style="margin-top:50px;border-top:1px solid var(--line);padding-top:18px">Study sheet prepared from the supplied Lab07_NumPy and Lab08_Pandas notebooks. “Your turn” prompts and home tasks are intentionally omitted. Examples are explanatory; actual Pandas row counts and reports depend on the CSV data you run them against.</footer>
+</main></div>
+<button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+<script>
+function toggle(id){const el=document.getElementById(id);el.classList.toggle('show')}
+const navSearch=document.getElementById('navSearch');
+navSearch.addEventListener('input',()=>{const q=navSearch.value.toLowerCase();document.querySelectorAll('#navLinks a').forEach(a=>{a.style.display=a.textContent.toLowerCase().includes(q)?'block':'none'})});
+const cheatSearch=document.getElementById('cheatSearch');
+cheatSearch.addEventListener('input',()=>{const q=cheatSearch.value.toLowerCase();document.querySelectorAll('#cheatTable tbody tr').forEach(tr=>{tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none'})});
+</script>
+</body>
+</html>

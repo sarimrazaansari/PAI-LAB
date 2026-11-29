@@ -1,0 +1,17 @@
+import numpy as np
+# Name: Sarim Raza Ansari | Roll number: 25k0064 | Question: 9
+rng = np.random.default_rng(9)
+a = rng.integers(1, 101, size=(5, 4)).astype(float)
+print("Original shape:", a.shape, "\n", a)
+col_mean = a.mean(axis=0, keepdims=True)
+col_std = a.std(axis=0, keepdims=True)
+col_norm = np.divide(a - col_mean, col_std, out=np.zeros_like(a), where=col_std != 0)
+print("Column-normalized shape:", col_norm.shape, "\n", col_norm.round(3))
+print("Column means:", col_norm.mean(axis=0).round(8))
+print("Column stds:", col_norm.std(axis=0).round(8))
+row_mean = a.mean(axis=1, keepdims=True)
+row_std = a.std(axis=1, keepdims=True)
+row_norm = np.divide(a - row_mean, row_std, out=np.zeros_like(a), where=row_std != 0)
+print("Row-normalized shape:", row_norm.shape, "\n", row_norm.round(3))
+print("Row means:", row_norm.mean(axis=1).round(8))
+print("Row stds:", row_norm.std(axis=1).round(8))

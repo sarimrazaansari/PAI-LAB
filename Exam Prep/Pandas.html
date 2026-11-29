@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lab 07 NumPy — Complete Study Sheet + Exam Cheat Sheet</title>
+<style>
+:root{
+  --bg:#090d14;--surface:#101722;--surface2:#151f2c;--surface3:#0c121b;--text:#e9eef7;--muted:#9aa9bc;
+  --border:#26364a;--blue:#61b5ff;--cyan:#73e6df;--gold:#f3ca72;--red:#ff7d86;--green:#79e59d;--violet:#c2a4ff;
+  --orange:#ffad66;--shadow:0 14px 40px rgba(0,0,0,.28);--radius:16px;--sidebar:300px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#090d14 0%,#0b1019 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.63}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}code,pre,kbd{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);padding:22px 17px;border-right:1px solid var(--border);background:rgba(9,13,20,.97);backdrop-filter:blur(12px);overflow:auto;z-index:10}.brand{padding:5px 8px 17px;border-bottom:1px solid var(--border);margin-bottom:12px}.brand .lab{font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:900}.brand h1{font-size:1.2rem;line-height:1.25;margin:7px 0}.brand p{font-size:.8rem;color:var(--muted);margin:0}.search{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);outline:none;margin:10px 0 12px}.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(97,181,255,.12)}.nav-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:15px 10px 7px}.nav a{display:block;padding:7px 10px;border-radius:8px;color:#c7d2df;font-size:.84rem;margin:1px 0}.nav a:hover,.nav a.active{background:#152235;color:#fff;text-decoration:none}.nav a.cheat{color:var(--gold);font-weight:900}.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.side-actions button{border:1px solid var(--border);background:var(--surface2);color:var(--text);padding:9px;border-radius:9px;cursor:pointer}.side-actions button:hover{border-color:var(--cyan)}
+.main{margin-left:var(--sidebar);padding:38px 44px 84px;max-width:1540px}.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#10243a 0%,#132031 46%,#18172c 100%);border:1px solid #29435f;border-radius:24px;padding:39px 39px 31px;box-shadow:var(--shadow);margin-bottom:28px}.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-120px;top:-145px;background:radial-gradient(circle,rgba(115,230,223,.22),rgba(115,230,223,0) 68%)}.eyebrow{color:var(--cyan);font-weight:900;letter-spacing:.13em;text-transform:uppercase;font-size:.76rem}.hero h2{font-size:clamp(2.05rem,4vw,3.65rem);line-height:1.03;margin:9px 0 14px;max-width:1000px}.hero p{max-width:930px;color:#c4d0de;font-size:1.03rem}.badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.badge{padding:6px 10px;border-radius:999px;background:#0f1a28;border:1px solid #33516f;color:#dfeaf7;font-size:.77rem}.badge.gold{border-color:#6f5a2c;color:#ffe0a1}.badge.green{border-color:#285d3b;color:#aef2c1}.badge.violet{border-color:#54417f;color:#dbcaff}
+.section{scroll-margin-top:22px;margin:28px 0;padding:28px;background:rgba(16,23,34,.88);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.12)}.section.hidden-by-search{display:none}.section h2{font-size:1.75rem;margin:0 0 8px}.section h3{margin:25px 0 9px;font-size:1.18rem;color:#f3f6fb}.section h4{margin:14px 0 6px}.section p{color:#ccd6e1}.kicker{color:var(--gold);font-size:.75rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.lead{font-size:1.03rem;color:#d8e1ec!important}.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.four-col{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.mini{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:15px}.mini h4{margin:0 0 6px;color:#fff}.mini p,.mini li{font-size:.91rem;color:#b9c5d3}.formula{display:inline-block;padding:3px 7px;background:#0a111b;border:1px solid #253750;border-radius:6px;color:#bce9ff}.memory{font-weight:850;color:#fff}.tiny{font-size:.84rem;color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px;margin:14px 0}table{width:100%;border-collapse:collapse;background:#0e1520;font-size:.91rem}th,td{padding:10px 12px;border-bottom:1px solid #213146;vertical-align:top;text-align:left}th{background:#142034;color:#f4f7fb;position:sticky;top:0}tr:last-child td{border-bottom:0}td code{color:#b9e6ff}
+.code-card{background:#070b11;border:1px solid #26384e;border-radius:12px;overflow:hidden;margin:14px 0}.code-card.support{border-color:#514272}.code-head{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#111b28;border-bottom:1px solid #26384e;color:#b9c7d8;font-size:.78rem;font-weight:800}.support .code-head{background:#19152a}.copy-btn{border:1px solid #38516e;background:#17283a;color:#d9e5f3;border-radius:7px;padding:5px 9px;cursor:pointer}.copy-btn:hover{border-color:var(--cyan)}pre{margin:0;padding:16px;overflow:auto;font-size:.85rem;line-height:1.55;tab-size:4}pre code{color:#d6e3ef}
+.callout{border-left:4px solid var(--blue);background:#0f1c2a;padding:13px 15px;border-radius:8px;margin:14px 0}.callout strong{display:block;margin-bottom:3px}.callout.warn{border-left-color:var(--gold);background:#201b10}.callout.danger{border-left-color:var(--red);background:#241216}.callout.good{border-left-color:var(--green);background:#0f2017}.callout.exam{border-left-color:var(--violet);background:#18142a}.callout.orange{border-left-color:var(--orange);background:#241a12}
+ul,ol{padding-left:22px}li{margin:5px 0}.matrix{white-space:pre;font-family:monospace;display:inline-block;background:#0b111a;border:1px solid var(--border);padding:8px 10px;border-radius:8px;color:#d9e6f5}.rulebox{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start}.rulebox b{color:var(--cyan)}
+.task{background:#0e1723;border:1px solid #273b52;border-radius:12px;margin:12px 0;overflow:hidden}.task summary{cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 16px;font-weight:850;color:#fff}.task summary small{color:var(--gold);font-weight:700}.task[open] summary{border-bottom:1px solid #273b52}.task .markdown-source{max-height:none}.source-wrap details{border:1px solid var(--border);border-radius:12px;background:#0b121c}.source-wrap summary{cursor:pointer;padding:15px 16px;font-weight:900;color:var(--gold)}.source-cell{border-top:1px solid #1f3045}.source-cell-head{padding:8px 15px;background:#111b28;color:#9fb0c2;font-size:.75rem;font-weight:850;letter-spacing:.08em}.source-cell pre{max-height:560px}.markdown-source{white-space:pre-wrap;color:#c5d0dc}
+.cheat-section{border-color:#6c572a;background:linear-gradient(180deg,#17150f 0%,#111722 40%,#101722 100%)}.cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cheat-card{background:#0c121a;border:1px solid #3c4654;border-radius:12px;padding:15px}.cheat-card h3{margin-top:0;color:var(--gold)}.cheat-card table{font-size:.86rem}.exam-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}.exam-strip div{padding:12px 8px;background:#111b28;border:1px solid var(--border);border-radius:10px;text-align:center;font-size:.82rem}.exam-strip b{display:block;color:var(--cyan);font-size:1rem}.footer{text-align:center;color:#78889c;margin:28px 0 0;font-size:.86rem}.mobile-top{display:none}.progress{position:fixed;top:0;left:var(--sidebar);height:3px;background:var(--cyan);width:0;z-index:30;box-shadow:0 0 12px rgba(115,230,223,.7)}kbd{border:1px solid #445166;border-bottom-width:2px;background:#111927;border-radius:5px;padding:1px 5px;color:#edf3fa}
+.exam-mode .section:not(.cheat-section):not(#source){display:none}.exam-mode .hero{display:none}.exam-mode #cheat{margin-top:0}
+@media(max-width:1100px){.four-col{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:980px){.sidebar{display:none}.main{margin:0;padding:70px 18px 60px}.mobile-top{display:flex;position:fixed;top:0;left:0;right:0;height:52px;background:rgba(9,13,20,.96);border-bottom:1px solid var(--border);z-index:20;align-items:center;justify-content:space-between;padding:0 14px}.mobile-top a{font-weight:900;color:var(--gold)}.progress{left:0}.two-col,.three-col,.four-col,.cheat-grid{grid-template-columns:1fr}.exam-strip{grid-template-columns:1fr 1fr}.hero{padding:26px 22px}.section{padding:21px}}
+@media print{.sidebar,.mobile-top,.progress,.copy-btn,.side-actions{display:none!important}.main{margin:0;max-width:none;padding:0}.hero,.section{box-shadow:none;break-inside:avoid;background:#fff;color:#000;border-color:#ccc}.hero p,.section p,.mini p,.task pre,.mini li{color:#222!important}body{background:#fff}.code-card,pre,.mini,.cheat-card,.callout{background:#f7f7f7!important;color:#111!important;border-color:#bbb!important}pre code,.markdown-source{color:#111!important}.section h2,.section h3,.section h4,.memory,.cheat-card h3{color:#000!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="mobile-top"><a href="#top">Lab 07 NumPy</a><a href="#cheat">Cheat Sheet ↓</a></div>
+<aside class="sidebar">
+  <div class="brand"><div class="lab">FAST · NUCES · Lab 07</div><h1>NumPy & the N-Dimensional Array</h1><p>Complete study sheet + last-minute exam revision.</p></div>
+  <input class="search" id="search" placeholder="Search topic, method, syntax…">
+  <div class="nav-label">Notebook</div>
+  <nav class="nav">
+    <a href="#why">1 · Why NumPy</a><a href="#creating">2 · Creating arrays</a><a href="#anatomy">3 · ndarray anatomy</a><a href="#indexing">4 · Indexing & slicing</a><a href="#masks">5 · Masks & fancy indexing</a><a href="#reshape">6 · Reshaping</a><a href="#broadcast">7 · Broadcasting</a><a href="#vector">8 · Vectorization & axis</a><a href="#random">9 · Random numbers</a><a href="#linalg">10 · Linear algebra</a><a href="#worked">11 · Worked examples</a><a href="#class-tasks">12 · Class Tasks</a><a href="#home-tasks">13 · Home Tasks</a>
+    <a href="#source">Full 86-cell source</a><a class="cheat" href="#cheat">★ Final Exam Cheat Sheet</a>
+  </nav>
+  <div class="side-actions"><button id="examBtn">Exam Mode</button><button onclick="window.print()">Print</button></div>
+</aside>
+<main class="main" id="top">
+<header class="hero">
+  <div class="eyebrow">Technical Study Sheet · Source-grounded</div>
+  <h2>Lab 07 — NumPy and the N-Dimensional Array</h2>
+  <p>Built from the complete uploaded notebook. The instructor's terminology, examples, tasks, and warnings are preserved. Added study-support material is clearly marked, and the very last section compresses the lab into exam-ready syntax and memory rules.</p>
+  <div class="badges"><span class="badge gold">86 notebook cells covered</span><span class="badge">13 sections</span><span class="badge green">5 class tasks + 12 home tasks</span><span class="badge violet">Full methods/syntax cheat sheet</span></div>
+</header>
+
+<section class="section" data-searchable id="why">
+<div class="kicker">Section 1</div><h2>Why NumPy</h2>
+<p class="lead">The notebook's central idea: Python lists store references to Python objects, while NumPy arrays store same-typed numeric values compactly in contiguous memory. That gives NumPy both lower memory use and much faster numerical operations.</p>
+<div class="code-card"><div class="code-head"><span>Memory comparison: Python list vs NumPy array</span><button class="copy-btn" type="button">Copy</button></div><pre><code>py_list = list(range(1000))
+np_arr  = np.arange(1000)
+
+print("list :", sys.getsizeof(py_list) + sum(sys.getsizeof(v) for v in py_list), "bytes")
+print("array:", np_arr.nbytes, "bytes")</code></pre></div><div class="code-card"><div class="code-head"><span>Speed comparison: Python loop vs vectorized NumPy</span><button class="copy-btn" type="button">Copy</button></div><pre><code># the same calculation, two ways, on one million elements
+n = 1_000_000
+py  = list(range(n))
+arr = np.arange(n, dtype=np.float64)
+
+t0 = time.perf_counter()
+out = []
+for value in py:                       # the Python way
+    out.append(value * 2.0 + 1.0)
+t_loop = time.perf_counter() - t0
+
+t0 = time.perf_counter()
+result = arr * 2.0 + 1.0               # the NumPy way - one expression
+t_np = time.perf_counter() - t0
+
+print("loop  :", round(t_loop * 1000, 1), "ms")
+print("numpy :", round(t_np * 1000, 1), "ms")
+print("faster by about", round(t_loop / t_np), "times")
+print("same answer?", np.allclose(out, result))</code></pre></div><div class="code-card"><div class="code-head"><span>First NumPy expressions</span><button class="copy-btn" type="button">Copy</button></div><pre><code># a first taste - notice that no loop appears anywhere
+marks = np.array([78, 45, 90, 62])
+
+print(marks * 2)              # every element doubled
+print(marks + 5)              # five added to every element
+print(marks.mean(), marks.max())
+print(marks[marks &gt;= 50])     # only the passing marks</code></pre></div><div class="code-card"><div class="code-head"><span>Why lists behave differently</span><button class="copy-btn" type="button">Copy</button></div><pre><code># the same expressions on a LIST behave completely differently
+marks_list = [78, 45, 90, 62]
+print(marks_list * 2)         # the list is repeated, not doubled
+
+try:
+    print(marks_list + 5)
+except TypeError as err:
+    print("TypeError:", err)</code></pre></div>
+<div class="two-col"><div class="mini"><h4>List mental model</h4><p><code>[78,45,90,62] * 2</code> repeats the list. Adding a scalar such as <code>+ 5</code> is a <code>TypeError</code>.</p></div><div class="mini"><h4>Array mental model</h4><p><code>marks * 2</code>, <code>marks + 5</code>, comparisons and reductions act numerically across elements without writing an explicit Python loop.</p></div></div>
+<div class="callout exam"><strong>Exam memory rule</strong><div><b>Vectorization</b> means expressing work as array operations. The loop still exists internally, but it runs in optimized compiled NumPy code rather than as a Python-level loop over boxed objects.</div></div>
+</section>
+
+<section class="section" data-searchable id="creating">
+<div class="kicker">Section 2</div><h2>Creating Arrays</h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th><code>ndim</code></th><th>Typical shape</th><th>Notebook example</th></tr></thead><tbody><tr><td>Vector</td><td>1</td><td><code>(n,)</code></td><td>one student's marks</td></tr><tr><td>Matrix</td><td>2</td><td><code>(rows, cols)</code></td><td>class marks table</td></tr><tr><td>Tensor</td><td>3+</td><td><code>(a,b,c,...)</code></td><td>colour image <code>h × w × 3</code></td></tr></tbody></table></div>
+<div class="code-card"><div class="code-head"><span>Vector, matrix and tensor</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.array([1, 2, 3, 4])                             # vector
+b = np.array([[1, 2, 3], [4, 5, 6]])                   # matrix
+c = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])     # tensor
+
+print(a.shape, b.shape, c.shape)
+print(a.ndim, b.ndim, c.ndim)</code></pre></div><div class="code-card"><div class="code-head"><span>arange and linspace</span><button class="copy-btn" type="button">Copy</button></div><pre><code>print(np.arange(5))                 # 0 to 4
+print(np.arange(2, 11, 2))          # even numbers, 11 excluded
+print(np.linspace(0, 1, 5))         # five values, both ends included
+print(np.arange(0.1, 0.4, 0.1))     # careful! see below</code></pre></div><div class="callout warn"><strong>Fractional-step warning</strong><div>The notebook explicitly warns that floating-point steps in <code>arange</code> can land unexpectedly. When the step is fractional and exact endpoint placement matters, use <code>np.linspace</code>.</div></div><div class="code-card"><div class="code-head"><span>zeros, ones, full and eye</span><button class="copy-btn" type="button">Copy</button></div><pre><code>print(np.zeros((2, 3)))          # floats by default
+print(np.ones(4, dtype=int))
+print(np.full((2, 2), 7))
+print(np.eye(3, dtype=int))      # the identity matrix - never hard-code this</code></pre></div><div class="code-card"><div class="code-head"><span>zeros_like and ones_like</span><button class="copy-btn" type="button">Copy</button></div><pre><code>base = np.array([[1, 2, 3], [4, 5, 6]])
+
+print(np.zeros_like(base))       # same shape and dtype as base
+print(np.ones_like(base).shape)</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Constructor</th><th>Core syntax</th><th>Use</th></tr></thead><tbody><tr><td><code>np.array</code></td><td><code>np.array(data, dtype=...)</code></td><td>Convert Python sequences to an ndarray.</td></tr><tr><td><code>np.arange</code></td><td><code>np.arange(start, stop, step)</code></td><td>Evenly stepped values; stop excluded.</td></tr><tr><td><code>np.linspace</code></td><td><code>np.linspace(start, stop, num)</code></td><td>Exactly <code>num</code> evenly spaced values; endpoints included by default.</td></tr><tr><td><code>np.zeros</code></td><td><code>np.zeros(shape, dtype=...)</code></td><td>All zeros.</td></tr><tr><td><code>np.ones</code></td><td><code>np.ones(shape, dtype=...)</code></td><td>All ones.</td></tr><tr><td><code>np.full</code></td><td><code>np.full(shape, value)</code></td><td>Fill with one constant.</td></tr><tr><td><code>np.eye</code></td><td><code>np.eye(n, dtype=...)</code></td><td>Identity matrix.</td></tr><tr><td><code>np.zeros_like / ones_like</code></td><td><code>np.zeros_like(base)</code></td><td>Copy shape and dtype pattern from another array.</td></tr></tbody></table></div>
+<div class="code-card support"><div class="code-head"><span>Creation drill solution pattern · Study support</span><button class="copy-btn" type="button">Copy</button></div><pre><code># Your-turn solution pattern (added study support)
+print(np.arange(5, 51, 5))
+print(np.full((4, 4), 7))
+print(np.linspace(-1, 1, 6))</code></pre></div>
+</section>
+
+<section class="section" data-searchable id="anatomy">
+<div class="kicker">Section 3</div><h2>The Anatomy of an <code>ndarray</code></h2>
+<p>The notebook tells you to inspect these attributes first when something behaves strangely; shape mistakes are the most common cause.</p>
+<div class="code-card"><div class="code-head"><span>Essential ndarray attributes</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.array([[10, 20, 30, 40],
+              [50, 60, 70, 80],
+              [90, 100, 110, 120]])
+
+print("shape   :", a.shape)      # a tuple, one entry per dimension
+print("ndim    :", a.ndim)
+print("size    :", a.size)
+print("dtype   :", a.dtype)
+print("itemsize:", a.itemsize, "bytes")
+print("nbytes  :", a.nbytes, "bytes")</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Meaning</th></tr></thead><tbody><tr><td><code>a.shape</code></td><td>Tuple of axis lengths.</td></tr><tr><td><code>a.ndim</code></td><td>Number of dimensions / axes.</td></tr><tr><td><code>a.size</code></td><td>Total element count.</td></tr><tr><td><code>a.dtype</code></td><td>Stored element type.</td></tr><tr><td><code>a.itemsize</code></td><td>Bytes per element.</td></tr><tr><td><code>a.nbytes</code></td><td>Total bytes used by data buffer.</td></tr></tbody></table></div>
+<div class="callout exam"><strong>Axes once and for all</strong><div>For shape <code>(3,4)</code>: <code>axis=0</code> has length 3 and runs down rows; <code>axis=1</code> has length 4 and runs across columns. Naming an axis in a reduction makes that axis disappear unless <code>keepdims=True</code>.</div></div><div class="code-card"><div class="code-head"><span>dtype inference and integer assignment</span><button class="copy-btn" type="button">Copy</button></div><pre><code>print(np.array([1, 2, 3]).dtype)          # all integers
+print(np.array([1.0, 2, 3]).dtype)        # one float makes them all float
+print(np.array([1, 2, "three"]).dtype)    # one string makes them all strings
+print(np.array([1, 2, 3], dtype=np.float32).dtype)
+
+ints = np.array([1, 2, 3])
+ints[0] = 9.9                             # stored into an integer array
+print(ints)                               # the fraction is silently dropped</code></pre></div><div class="code-card"><div class="code-head"><span>Integer overflow and division</span><button class="copy-btn" type="button">Copy</button></div><pre><code># integer overflow: NumPy wraps around silently, unlike plain Python
+small = np.array([120, 125], dtype=np.int8)     # int8 holds -128 to 127
+print(small + 10)
+
+print(np.array([1, 2, 3]) / np.array([2, 2, 2]))    # division always gives floats</code></pre></div>
+<div class="three-col"><div class="mini"><h4>Type promotion</h4><p>One float can make the whole array floating-point; mixing a string makes the array textual.</p></div><div class="mini"><h4>Integer assignment</h4><p>Assigning <code>9.9</code> into an integer array stores the integer portion in the notebook example.</p></div><div class="mini"><h4>Overflow</h4><p><code>int8</code> is bounded; adding past its range wraps around silently in the demonstrated operation.</p></div></div>
+</section>
+
+<section class="section" data-searchable id="indexing">
+<div class="kicker">Section 4</div><h2>Indexing, Slicing, Views vs Copies</h2>
+<div class="code-card"><div class="code-head"><span>1-D indexing and slicing</span><button class="copy-btn" type="button">Copy</button></div><pre><code>v = np.arange(10, 60, 10)
+print(v)
+print(v[0], v[-1])
+print(v[1:4])
+print(v[::2])
+print(v[::-1])</code></pre></div><div class="code-card"><div class="code-head"><span>2-D row/column/block indexing</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.arange(20).reshape(4, 5)
+print(a)
+print(a[1, 3])        # one element: row 1, column 3
+print(a[1])           # a whole row
+print(a[:, 2])        # a whole column - every row, column 2
+print(a[1:3, 1:4])    # a rectangular block
+print(a[-1, -1])      # the bottom-right corner</code></pre></div><div class="callout exam"><strong>Preferred multi-axis syntax</strong><div>Write <code>a[row, col]</code>, not <code>a[row][col]</code>. The comma form is direct and supports slices on multiple axes in the same operation.</div></div><div class="code-card"><div class="code-head"><span>3-D tensor indexing</span><button class="copy-btn" type="button">Copy</button></div><pre><code>t = np.arange(12).reshape(2, 2, 3)
+print(t)
+print(t[0, 1, 2])      # block 0, row 1, element 2
+print(t.shape)</code></pre></div>
+<h3>Views vs copies</h3><p><b>Slicing does not copy.</b> A basic slice is normally a view sharing memory with the original array.</p>
+<div class="code-card"><div class="code-head"><span>Slice = view: editing the slice changes original</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.arange(10)
+s = a[2:5]          # a view, not a copy
+s[0] = 999
+
+print(a)            # the ORIGINAL has changed
+print(s.base is a)  # the view remembers what it looks at</code></pre></div><div class="code-card"><div class="code-head"><span>.copy() = independent array</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.arange(10)
+s = a[2:5].copy()   # an independent array
+s[0] = 999
+
+print(a)            # untouched
+print(s)</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Operation from notebook</th><th>Result</th></tr></thead><tbody><tr><td><code>a[2:5]</code>, <code>a[:,1]</code>, <code>a.T</code>, <code>a.reshape(...)</code>, <code>a.ravel()</code></td><td><b>View</b> / shares memory where possible, as stated in the notebook table.</td></tr><tr><td><code>a[a &gt; 5]</code></td><td><b>Copy</b></td></tr><tr><td><code>a[[0,2,4]]</code></td><td><b>Copy</b></td></tr><tr><td><code>a.copy()</code>, <code>a.flatten()</code>, <code>a * 2</code></td><td><b>Copy</b></td></tr></tbody></table></div>
+<div class="callout danger"><strong>Classic exam trap</strong><div>If the original changes after editing another variable, ask: “Did I create that variable with a basic slice?” If yes, it is probably a view.</div></div><div class="code-card support"><div class="code-head"><span>Indexing drill solution pattern · Study support</span><button class="copy-btn" type="button">Copy</button></div><pre><code>m = np.arange(36).reshape(6, 6)
+print(m[2, 4])       # row 2, col 4
+print(m[-1])         # last row
+print(m[:, 2])       # third column
+print(m[2:4, 2:4])  # middle 2x2 block
+print(m[::2])        # every second row</code></pre></div>
+</section>
+
+<section class="section" data-searchable id="masks">
+<div class="kicker">Section 5</div><h2>Boolean Masks & Fancy Indexing</h2>
+<p>A comparison returns a Boolean array. Use that array as an index to select or assign only the matching elements.</p>
+<div class="code-card"><div class="code-head"><span>Boolean masks and multiple conditions</span><button class="copy-btn" type="button">Copy</button></div><pre><code>marks = np.array([78, 45, 90, 62, 33, 88])
+
+mask = marks &gt;= 50
+print(mask)
+print(marks[mask])                            # select using the mask
+print(marks[(marks &gt;= 50) &amp; (marks &lt; 85)])    # two conditions
+print(mask.sum(), "passed out of", marks.size)
+print(np.any(marks &gt; 85), np.all(marks &gt; 30))</code></pre></div><div class="code-card"><div class="code-head"><span>Why use &amp;, |, ~ instead of and/or/not</span><button class="copy-btn" type="button">Copy</button></div><pre><code># why you must use &amp; | ~ and not and / or / not
+try:
+    marks[(marks &gt;= 50) and (marks &lt; 85)]
+except ValueError as err:
+    print("ValueError:", err)</code></pre></div><div class="code-card"><div class="code-head"><span>Mask on left side of assignment</span><button class="copy-btn" type="button">Copy</button></div><pre><code># a mask on the LEFT of an assignment changes only those elements
+marks = np.array([78, 45, 90, 62, 33, 88])
+marks[marks &lt; 50] = 50          # lift every failing mark to 50
+print(marks)</code></pre></div><div class="code-card"><div class="code-head"><span>Fancy indexing</span><button class="copy-btn" type="button">Copy</button></div><pre><code>v = np.array([10, 20, 30, 40, 50])
+print(v[[0, 2, 4]])         # pick three positions
+print(v[[4, 4, 0]])         # order and repetition are allowed
+
+a = np.arange(20).reshape(4, 5)
+print(a[[0, 2], [1, 3]])    # the elements (0,1) and (2,3)
+print(a[[0, 2]])            # rows 0 and 2, whole</code></pre></div><div class="code-card"><div class="code-head"><span>np.where</span><button class="copy-btn" type="button">Copy</button></div><pre><code>marks = np.array([78, 45, 90, 62])
+
+print(np.where(marks &gt;= 50, "pass", "fail"))
+print(np.where(marks &gt;= 50, marks, 0))      # keep, or replace with zero
+print(np.where(marks &gt;= 50)[0])             # the positions themselves</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Meaning</th></tr></thead><tbody><tr><td><code>a[a &gt; 50]</code></td><td>Filter values.</td></tr><tr><td><code>a[(a &gt;= 50) &amp; (a &lt; 85)]</code></td><td>Combine elementwise conditions; parenthesize each comparison.</td></tr><tr><td><code>a[mask] = value</code></td><td>Modify only elements where mask is True.</td></tr><tr><td><code>a[[0,2,4]]</code></td><td>Fancy indexing by explicit positions.</td></tr><tr><td><code>np.where(cond, yes, no)</code></td><td>Elementwise choice between two outputs.</td></tr><tr><td><code>np.where(cond)[0]</code></td><td>Positions satisfying the condition in the shown 1-D case.</td></tr><tr><td><code>np.any(cond)</code></td><td>True if at least one value is True.</td></tr><tr><td><code>np.all(cond)</code></td><td>True only if every value is True.</td></tr></tbody></table></div>
+<div class="code-card support"><div class="code-head"><span>Mask/fancy-indexing drill solution pattern · Study support</span><button class="copy-btn" type="button">Copy</button></div><pre><code>data = np.array([12, -7, 40, 3, -25, 18, 33, -2, 27])
+print(data[data &gt; data.mean()])
+print((data % 3 == 0).sum())
+print(np.where(data &lt; 0, 0, data))
+print(np.argsort(data)[-3:])</code></pre></div>
+</section>
+
+<section class="section" data-searchable id="reshape">
+<div class="kicker">Section 6</div><h2>Reshaping & Rearranging</h2>
+<div class="code-card"><div class="code-head"><span>reshape and -1 inference</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.arange(12)
+print(a.reshape(3, 4))
+print(a.reshape(2, 6).shape)
+print(a.reshape(3, -1).shape)     # -1 means "whatever fits"
+print(a.reshape(2, 2, 3).shape)</code></pre></div><div class="code-card"><div class="code-head"><span>ravel vs flatten</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.arange(6).reshape(2, 3)
+print(a.ravel())        # a view where possible
+print(a.flatten())      # always a copy
+
+r = a.ravel()
+r[0] = 99               # writing through the view...
+print(a)                # ...changes the original</code></pre></div><div class="code-card"><div class="code-head"><span>transpose and np.newaxis</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.arange(6).reshape(2, 3)
+print(a.T)
+print(a.T.shape)
+
+v = np.array([1, 2, 3])
+print(v.shape, v[:, np.newaxis].shape, v[np.newaxis, :].shape)
+print(v[:, np.newaxis])</code></pre></div><div class="callout exam"><strong>Vector shape trap</strong><div>Shape <code>(3,)</code> is neither a row <code>(1,3)</code> nor a column <code>(3,1)</code>. Use <code>np.newaxis</code> to insert the missing axis.</div></div><div class="code-card"><div class="code-head"><span>concatenate, vstack, hstack, stack, split</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+print(np.concatenate([a, b], axis=0))     # stack rows
+print(np.concatenate([a, b], axis=1))     # stack columns
+print(np.vstack([a, b]).shape, np.hstack([a, b]).shape)
+print(np.stack([a, b]).shape)             # a NEW axis: (2, 2, 2)
+print(np.split(np.arange(9), 3))</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Core syntax</th><th>Meaning</th></tr></thead><tbody><tr><td><code>reshape</code></td><td><code>a.reshape(r,c)</code></td><td>Change shape without changing element count; <code>-1</code> asks NumPy to infer one dimension.</td></tr><tr><td><code>ravel</code></td><td><code>a.ravel()</code></td><td>Flatten to 1-D; view where possible in notebook wording.</td></tr><tr><td><code>flatten</code></td><td><code>a.flatten()</code></td><td>Flatten to a new copy.</td></tr><tr><td><code>.T</code></td><td><code>a.T</code></td><td>Transpose axes for the 2-D example.</td></tr><tr><td><code>np.newaxis</code></td><td><code>v[:, np.newaxis]</code></td><td>Add a length-1 dimension.</td></tr><tr><td><code>concatenate</code></td><td><code>np.concatenate([a,b], axis=0)</code></td><td>Join along an existing axis.</td></tr><tr><td><code>vstack/hstack</code></td><td><code>np.vstack([a,b])</code></td><td>Convenience row/column stacking in examples.</td></tr><tr><td><code>stack</code></td><td><code>np.stack([a,b])</code></td><td>Create a new axis.</td></tr><tr><td><code>split</code></td><td><code>np.split(a, sections)</code></td><td>Split into sub-arrays.</td></tr></tbody></table></div>
+</section>
+
+<section class="section" data-searchable id="broadcast">
+<div class="kicker">Section 7</div><h2>Broadcasting</h2>
+<p>NumPy compares shapes from the <b>right-hand end</b>. For each aligned axis: lengths may match, or one length may be 1. Anything else is incompatible.</p>
+<div class="rulebox"><b>Rule 1</b><span>Equal lengths → compatible.</span><b>Rule 2</b><span>One length is <code>1</code> → that operand can stretch conceptually.</span><b>Rule 3</b><span>Otherwise → <code>ValueError</code>.</span><b>Missing left axes</b><span>Treat the shorter shape as if leading 1s were added.</span></div>
+<p><span class="matrix">(3, 1)\n   (4,) → treated as (1, 4)\n--------\n(3, 4)</span></p>
+<div class="code-card"><div class="code-head"><span>Scalar broadcasting</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.array([[1, 2, 3], [4, 5, 6]])
+
+print(a * 10)            # a scalar broadcasts to everything
+print(a - a.mean())      # centre the whole array on zero</code></pre></div><div class="code-card"><div class="code-head"><span>(3,1) + (4,) -&gt; (3,4)</span><button class="copy-btn" type="button">Copy</button></div><pre><code>col = np.array([[10], [20], [30]])     # shape (3, 1)
+row = np.array([1, 2, 3, 4])           # shape (4,)
+
+print(col.shape, row.shape)
+print(col + row)                       # -&gt; shape (3, 4)</code></pre></div><div class="code-card"><div class="code-head"><span>Useful per-column broadcasting</span><button class="copy-btn" type="button">Copy</button></div><pre><code># the genuinely useful case: one value per column, across a whole table
+marks   = np.array([[78, 45, 90],
+                    [88, 92, 95],
+                    [40, 38, 52]])
+weights = np.array([0.3, 0.3, 0.4])        # one weight per subject
+
+print(marks * weights)                      # (3,3) * (3,) -&gt; per column
+print((marks * weights).sum(axis=1))        # each student's weighted total
+print(marks - marks.mean(axis=0))           # centre each subject</code></pre></div><div class="code-card"><div class="code-head"><span>Broadcast failures and repair with newaxis</span><button class="copy-btn" type="button">Copy</button></div><pre><code># when broadcasting refuses - read the shapes in the message
+a = np.ones((3, 4))
+b = np.ones((3,))
+
+try:
+    print((a + b).shape)        # (3,4) vs (3,) -&gt; compares 4 with 3
+except ValueError as err:
+    print("ValueError:", err)
+
+try:
+    a + np.ones((4, 3))
+except ValueError as err:
+    print("ValueError:", err)
+
+print((a + b[:, np.newaxis]).shape)   # (3,4) vs (3,1) -&gt; works</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Pair</th><th>Result</th><th>Reason</th></tr></thead><tbody><tr><td><code>(5,3)</code> with <code>(3,)</code></td><td><code>(5,3)</code></td><td>Rightmost 3 matches 3.</td></tr><tr><td><code>(5,3)</code> with <code>(5,)</code></td><td>Fails</td><td>Rightmost 3 vs 5 mismatch.</td></tr><tr><td><code>(5,3)</code> with <code>(5,1)</code></td><td><code>(5,3)</code></td><td>5 matches; 1 stretches to 3.</td></tr><tr><td><code>(2,1,4)</code> with <code>(3,4)</code></td><td><code>(2,3,4)</code></td><td>Compare as <code>(2,1,4)</code> and <code>(1,3,4)</code>.</td></tr></tbody></table></div>
+<div class="callout exam"><strong>Broadcasting rescue move</strong><div>If a vector is aligned with the wrong axis, add a dimension: <code>b[:, np.newaxis]</code> changes <code>(n,)</code> to <code>(n,1)</code>.</div></div>
+</section>
+
+<section class="section" data-searchable id="vector">
+<div class="kicker">Section 8</div><h2>Vectorization, Ufuncs & the <code>axis</code> Argument</h2>
+<div class="code-card"><div class="code-head"><span>Core ufunc examples</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.array([1, 4, 9, 16])
+
+print(np.sqrt(a))
+print(np.exp([0, 1]))
+print(np.round(np.log(a), 3))
+print(np.abs([-3, 3]))
+print(np.maximum([1, 5, 3], [4, 2, 3]))    # element-by-element larger</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Instead of a Python loop that…</th><th>Notebook pattern</th></tr></thead><tbody><tr><td>applies a formula</td><td><code>result = 2*a + 1</code></td></tr><tr><td>keeps values passing a test</td><td><code>result = a[a &gt; 50]</code></td></tr><tr><td>chooses between two outputs</td><td><code>np.where(a &gt; 50, a, 0)</code></td></tr><tr><td>adds a running/overall total</td><td><code>a.sum()</code></td></tr><tr><td>compares/multiplies position-by-position</td><td><code>a * b</code> (or <code>a @ b</code> when matrix multiplication is intended)</td></tr></tbody></table></div>
+<div class="code-card"><div class="code-head"><span>Loop vs vectorized conditional formula</span><button class="copy-btn" type="button">Copy</button></div><pre><code># the same job written both ways - check they agree
+rng = np.random.default_rng(0)
+x = rng.random(100_000)
+
+loop_out = []
+for value in x:
+    loop_out.append(value ** 2 + 3 * value if value &gt; 0.5 else 0.0)
+
+vec_out = np.where(x &gt; 0.5, x ** 2 + 3 * x, 0.0)
+
+print(np.allclose(loop_out, vec_out))</code></pre></div><div class="code-card"><div class="code-head"><span>Aggregation and axis</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.array([[1, 2, 3], [4, 5, 6]])
+
+print(a.sum(), a.mean(), a.max())    # the whole array
+print(a.sum(axis=0))                 # down the rows  -&gt; one per column
+print(a.sum(axis=1))                 # across columns -&gt; one per row
+print(a.mean(axis=1, keepdims=True).shape)
+
+print(a.argmax())                    # position in the flattened array
+row, col = np.unravel_index(a.argmax(), a.shape)
+print("largest value is at row", row, "column", col)</code></pre></div><div class="callout exam"><strong>Named axis disappears</strong><div>A reduction such as <code>a.sum(axis=0)</code> removes axis 0. Use <code>keepdims=True</code> when you want a length-1 axis retained for later broadcasting.</div></div><div class="code-card"><div class="code-head"><span>keepdims fixes row-wise centring</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.array([[1, 2, 3], [4, 5, 6]])
+
+try:
+    print(a - a.mean(axis=1))                 # (2,3) vs (2,) -&gt; fails
+except ValueError as err:
+    print("ValueError:", err)
+
+print(a - a.mean(axis=1, keepdims=True))      # (2,3) vs (2,1) -&gt; works</code></pre></div><div class="code-card"><div class="code-head"><span>Statistics, sorting and cumulative sum</span><button class="copy-btn" type="button">Copy</button></div><pre><code>data = np.array([12, 7, 40, 3, 25, 18])
+
+print(data.mean(), data.std().round(3), data.var().round(3))
+print(np.median(data), data.min(), data.max())
+print(np.sort(data))        # a sorted copy
+print(np.argsort(data))     # the positions that would sort it
+print(np.cumsum(data))      # running total</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Method / function</th><th>What it gives</th></tr></thead><tbody><tr><td><code>sum</code>, <code>mean</code>, <code>max</code>, <code>min</code></td><td>Common reductions over whole array or chosen axis.</td></tr><tr><td><code>std</code>, <code>var</code>, <code>np.median</code></td><td>Spread and central tendency.</td></tr><tr><td><code>argmax</code></td><td>Position of maximum in flattened order unless axis is supplied.</td></tr><tr><td><code>np.unravel_index</code></td><td>Convert flat position back to multi-axis coordinates.</td></tr><tr><td><code>np.sort</code></td><td>Sorted copy.</td></tr><tr><td><code>np.argsort</code></td><td>Indices that would sort the array.</td></tr><tr><td><code>np.cumsum</code></td><td>Running cumulative total.</td></tr><tr><td><code>np.allclose</code></td><td>Check numerical results approximately agree.</td></tr></tbody></table></div>
+</section>
+
+<section class="section" data-searchable id="random">
+<div class="kicker">Section 9</div><h2>Random Numbers</h2>
+<p>The notebook uses the modern generator API: create <code>rng = np.random.default_rng(seed)</code>. A fixed seed makes the sequence repeatable.</p>
+<div class="code-card"><div class="code-head"><span>integers, random, normal and choice</span><button class="copy-btn" type="button">Copy</button></div><pre><code>rng = np.random.default_rng(seed=42)
+
+print(rng.integers(1, 7, size=5))                      # five dice rolls
+print(rng.random(3).round(3))                          # uniform 0 to 1
+print(rng.normal(loc=70, scale=10, size=4).round(2))   # a bell curve
+print(rng.choice([2, 5, 9, 10], size=(2, 2)))          # pick from a set</code></pre></div><div class="code-card"><div class="code-head"><span>Same seed → same sequence</span><button class="copy-btn" type="button">Copy</button></div><pre><code>a = np.random.default_rng(0).integers(0, 100, 5)
+b = np.random.default_rng(0).integers(0, 100, 5)
+
+print(a)
+print(b)
+print(np.array_equal(a, b))     # the same seed always gives the same sequence</code></pre></div><div class="code-card"><div class="code-head"><span>shuffle vs permutation</span><button class="copy-btn" type="button">Copy</button></div><pre><code>rng = np.random.default_rng(7)
+
+deck = np.arange(10)
+rng.shuffle(deck)          # shuffles in place
+print(deck)
+print(rng.permutation(5))  # returns a shuffled copy</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Generator method</th><th>Syntax example</th><th>Meaning</th></tr></thead><tbody><tr><td><code>integers</code></td><td><code>rng.integers(low, high, size=...)</code></td><td>Random integers; upper bound excluded in the standard API pattern used.</td></tr><tr><td><code>random</code></td><td><code>rng.random(size)</code></td><td>Uniform values from 0 to 1.</td></tr><tr><td><code>normal</code></td><td><code>rng.normal(loc=μ, scale=σ, size=...)</code></td><td>Normal-distribution values.</td></tr><tr><td><code>choice</code></td><td><code>rng.choice(values, size=...)</code></td><td>Random selections from supplied values.</td></tr><tr><td><code>shuffle</code></td><td><code>rng.shuffle(a)</code></td><td>Shuffle array in place.</td></tr><tr><td><code>permutation</code></td><td><code>rng.permutation(n)</code></td><td>Return a shuffled copy / permutation.</td></tr><tr><td><code>standard_normal</code></td><td><code>rng.standard_normal(n)</code></td><td>Standard normal; used in Class Task C4.</td></tr></tbody></table></div>
+</section>
+
+<section class="section" data-searchable id="linalg">
+<div class="kicker">Section 10</div><h2>Linear Algebra Essentials</h2>
+<div class="callout danger"><strong>Do not confuse these operators</strong><div><code>*</code> is element-by-element multiplication. <code>@</code> is matrix multiplication. <code>np.dot(A,B)</code> matches <code>@</code> for the 2-D example in the notebook.</div></div><div class="code-card"><div class="code-head"><span>Elementwise vs matrix product</span><button class="copy-btn" type="button">Copy</button></div><pre><code>A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+
+print(A * B)        # element by element
+print(A @ B)        # matrix product
+print(np.dot(A, B)) # the same as @
+
+M = np.arange(6).reshape(2, 3)
+N = np.arange(6).reshape(3, 2)
+print((M @ N).shape)      # (2,3) @ (3,2) -&gt; (2,2)</code></pre></div><div class="code-card"><div class="code-head"><span>Matrix shape rule and failure</span><button class="copy-btn" type="button">Copy</button></div><pre><code># the rule is (m,n) @ (n,p) -&gt; (m,p); mismatched inner dimensions fail
+try:
+    np.ones((2, 3)) @ np.ones((2, 3))
+except ValueError as err:
+    print("ValueError:", err)</code></pre></div><div class="code-card"><div class="code-head"><span>determinant, inverse, eigenvalues, solve</span><button class="copy-btn" type="button">Copy</button></div><pre><code>A = np.array([[4.0, 7.0], [2.0, 6.0]])
+
+print(np.linalg.det(A).round(3))          # determinant
+print(np.linalg.inv(A).round(3))          # inverse
+print((A @ np.linalg.inv(A)).round(10))   # a matrix times its inverse
+
+vals, vecs = np.linalg.eig(np.array([[2.0, 0.0], [0.0, 3.0]]))
+print(vals)
+
+coef = np.array([[2.0, 1.0], [1.0, 3.0]])   # 2x +  y = 8
+rhs  = np.array([8.0, 13.0])                #  x + 3y = 13
+solution = np.linalg.solve(coef, rhs)
+print(solution)
+print(np.allclose(coef @ solution, rhs))    # always check by substituting back</code></pre></div>
+<p class="memory">Matrix multiplication shape rule: <code>(m,n) @ (n,p) → (m,p)</code>. The inner dimensions must match.</p>
+<div class="table-wrap"><table><thead><tr><th>Function</th><th>Syntax</th><th>Purpose</th></tr></thead><tbody><tr><td><code>np.linalg.det</code></td><td><code>np.linalg.det(A)</code></td><td>Determinant.</td></tr><tr><td><code>np.linalg.inv</code></td><td><code>np.linalg.inv(A)</code></td><td>Matrix inverse.</td></tr><tr><td><code>np.linalg.eig</code></td><td><code>vals, vecs = np.linalg.eig(A)</code></td><td>Eigenvalues and eigenvectors.</td></tr><tr><td><code>np.linalg.solve</code></td><td><code>x = np.linalg.solve(A,b)</code></td><td>Solve linear system <code>Ax=b</code>.</td></tr><tr><td><code>np.allclose</code></td><td><code>np.allclose(A @ x, b)</code></td><td>Verify the numerical solution by substitution.</td></tr></tbody></table></div>
+</section>
+
+<section class="section" data-searchable id="worked">
+<div class="kicker">Section 11</div><h2>Worked Examples</h2>
+<h3>11.1 Standardising a dataset</h3><p>Column-wise standardisation from the notebook: subtract each column's mean and divide by that column's standard deviation.</p>
+<div class="code-card"><div class="code-head"><span>Column-wise standardisation</span><button class="copy-btn" type="button">Copy</button></div><pre><code>rng  = np.random.default_rng(1)
+data = rng.integers(30, 100, size=(6, 3))      # 6 students, 3 subjects
+print(data)
+print("column means:", data.mean(axis=0).round(2))
+
+standard = (data - data.mean(axis=0)) / data.std(axis=0)
+print(standard.round(2))
+
+print("new means:", standard.mean(axis=0).round(10))
+print("new stds :", standard.std(axis=0).round(10))</code></pre></div><div class="callout exam"><strong>Standardisation formula</strong><div><code>standard = (data - data.mean(axis=0)) / data.std(axis=0)</code>. Afterward, each column should have mean ≈ 0 and standard deviation ≈ 1.</div></div>
+<h3>11.2 An image is a tensor</h3><p>A colour image is represented as <code>(height, width, 3)</code> with <code>uint8</code> channel values in the notebook.</p>
+<div class="code-card"><div class="code-head"><span>Image tensor and greyscale reduction</span><button class="copy-btn" type="button">Copy</button></div><pre><code>rng   = np.random.default_rng(3)
+image = rng.integers(0, 256, size=(4, 4, 3), dtype=np.uint8)
+print(image.shape, image.dtype, image.nbytes, "bytes")
+
+grey = image.mean(axis=2)          # average the colour axis away
+print(grey.round(1))
+
+print(image[:2, :2, 0])            # the red channel of the top-left corner</code></pre></div><div class="code-card"><div class="code-head"><span>Correct uint8 brightening: widen → clip → narrow</span><button class="copy-btn" type="button">Copy</button></div><pre><code># brightening WRONGLY - uint8 wraps around and bright pixels go dark
+wrong = image + 40
+print("original red:", image[0, 0, 0], "-&gt; wrong:", wrong[0, 0, 0])
+
+# brightening correctly: widen the type, clip, then narrow again
+right = np.clip(image.astype(np.int16) + 40, 0, 255).astype(np.uint8)
+print("original red:", image[0, 0, 0], "-&gt; right:", right[0, 0, 0])</code></pre></div><div class="callout danger"><strong>uint8 overflow trap</strong><div>Adding directly to a <code>uint8</code> image can wrap values. The notebook fix is <code>image.astype(np.int16) + 40</code>, then <code>np.clip(...,0,255)</code>, then cast back to <code>np.uint8</code>.</div></div>
+</section>
+
+<section class="section" data-searchable id="class-tasks">
+<div class="kicker">Section 12</div><h2>Class Tasks C1–C5</h2>
+<p>Instructor rule: unless a task says otherwise, <b>no Python <code>for</code> loop</b> should appear. Print <code>shape</code> and <code>dtype</code> of every array you create, then use <b>Kernel ▸ Restart & Run All</b> before demonstration.</p>
+<details class="task"><summary><span>C1 — Array Workshop</span><small>creation · attributes · dtypes</small></summary><pre class="markdown-source">### C1 — Array Workshop
+*creation · attributes · dtypes*
+
+Build each of these **without writing out the values by hand**, and for each print the array,
+its `shape`, `ndim`, `size`, `dtype` and `nbytes`:
+
+1. a vector of the even integers strictly between 20 and 50
+2. a 3 × 3 matrix of the odd numbers from 1 up to but not including 19
+3. ten evenly spaced values from 0 to 2 inclusive
+4. a 4 × 4 identity matrix
+5. a 2 × 3 × 4 tensor of zeros
+
+Then demonstrate three dtype behaviours, each with a one-line comment explaining it: assigning
+`9.9` into an integer array stores `9`; `np.array([120, 125], dtype=np.int8) + 10` wraps around
+to negatives; mixing a string into a list of numbers makes the whole array textual. Finish by
+comparing the memory used by `list(range(10000))` and `np.arange(10000)` and printing the ratio.</pre></details><details class="task"><summary><span>C2 — The Marks Table</span><small>indexing · slices · masks · views/copies</small></summary><pre class="markdown-source">### C2 — The Marks Table
+*indexing · slicing · views vs copies · masks*
+
+With `rng = np.random.default_rng(42)`, create a 6 × 4 integer array of marks between 30 and 100
+(six students, four subjects). Without any loop, print:
+
+* the third student's whole row
+* the second subject's column
+* the 3 × 2 block of the first three students and the last two subjects
+* every mark of 50 or more
+* the marks between 60 and 85
+* how many marks are failing
+* the array with every failing mark lifted to exactly 50 — **leaving the original unchanged**
+
+Then prove the view-versus-copy rule in code: take a slice of the first two rows, write `999`
+into it, and show the original changed; repeat with `.copy()` and show it did not. State in a
+comment which of a boolean mask, a basic slice and fancy indexing give a view and which a copy.</pre></details><details class="task"><summary><span>C3 — Reshaping and Broadcasting Drills</span><small>reshape · ravel/flatten · broadcasting</small></summary><pre class="markdown-source">### C3 — Reshaping and Broadcasting Drills
+
+Start from `np.arange(24)`. Reshape it to `(4, 6)`, then `(2, 3, 4)`, then `(6, -1)`, printing
+each shape. Flatten one with both `ravel` and `flatten` and show in code that only one is a view.
+Transpose the `(4, 6)` matrix and confirm the shape.
+
+For the broadcasting half, **predict on paper first**, then verify each pair — writing the result
+shape, or the exact `ValueError` message if it is rejected:
+
+`(4,6)` with `(6,)` · `(4,6)` with `(4,)` · `(4,6)` with `(4,1)` · `(3,1)` with `(1,5)`
+
+Repair the failing case with `np.newaxis`. Finish by using broadcasting — and no loop — to
+multiply each column of a 4 × 3 marks table by the weights `[0.25, 0.35, 0.40]`, and print each
+student's weighted total.</pre></details><details class="task"><summary><span>C4 — Vectorization Contest</span><small>timing · loops vs arrays</small></summary><pre class="markdown-source">### C4 — Vectorization Contest
+*loops against arrays*
+
+For an array of one million floats, write each of the following **twice** — once with a Python
+loop, once as a single NumPy expression — timing both with `time.perf_counter()` and printing
+the speed-up:
+
+1. `y = 3x² + 2x + 1`
+2. the count of elements greater than 0.5
+3. the sum of the squares of only the elements above the mean
+4. replacing every negative value with zero
+
+Verify with `np.allclose` that each pair of results actually agrees. Present the four speed-ups
+in a small printed table, and write two sentences in a comment explaining *why* NumPy is faster —
+your explanation must mention the type of the elements and where the loop actually runs.</pre></details><details class="task"><summary><span>C5 — A Class Result Sheet</span><small>whole-lab integration</small></summary><pre class="markdown-source">### C5 — A Class Result Sheet
+*the whole lab in one program*
+
+With a seeded generator build a marks table for 10 students and 5 subjects (0–100) plus a list of
+subject names. Without any loop, compute and print:
+
+* every student's total and average
+* every subject's mean, highest and lowest mark
+* the standardised table (each subject mean 0, standard deviation 1)
+* a letter grade for every mark using `np.where` (nested if needed) — not `if`
+* the roll number of the topper, found with `argmax`
+* the name of the hardest subject, that is the one with the lowest mean
+
+Then add a 5 % bonus to the weakest subject only, using broadcasting with a weights vector rather
+than a loop, and use `np.clip` so no mark exceeds 100. Print the table before and after. Finish
+by saving the final table with `np.savetxt`, loading it back with `np.loadtxt`, and showing with
+`np.allclose` that the round trip is exact.</pre></details>
+<div class="three-col"><div class="mini"><h4>C1 focus</h4><p>Creation, ndarray attributes, dtype behavior, overflow, and memory comparison.</p></div><div class="mini"><h4>C2–C3 focus</h4><p>Indexing/masking, view vs copy, reshape, newaxis and broadcasting predictions.</p></div><div class="mini"><h4>C4–C5 focus</h4><p>Vectorization speed, complete result-sheet analytics, grading, standardisation, bonus broadcasting and text round-trip.</p></div></div>
+<div class="code-card support"><div class="code-head"><span>Task-only syntax: savetxt/loadtxt · Study support</span><button class="copy-btn" type="button">Copy</button></div><pre><code># C5 file round-trip pattern mentioned by the instructor task
+np.savetxt("final_marks.txt", final_table)
+loaded = np.loadtxt("final_marks.txt")
+print(np.allclose(final_table, loaded))</code></pre></div>
+</section>
+
+<section class="section" data-searchable id="home-tasks">
+<div class="kicker">Section 13</div><h2>Home Tasks — What Each One Tests</h2>
+<p>The source requires a separate script <code>RollNo_Lab07_Qn.py</code>, shape printing for every created array, seeded random generators, and a leading comment with name, roll number and question number.</p>
+<div class="table-wrap"><table><thead><tr><th>Q</th><th>Core skill</th><th>Key source requirements</th></tr></thead><tbody>
+<tr><td>1</td><td>Creation/reduction</td><td>Even integers strictly between 20 and 50; length and sum.</td></tr>
+<tr><td>2</td><td>Iteration vs vectorization</td><td>3×3 odds; print with <code>nditer</code> and with one vectorized operation; explain difference.</td></tr>
+<tr><td>3</td><td>Elementwise + identity</td><td>3×3 evens ×4, then multiply by identity; show result equality.</td></tr>
+<tr><td>4</td><td>Seeded random + matrix arithmetic</td><td>4×4 choices from 2,5,9,10; identity; add odd-number matrix.</td></tr>
+<tr><td>5</td><td><code>@</code> vs <code>*</code></td><td>5×3 @ 3×2; compare with elementwise multiplication on equal shapes.</td></tr>
+<tr><td>6</td><td>Stats + text I/O</td><td>1000 random values; mean, variance, std; save then read text file.</td></tr>
+<tr><td>7</td><td>Structured arrays</td><td>Student name/height/class dtypes; sort by class then height within ties.</td></tr>
+<tr><td>8</td><td>Slicing/masks</td><td>4 corners, border only, diagonal, evens, replace values above 50 with 0.</td></tr>
+<tr><td>9</td><td>Normalisation + <code>keepdims</code></td><td>Normalise columns and rows separately; verify new means/stds.</td></tr>
+<tr><td>10</td><td>Performance</td><td>500k elementwise products: Python loop vs NumPy; timing, speed-up, <code>allclose</code>.</td></tr>
+<tr><td>11</td><td>Image-array operations</td><td>8×8 uint8: vertical flip, horizontal flip, rotate 90°, safe brighten, binary threshold.</td></tr>
+<tr><td>12</td><td>Linear systems</td><td>Solve given 3-equation system, verify with <code>@</code>, determinant, inverse, explain determinant zero.</td></tr>
+</tbody></table></div>
+<div class="callout orange"><strong>Task-only items not demonstrated in worked notebook cells</strong><div><code>np.nditer</code>, structured arrays, and some image transforms are required by home tasks but are not taught with worked syntax in the source cells. The final cheat sheet flags them as task-only so you know they come from the assignment requirements rather than a demonstrated instructor example.</div></div><div class="code-card support"><div class="code-head"><span>Extra study support for Home Tasks Q2/Q7/Q11 · Study support</span><button class="copy-btn" type="button">Copy</button></div><pre><code># Added study-support templates for task-only items
+# nditer
+for value in np.nditer(a):
+    print(value)
+
+# structured array (one common pattern)
+dtype = [('name', 'U20'), ('height', 'f4'), ('class_', 'i4')]
+students = np.array([('Ali', 170.0, 1)], dtype=dtype)
+
+# image orientation helpers often used for Q11
+up_down = image[::-1, :]
+left_right = image[:, ::-1]
+rot90 = np.rot90(image)
+black_white = np.where(image &gt;= 128, 255, 0).astype(np.uint8)</code></pre></div>
+</section>
+
+<section class="section source-wrap" data-searchable id="source">
+<div class="kicker">Completeness check</div><h2>Full Instructor Notebook Source — All 86 Cells</h2>
+<p>This collapsible transcript retains every markdown and code cell verbatim, including blank “Your code here” cells, class tasks, and the full Home Tasks list. Use it whenever you want to cross-check the study notes against the original file.</p>
+<details><summary>Open full 86-cell source transcript</summary>
+<article class="source-cell"><div class="source-cell-head">Cell 0 · MARKDOWN</div><pre class="markdown-source">FAST — NUCES, Karachi Campus
+
+&lt;div style="border-bottom:3px solid #1F3864;padding-bottom:10px"&gt;
+&lt;h1 style="color:#1F3864;margin-bottom:2px"&gt;Lab 07 — NumPy and the N-Dimensional Array&lt;/h1&gt;
+
+Department of Artificial Intelligence &amp;amp; Data Science&lt;br&gt;
+
+&lt;i&gt;Prepared by Khadeejah Ashraf, Lab Instructor&lt;/i&gt;
+&lt;/div&gt;
+
+Read the explanation, run the code cell below it with **Shift + Enter**, and compare what you
+get with what you expected. Cells marked **Your turn** are for you to fill in.
+
+**Contents**
+
+1. Why NumPy — less memory, far more speed
+2. Creating arrays
+3. The anatomy of an ndarray — shape, dtype, overflow
+4. Indexing and slicing · views vs copies
+5. Boolean masks and fancy indexing
+6. Reshaping and rearranging
+7. Broadcasting
+8. Vectorization, ufuncs and the `axis` argument
+9. Random numbers
+10. Linear algebra essentials
+11. Two worked examples
+12. Class Tasks (C1 – C5)
+13. Home Tasks</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 1 · CODE</div><pre><code>import numpy as np
+import sys, time
+
+print("NumPy version:", np.__version__)
+np.set_printoptions(precision=3, suppress=True)   # tidier printing for this notebook</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 2 · MARKDOWN</div><pre class="markdown-source">---
+## 1. Why NumPy
+
+A Python list stores *pointers* to full Python objects scattered in memory. A NumPy array
+stores the numbers themselves, all of one type, in one contiguous block.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 3 · CODE</div><pre><code>py_list = list(range(1000))
+np_arr  = np.arange(1000)
+
+print("list :", sys.getsizeof(py_list) + sum(sys.getsizeof(v) for v in py_list), "bytes")
+print("array:", np_arr.nbytes, "bytes")</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 4 · CODE</div><pre><code># the same calculation, two ways, on one million elements
+n = 1_000_000
+py  = list(range(n))
+arr = np.arange(n, dtype=np.float64)
+
+t0 = time.perf_counter()
+out = []
+for value in py:                       # the Python way
+    out.append(value * 2.0 + 1.0)
+t_loop = time.perf_counter() - t0
+
+t0 = time.perf_counter()
+result = arr * 2.0 + 1.0               # the NumPy way - one expression
+t_np = time.perf_counter() - t0
+
+print("loop  :", round(t_loop * 1000, 1), "ms")
+print("numpy :", round(t_np * 1000, 1), "ms")
+print("faster by about", round(t_loop / t_np), "times")
+print("same answer?", np.allclose(out, result))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 5 · CODE</div><pre><code># a first taste - notice that no loop appears anywhere
+marks = np.array([78, 45, 90, 62])
+
+print(marks * 2)              # every element doubled
+print(marks + 5)              # five added to every element
+print(marks.mean(), marks.max())
+print(marks[marks &gt;= 50])     # only the passing marks</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 6 · CODE</div><pre><code># the same expressions on a LIST behave completely differently
+marks_list = [78, 45, 90, 62]
+print(marks_list * 2)         # the list is repeated, not doubled
+
+try:
+    print(marks_list + 5)
+except TypeError as err:
+    print("TypeError:", err)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 7 · MARKDOWN</div><pre class="markdown-source">---
+## 2. Creating Arrays
+
+| Name | ndim | Shape | Example |
+|---|---|---|---|
+| Vector | 1 | `(n,)` | one student's marks |
+| Matrix | 2 | `(rows, cols)` | a class's marks table |
+| Tensor | 3+ | `(a, b, c)` | a colour image: h × w × 3 |</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 8 · CODE</div><pre><code>a = np.array([1, 2, 3, 4])                             # vector
+b = np.array([[1, 2, 3], [4, 5, 6]])                   # matrix
+c = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])     # tensor
+
+print(a.shape, b.shape, c.shape)
+print(a.ndim, b.ndim, c.ndim)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 9 · CODE</div><pre><code>print(np.arange(5))                 # 0 to 4
+print(np.arange(2, 11, 2))          # even numbers, 11 excluded
+print(np.linspace(0, 1, 5))         # five values, both ends included
+print(np.arange(0.1, 0.4, 0.1))     # careful! see below</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 10 · MARKDOWN</div><pre class="markdown-source">That last line asked for values *below* 0.4 and got four of them — including 0.4. Floating-point
+steps do not land exactly where you expect, so **whenever the step is fractional, use
+`linspace`**.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 11 · CODE</div><pre><code>print(np.zeros((2, 3)))          # floats by default
+print(np.ones(4, dtype=int))
+print(np.full((2, 2), 7))
+print(np.eye(3, dtype=int))      # the identity matrix - never hard-code this</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 12 · CODE</div><pre><code>base = np.array([[1, 2, 3], [4, 5, 6]])
+
+print(np.zeros_like(base))       # same shape and dtype as base
+print(np.ones_like(base).shape)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 13 · MARKDOWN</div><pre class="markdown-source">**Your turn.** Without typing out any values, build: the multiples of 5 from 5 to 50 inclusive;
+a 4 × 4 matrix of sevens; and six evenly spaced values between −1 and 1. Print each with its
+shape.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 14 · CODE</div><pre><code># Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 15 · MARKDOWN</div><pre class="markdown-source">---
+## 3. The Anatomy of an ndarray
+
+When an operation misbehaves, print these first — nine times out of ten the shape is not what
+you assumed.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 16 · CODE</div><pre><code>a = np.array([[10, 20, 30, 40],
+              [50, 60, 70, 80],
+              [90, 100, 110, 120]])
+
+print("shape   :", a.shape)      # a tuple, one entry per dimension
+print("ndim    :", a.ndim)
+print("size    :", a.size)
+print("dtype   :", a.dtype)
+print("itemsize:", a.itemsize, "bytes")
+print("nbytes  :", a.nbytes, "bytes")</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 17 · MARKDOWN</div><pre class="markdown-source">**Axes, once and for all:** `axis=0` runs *down* the rows, `axis=1` runs *across* the columns.
+The shape tuple is in the same order, so in `(3, 4)` the `3` is the length of axis 0.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 18 · CODE</div><pre><code>print(np.array([1, 2, 3]).dtype)          # all integers
+print(np.array([1.0, 2, 3]).dtype)        # one float makes them all float
+print(np.array([1, 2, "three"]).dtype)    # one string makes them all strings
+print(np.array([1, 2, 3], dtype=np.float32).dtype)
+
+ints = np.array([1, 2, 3])
+ints[0] = 9.9                             # stored into an integer array
+print(ints)                               # the fraction is silently dropped</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 19 · CODE</div><pre><code># integer overflow: NumPy wraps around silently, unlike plain Python
+small = np.array([120, 125], dtype=np.int8)     # int8 holds -128 to 127
+print(small + 10)
+
+print(np.array([1, 2, 3]) / np.array([2, 2, 2]))    # division always gives floats</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 20 · MARKDOWN</div><pre class="markdown-source">---
+## 4. Indexing and Slicing
+
+One dimension behaves exactly like a list. Two or more dimensions use **one** pair of brackets
+with commas: `a[row, column]`.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 21 · CODE</div><pre><code>v = np.arange(10, 60, 10)
+print(v)
+print(v[0], v[-1])
+print(v[1:4])
+print(v[::2])
+print(v[::-1])</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 22 · CODE</div><pre><code>a = np.arange(20).reshape(4, 5)
+print(a)
+print(a[1, 3])        # one element: row 1, column 3
+print(a[1])           # a whole row
+print(a[:, 2])        # a whole column - every row, column 2
+print(a[1:3, 1:4])    # a rectangular block
+print(a[-1, -1])      # the bottom-right corner</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 23 · MARKDOWN</div><pre class="markdown-source">Write `a[1, 3]`, **not** `a[1][3]`. Both give the same element, but `a[1][3]` builds a whole
+temporary row first — and only the comma form accepts slices on both axes at once.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 24 · CODE</div><pre><code>t = np.arange(12).reshape(2, 2, 3)
+print(t)
+print(t[0, 1, 2])      # block 0, row 1, element 2
+print(t.shape)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 25 · MARKDOWN</div><pre class="markdown-source">### 4.1 Views and copies — the section most often skipped, most often regretted
+
+**Slicing an array does not copy it.** The slice is a *view*: a second window onto the same
+memory.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 26 · CODE</div><pre><code>a = np.arange(10)
+s = a[2:5]          # a view, not a copy
+s[0] = 999
+
+print(a)            # the ORIGINAL has changed
+print(s.base is a)  # the view remembers what it looks at</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 27 · CODE</div><pre><code>a = np.arange(10)
+s = a[2:5].copy()   # an independent array
+s[0] = 999
+
+print(a)            # untouched
+print(s)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 28 · MARKDOWN</div><pre class="markdown-source">| Operation | Gives you |
+|---|---|
+| `a[2:5]`, `a[:, 1]`, `a.T`, `a.reshape(...)`, `a.ravel()` | a **view** — shares memory |
+| `a[a &gt; 5]` (boolean mask) | a **copy** |
+| `a[[0, 2, 4]]` (fancy indexing) | a **copy** |
+| `a.copy()`, `a.flatten()`, `a * 2` | a **copy** |
+
+If an array you never assigned to has mysteriously changed, look for a slice of it you wrote to
+earlier.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 29 · MARKDOWN</div><pre class="markdown-source">**Your turn.** From `np.arange(36).reshape(6, 6)`, print: the element at row 2 column 4; the
+last row; the third column; the middle 2 × 2 block; and every second row.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 30 · CODE</div><pre><code>m = np.arange(36).reshape(6, 6)
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 31 · MARKDOWN</div><pre class="markdown-source">---
+## 5. Boolean Masks and Fancy Indexing
+
+Comparing an array with a value gives an array of `True`/`False`, which can then be used as an
+index. This replaces the filtering loop entirely.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 32 · CODE</div><pre><code>marks = np.array([78, 45, 90, 62, 33, 88])
+
+mask = marks &gt;= 50
+print(mask)
+print(marks[mask])                            # select using the mask
+print(marks[(marks &gt;= 50) &amp; (marks &lt; 85)])    # two conditions
+print(mask.sum(), "passed out of", marks.size)
+print(np.any(marks &gt; 85), np.all(marks &gt; 30))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 33 · CODE</div><pre><code># why you must use &amp; | ~ and not and / or / not
+try:
+    marks[(marks &gt;= 50) and (marks &lt; 85)]
+except ValueError as err:
+    print("ValueError:", err)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 34 · CODE</div><pre><code># a mask on the LEFT of an assignment changes only those elements
+marks = np.array([78, 45, 90, 62, 33, 88])
+marks[marks &lt; 50] = 50          # lift every failing mark to 50
+print(marks)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 35 · CODE</div><pre><code>v = np.array([10, 20, 30, 40, 50])
+print(v[[0, 2, 4]])         # pick three positions
+print(v[[4, 4, 0]])         # order and repetition are allowed
+
+a = np.arange(20).reshape(4, 5)
+print(a[[0, 2], [1, 3]])    # the elements (0,1) and (2,3)
+print(a[[0, 2]])            # rows 0 and 2, whole</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 36 · CODE</div><pre><code>marks = np.array([78, 45, 90, 62])
+
+print(np.where(marks &gt;= 50, "pass", "fail"))
+print(np.where(marks &gt;= 50, marks, 0))      # keep, or replace with zero
+print(np.where(marks &gt;= 50)[0])             # the positions themselves</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 37 · MARKDOWN</div><pre class="markdown-source">**Your turn.** From the array below print: every value above the mean; how many values are
+divisible by 3; the array with every negative value replaced by 0; and the positions of the
+three largest values (hint: `np.argsort`).</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 38 · CODE</div><pre><code>data = np.array([12, -7, 40, 3, -25, 18, 33, -2, 27])
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 39 · MARKDOWN</div><pre class="markdown-source">---
+## 6. Reshaping and Rearranging</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 40 · CODE</div><pre><code>a = np.arange(12)
+print(a.reshape(3, 4))
+print(a.reshape(2, 6).shape)
+print(a.reshape(3, -1).shape)     # -1 means "whatever fits"
+print(a.reshape(2, 2, 3).shape)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 41 · CODE</div><pre><code>a = np.arange(6).reshape(2, 3)
+print(a.ravel())        # a view where possible
+print(a.flatten())      # always a copy
+
+r = a.ravel()
+r[0] = 99               # writing through the view...
+print(a)                # ...changes the original</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 42 · CODE</div><pre><code>a = np.arange(6).reshape(2, 3)
+print(a.T)
+print(a.T.shape)
+
+v = np.array([1, 2, 3])
+print(v.shape, v[:, np.newaxis].shape, v[np.newaxis, :].shape)
+print(v[:, np.newaxis])</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 43 · MARKDOWN</div><pre class="markdown-source">**A vector is neither a row nor a column.** Shape `(3,)` has only one axis — it is not `(1, 3)`
+and not `(3, 1)`. Most shape complaints come from assuming otherwise, and `newaxis` is the fix.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 44 · CODE</div><pre><code>a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+
+print(np.concatenate([a, b], axis=0))     # stack rows
+print(np.concatenate([a, b], axis=1))     # stack columns
+print(np.vstack([a, b]).shape, np.hstack([a, b]).shape)
+print(np.stack([a, b]).shape)             # a NEW axis: (2, 2, 2)
+print(np.split(np.arange(9), 3))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 45 · MARKDOWN</div><pre class="markdown-source">---
+## 7. Broadcasting
+
+NumPy compares the two shapes **from the right-hand end**, one axis at a time:
+
+* equal lengths → fine
+* one of them is `1` → that operand is stretched
+* otherwise → `ValueError`
+
+A shape with fewer axes is treated as though it had `1`s on the left.
+
+```
+a.shape      (3, 1)
+b.shape         (4,)   -&gt;  treated as (1, 4)
+--------------------
+compare       1 vs 4   -&gt;  stretch a to 4
+              3 vs 1   -&gt;  stretch b to 3
+result       (3, 4)
+```</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 46 · CODE</div><pre><code>a = np.array([[1, 2, 3], [4, 5, 6]])
+
+print(a * 10)            # a scalar broadcasts to everything
+print(a - a.mean())      # centre the whole array on zero</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 47 · CODE</div><pre><code>col = np.array([[10], [20], [30]])     # shape (3, 1)
+row = np.array([1, 2, 3, 4])           # shape (4,)
+
+print(col.shape, row.shape)
+print(col + row)                       # -&gt; shape (3, 4)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 48 · CODE</div><pre><code># the genuinely useful case: one value per column, across a whole table
+marks   = np.array([[78, 45, 90],
+                    [88, 92, 95],
+                    [40, 38, 52]])
+weights = np.array([0.3, 0.3, 0.4])        # one weight per subject
+
+print(marks * weights)                      # (3,3) * (3,) -&gt; per column
+print((marks * weights).sum(axis=1))        # each student's weighted total
+print(marks - marks.mean(axis=0))           # centre each subject</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 49 · CODE</div><pre><code># when broadcasting refuses - read the shapes in the message
+a = np.ones((3, 4))
+b = np.ones((3,))
+
+try:
+    print((a + b).shape)        # (3,4) vs (3,) -&gt; compares 4 with 3
+except ValueError as err:
+    print("ValueError:", err)
+
+try:
+    a + np.ones((4, 3))
+except ValueError as err:
+    print("ValueError:", err)
+
+print((a + b[:, np.newaxis]).shape)   # (3,4) vs (3,1) -&gt; works</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 50 · MARKDOWN</div><pre class="markdown-source">**Your turn.** Predict the result shape *before* running, then check: `(5,3)` with `(3,)`;
+`(5,3)` with `(5,)`; `(5,3)` with `(5,1)`; `(2,1,4)` with `(3,4)`. Repair any failing pair with
+`np.newaxis`.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 51 · CODE</div><pre><code># Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 52 · MARKDOWN</div><pre class="markdown-source">---
+## 8. Vectorization, ufuncs and the `axis` Argument
+
+A **ufunc** applies element by element to a whole array and returns a new array.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 53 · CODE</div><pre><code>a = np.array([1, 4, 9, 16])
+
+print(np.sqrt(a))
+print(np.exp([0, 1]))
+print(np.round(np.log(a), 3))
+print(np.abs([-3, 3]))
+print(np.maximum([1, 5, 3], [4, 2, 3]))    # element-by-element larger</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 54 · MARKDOWN</div><pre class="markdown-source">### 8.1 Turning a loop into an expression
+
+| Instead of a loop that… | Write |
+|---|---|
+| applies a formula to each element | `result = 2 * a + 1` |
+| keeps the elements passing a test | `result = a[a &gt; 50]` |
+| chooses between two values per element | `result = np.where(a &gt; 50, a, 0)` |
+| adds up a running total | `total = a.sum()` |
+| compares two lists position by position | `result = a * b` or `a @ b` |</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 55 · CODE</div><pre><code># the same job written both ways - check they agree
+rng = np.random.default_rng(0)
+x = rng.random(100_000)
+
+loop_out = []
+for value in x:
+    loop_out.append(value ** 2 + 3 * value if value &gt; 0.5 else 0.0)
+
+vec_out = np.where(x &gt; 0.5, x ** 2 + 3 * x, 0.0)
+
+print(np.allclose(loop_out, vec_out))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 56 · MARKDOWN</div><pre class="markdown-source">### 8.2 Aggregation — the named axis disappears</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 57 · CODE</div><pre><code>a = np.array([[1, 2, 3], [4, 5, 6]])
+
+print(a.sum(), a.mean(), a.max())    # the whole array
+print(a.sum(axis=0))                 # down the rows  -&gt; one per column
+print(a.sum(axis=1))                 # across columns -&gt; one per row
+print(a.mean(axis=1, keepdims=True).shape)
+
+print(a.argmax())                    # position in the flattened array
+row, col = np.unravel_index(a.argmax(), a.shape)
+print("largest value is at row", row, "column", col)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 58 · MARKDOWN</div><pre class="markdown-source">**What `keepdims` is for:** `a.mean(axis=1)` has shape `(2,)`, which will *not* broadcast back
+against `(2, 3)`. With `keepdims=True` it is `(2, 1)`, which broadcasts perfectly — exactly what
+row-wise centring needs.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 59 · CODE</div><pre><code>a = np.array([[1, 2, 3], [4, 5, 6]])
+
+try:
+    print(a - a.mean(axis=1))                 # (2,3) vs (2,) -&gt; fails
+except ValueError as err:
+    print("ValueError:", err)
+
+print(a - a.mean(axis=1, keepdims=True))      # (2,3) vs (2,1) -&gt; works</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 60 · CODE</div><pre><code>data = np.array([12, 7, 40, 3, 25, 18])
+
+print(data.mean(), data.std().round(3), data.var().round(3))
+print(np.median(data), data.min(), data.max())
+print(np.sort(data))        # a sorted copy
+print(np.argsort(data))     # the positions that would sort it
+print(np.cumsum(data))      # running total</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 61 · MARKDOWN</div><pre class="markdown-source">---
+## 9. Random Numbers
+
+Modern NumPy asks you to create a **generator** first. The seed makes an experiment repeatable —
+set one in every experiment you report.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 62 · CODE</div><pre><code>rng = np.random.default_rng(seed=42)
+
+print(rng.integers(1, 7, size=5))                      # five dice rolls
+print(rng.random(3).round(3))                          # uniform 0 to 1
+print(rng.normal(loc=70, scale=10, size=4).round(2))   # a bell curve
+print(rng.choice([2, 5, 9, 10], size=(2, 2)))          # pick from a set</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 63 · CODE</div><pre><code>a = np.random.default_rng(0).integers(0, 100, 5)
+b = np.random.default_rng(0).integers(0, 100, 5)
+
+print(a)
+print(b)
+print(np.array_equal(a, b))     # the same seed always gives the same sequence</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 64 · CODE</div><pre><code>rng = np.random.default_rng(7)
+
+deck = np.arange(10)
+rng.shuffle(deck)          # shuffles in place
+print(deck)
+print(rng.permutation(5))  # returns a shuffled copy</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 65 · MARKDOWN</div><pre class="markdown-source">---
+## 10. Linear Algebra Essentials
+
+`*` multiplies **element by element**. `@` is the **matrix product**. They are different
+operations.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 66 · CODE</div><pre><code>A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+
+print(A * B)        # element by element
+print(A @ B)        # matrix product
+print(np.dot(A, B)) # the same as @
+
+M = np.arange(6).reshape(2, 3)
+N = np.arange(6).reshape(3, 2)
+print((M @ N).shape)      # (2,3) @ (3,2) -&gt; (2,2)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 67 · CODE</div><pre><code># the rule is (m,n) @ (n,p) -&gt; (m,p); mismatched inner dimensions fail
+try:
+    np.ones((2, 3)) @ np.ones((2, 3))
+except ValueError as err:
+    print("ValueError:", err)</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 68 · CODE</div><pre><code>A = np.array([[4.0, 7.0], [2.0, 6.0]])
+
+print(np.linalg.det(A).round(3))          # determinant
+print(np.linalg.inv(A).round(3))          # inverse
+print((A @ np.linalg.inv(A)).round(10))   # a matrix times its inverse
+
+vals, vecs = np.linalg.eig(np.array([[2.0, 0.0], [0.0, 3.0]]))
+print(vals)
+
+coef = np.array([[2.0, 1.0], [1.0, 3.0]])   # 2x +  y = 8
+rhs  = np.array([8.0, 13.0])                #  x + 3y = 13
+solution = np.linalg.solve(coef, rhs)
+print(solution)
+print(np.allclose(coef @ solution, rhs))    # always check by substituting back</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 69 · MARKDOWN</div><pre class="markdown-source">---
+## 11. Two Worked Examples
+
+### 11.1 Standardising a dataset
+
+Shift every column to a mean of 0 and scale it to a standard deviation of 1 — the step almost
+every machine-learning model expects. Two loops in plain Python; one line here.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 70 · CODE</div><pre><code>rng  = np.random.default_rng(1)
+data = rng.integers(30, 100, size=(6, 3))      # 6 students, 3 subjects
+print(data)
+print("column means:", data.mean(axis=0).round(2))
+
+standard = (data - data.mean(axis=0)) / data.std(axis=0)
+print(standard.round(2))
+
+print("new means:", standard.mean(axis=0).round(10))
+print("new stds :", standard.std(axis=0).round(10))</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 71 · MARKDOWN</div><pre class="markdown-source">### 11.2 An image is a tensor
+
+A colour image *is* an array of shape `(height, width, 3)` holding `uint8` values.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 72 · CODE</div><pre><code>rng   = np.random.default_rng(3)
+image = rng.integers(0, 256, size=(4, 4, 3), dtype=np.uint8)
+print(image.shape, image.dtype, image.nbytes, "bytes")
+
+grey = image.mean(axis=2)          # average the colour axis away
+print(grey.round(1))
+
+print(image[:2, :2, 0])            # the red channel of the top-left corner</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 73 · CODE</div><pre><code># brightening WRONGLY - uint8 wraps around and bright pixels go dark
+wrong = image + 40
+print("original red:", image[0, 0, 0], "-&gt; wrong:", wrong[0, 0, 0])
+
+# brightening correctly: widen the type, clip, then narrow again
+right = np.clip(image.astype(np.int16) + 40, 0, 255).astype(np.uint8)
+print("original red:", image[0, 0, 0], "-&gt; right:", right[0, 0, 0])</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 74 · MARKDOWN</div><pre class="markdown-source">---
+# 12. Class Tasks
+
+Complete all five during the lab session and demonstrate them to the instructor before you
+leave. **Unless a task says otherwise, no Python `for` loop may appear in your solution** — that
+restriction is the whole point of this lab. Print the `shape` and `dtype` of every array you
+create, and run **Kernel ▸ Restart &amp; Run All** before you call the instructor.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 75 · MARKDOWN</div><pre class="markdown-source">### C1 — Array Workshop
+*creation · attributes · dtypes*
+
+Build each of these **without writing out the values by hand**, and for each print the array,
+its `shape`, `ndim`, `size`, `dtype` and `nbytes`:
+
+1. a vector of the even integers strictly between 20 and 50
+2. a 3 × 3 matrix of the odd numbers from 1 up to but not including 19
+3. ten evenly spaced values from 0 to 2 inclusive
+4. a 4 × 4 identity matrix
+5. a 2 × 3 × 4 tensor of zeros
+
+Then demonstrate three dtype behaviours, each with a one-line comment explaining it: assigning
+`9.9` into an integer array stores `9`; `np.array([120, 125], dtype=np.int8) + 10` wraps around
+to negatives; mixing a string into a list of numbers makes the whole array textual. Finish by
+comparing the memory used by `list(range(10000))` and `np.arange(10000)` and printing the ratio.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 76 · CODE</div><pre><code># C1 - Array Workshop
+# Name:
+# Roll number:
+
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 77 · MARKDOWN</div><pre class="markdown-source">### C2 — The Marks Table
+*indexing · slicing · views vs copies · masks*
+
+With `rng = np.random.default_rng(42)`, create a 6 × 4 integer array of marks between 30 and 100
+(six students, four subjects). Without any loop, print:
+
+* the third student's whole row
+* the second subject's column
+* the 3 × 2 block of the first three students and the last two subjects
+* every mark of 50 or more
+* the marks between 60 and 85
+* how many marks are failing
+* the array with every failing mark lifted to exactly 50 — **leaving the original unchanged**
+
+Then prove the view-versus-copy rule in code: take a slice of the first two rows, write `999`
+into it, and show the original changed; repeat with `.copy()` and show it did not. State in a
+comment which of a boolean mask, a basic slice and fancy indexing give a view and which a copy.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 78 · CODE</div><pre><code># C2 - The Marks Table
+# Name:
+# Roll number:
+
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 79 · MARKDOWN</div><pre class="markdown-source">### C3 — Reshaping and Broadcasting Drills
+
+Start from `np.arange(24)`. Reshape it to `(4, 6)`, then `(2, 3, 4)`, then `(6, -1)`, printing
+each shape. Flatten one with both `ravel` and `flatten` and show in code that only one is a view.
+Transpose the `(4, 6)` matrix and confirm the shape.
+
+For the broadcasting half, **predict on paper first**, then verify each pair — writing the result
+shape, or the exact `ValueError` message if it is rejected:
+
+`(4,6)` with `(6,)` · `(4,6)` with `(4,)` · `(4,6)` with `(4,1)` · `(3,1)` with `(1,5)`
+
+Repair the failing case with `np.newaxis`. Finish by using broadcasting — and no loop — to
+multiply each column of a 4 × 3 marks table by the weights `[0.25, 0.35, 0.40]`, and print each
+student's weighted total.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 80 · CODE</div><pre><code># C3 - Reshaping and Broadcasting Drills
+# Name:
+# Roll number:
+
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 81 · MARKDOWN</div><pre class="markdown-source">### C4 — Vectorization Contest
+*loops against arrays*
+
+For an array of one million floats, write each of the following **twice** — once with a Python
+loop, once as a single NumPy expression — timing both with `time.perf_counter()` and printing
+the speed-up:
+
+1. `y = 3x² + 2x + 1`
+2. the count of elements greater than 0.5
+3. the sum of the squares of only the elements above the mean
+4. replacing every negative value with zero
+
+Verify with `np.allclose` that each pair of results actually agrees. Present the four speed-ups
+in a small printed table, and write two sentences in a comment explaining *why* NumPy is faster —
+your explanation must mention the type of the elements and where the loop actually runs.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 82 · CODE</div><pre><code># C4 - Vectorization Contest
+# Name:
+# Roll number:
+
+rng = np.random.default_rng(7)
+x = rng.standard_normal(1_000_000)
+
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 83 · MARKDOWN</div><pre class="markdown-source">### C5 — A Class Result Sheet
+*the whole lab in one program*
+
+With a seeded generator build a marks table for 10 students and 5 subjects (0–100) plus a list of
+subject names. Without any loop, compute and print:
+
+* every student's total and average
+* every subject's mean, highest and lowest mark
+* the standardised table (each subject mean 0, standard deviation 1)
+* a letter grade for every mark using `np.where` (nested if needed) — not `if`
+* the roll number of the topper, found with `argmax`
+* the name of the hardest subject, that is the one with the lowest mean
+
+Then add a 5 % bonus to the weakest subject only, using broadcasting with a weights vector rather
+than a loop, and use `np.clip` so no mark exceeds 100. Print the table before and after. Finish
+by saving the final table with `np.savetxt`, loading it back with `np.loadtxt`, and showing with
+`np.allclose` that the round trip is exact.</pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 84 · CODE</div><pre><code># C5 - A Class Result Sheet
+# Name:
+# Roll number:
+
+subjects = ['Physics', 'Chemistry', 'Maths', 'English', 'Computing']
+
+# Your code here</code></pre></article>
+<article class="source-cell"><div class="source-cell-head">Cell 85 · MARKDOWN</div><pre class="markdown-source">---
+# 13. Home Tasks
+
+These are **not** done in this notebook. Write each in a separate script named
+`RollNo_Lab07_Qn.py` (for example `22K-1234_Lab07_Q8.py`), print the shape of every array you
+create, seed every random generator, and begin every file with a comment giving your name, roll
+number and question number.
+
+1. Create a NumPy vector of all the even integers from 20 to 50, excluding both 20 and 50. Print the vector, its length and its sum.
+2. Create a 3 × 3 array of the odd numbers from 1 to 19 (1 included, 19 excluded). Print every element twice — once with `nditer`, once with a single vectorized operation instead of iterating — and explain the difference in a comment.
+3. Create a 3 × 3 matrix of even numbers, multiply every element by 4, then multiply the result by a 3 × 3 identity matrix (**not** hard-coded). Show the final result equals the intermediate one and explain why.
+4. Generate a 4 × 4 matrix whose entries are drawn at random only from 2, 5, 9 and 10; multiply it by the identity matrix; add the result to any 4 × 4 matrix of odd numbers. Seed the generator.
+5. Multiply a 5 × 3 matrix by a 3 × 2 matrix and print the result's shape. Then show what `*` does to two matrices of the same shape, and explain the difference between the two operators.
+6. Create a random array of 1000 elements and compute its average, variance and standard deviation. Save all three to a text file created at run time, then read the file back and print it.
+7. Create a structured array of student names, heights and classes with appropriate dtypes. Sort by class, and by height where the class is equal. Print before and after.
+8. Given a 6 × 6 matrix of random integers from 1 to 100, use slicing and masks — no loop — to print: the four corners; the border elements only; the main diagonal; every even element; and the matrix with every element above 50 replaced by 0.
+9. Normalise a 5 × 4 matrix twice: once so every **column** has mean 0 and standard deviation 1, once so every **row** does. Use broadcasting with `keepdims`, and verify by printing the new means and standard deviations.
+10. Time the element-wise product of two sequences of 500,000 numbers, once with a Python loop over lists and once with NumPy. Report both times and the speed-up, and confirm agreement with `np.allclose`.
+11. Represent a greyscale image as an 8 × 8 `uint8` array. Without any loop produce and print: the image flipped upside down; flipped left to right; rotated 90°; brightened by 50 without wrapping (widen and `np.clip`); and thresholded to pure black and white at 128.
+12. Solve `3x + 2y − z = 10`, `2x − 2y + 4z = −2`, `−x + 0.5y − z = 0` with `np.linalg.solve`. Verify by substituting back with `@`, print the determinant and the inverse of the coefficient matrix, and say in a comment what a determinant of zero would have meant.
+
+---
+&lt;div style="text-align:center;color:#666"&gt;&lt;i&gt;End of Lab 07 — FAST NUCES, Karachi Campus&lt;/i&gt;&lt;/div&gt;</pre></article>
+</details></section>
+
+<section class="section cheat-section" data-searchable id="cheat">
+<div class="kicker">Very last-minute revision</div><h2>★ Final Exam Cheat Sheet — NumPy Methods, Syntax & Meaning</h2>
+<p class="lead">Use this section in the final minutes before the exam. It compresses the complete lab into patterns you can recall quickly.</p>
+<div class="exam-strip"><div><b>Shape first</b><code>a.shape</code></div><div><b>Axis 0</b>down rows</div><div><b>Axis 1</b>across columns</div><div><b>Slice</b>view</div><div><b>Mask/fancy</b>copy</div></div>
+
+<div class="cheat-grid">
+<div class="cheat-card"><h3>1 · Import & Display</h3><table><tr><td><code>import numpy as np</code></td><td>Standard alias.</td></tr><tr><td><code>np.__version__</code></td><td>Installed NumPy version.</td></tr><tr><td><code>np.set_printoptions(precision=3, suppress=True)</code></td><td>Notebook uses this for tidy output.</td></tr></table></div>
+<div class="cheat-card"><h3>2 · Array Creation</h3><table><tr><td><code>np.array([1,2,3])</code></td><td>Create ndarray.</td></tr><tr><td><code>np.arange(start, stop, step)</code></td><td>Step sequence; stop excluded.</td></tr><tr><td><code>np.linspace(a,b,n)</code></td><td><code>n</code> evenly spaced values, endpoints included.</td></tr><tr><td><code>np.zeros(shape)</code></td><td>Zeros.</td></tr><tr><td><code>np.ones(shape)</code></td><td>Ones.</td></tr><tr><td><code>np.full(shape, value)</code></td><td>Constant fill.</td></tr><tr><td><code>np.eye(n)</code></td><td>Identity matrix.</td></tr><tr><td><code>np.zeros_like(a)</code></td><td>Zeros with same shape/dtype as <code>a</code>.</td></tr><tr><td><code>np.ones_like(a)</code></td><td>Ones with same shape/dtype.</td></tr></table></div>
+<div class="cheat-card"><h3>3 · Array Anatomy</h3><table><tr><td><code>a.shape</code></td><td>Axis lengths.</td></tr><tr><td><code>a.ndim</code></td><td>Number of axes.</td></tr><tr><td><code>a.size</code></td><td>Total elements.</td></tr><tr><td><code>a.dtype</code></td><td>Element type.</td></tr><tr><td><code>a.itemsize</code></td><td>Bytes per element.</td></tr><tr><td><code>a.nbytes</code></td><td>Total data bytes.</td></tr><tr><td><code>a.astype(np.int16)</code></td><td>Convert dtype.</td></tr></table><p class="tiny">Dtypes appearing in the lab include <code>np.float64</code>, <code>np.float32</code>, <code>np.int8</code>, <code>np.int16</code>, <code>np.uint8</code>.</p></div>
+<div class="cheat-card"><h3>4 · Indexing & Slicing</h3><table><tr><td><code>a[i]</code></td><td>One item/row depending on dimensions.</td></tr><tr><td><code>a[-1]</code></td><td>Last item/row.</td></tr><tr><td><code>a[start:stop:step]</code></td><td>Slice.</td></tr><tr><td><code>a[row, col]</code></td><td>2-D element.</td></tr><tr><td><code>a[:, col]</code></td><td>Whole column.</td></tr><tr><td><code>a[r1:r2, c1:c2]</code></td><td>Rectangular block.</td></tr><tr><td><code>a[::-1]</code></td><td>Reverse first axis.</td></tr></table><p class="memory">Basic slicing → view. Boolean/fancy indexing → copy.</p></div>
+<div class="cheat-card"><h3>5 · Copy / View</h3><table><tr><td><code>s = a[2:5]</code></td><td>View: edits can affect <code>a</code>.</td></tr><tr><td><code>s = a[2:5].copy()</code></td><td>Independent copy.</td></tr><tr><td><code>a.ravel()</code></td><td>1-D view where possible.</td></tr><tr><td><code>a.flatten()</code></td><td>Always copy.</td></tr><tr><td><code>a.T</code></td><td>Transpose view per notebook table.</td></tr><tr><td><code>s.base is a</code></td><td>Demonstrated memory relationship check.</td></tr></table></div>
+<div class="cheat-card"><h3>6 · Masks & Conditions</h3><table><tr><td><code>mask = a &gt;= 50</code></td><td>Boolean mask.</td></tr><tr><td><code>a[mask]</code></td><td>Filter.</td></tr><tr><td><code>(c1) &amp; (c2)</code></td><td>Elementwise AND.</td></tr><tr><td><code>(c1) | (c2)</code></td><td>Elementwise OR.</td></tr><tr><td><code>~mask</code></td><td>Elementwise NOT.</td></tr><tr><td><code>np.any(mask)</code></td><td>At least one True.</td></tr><tr><td><code>np.all(mask)</code></td><td>All True.</td></tr><tr><td><code>a[mask] = x</code></td><td>Conditional assignment.</td></tr><tr><td><code>np.where(c, x, y)</code></td><td>Choose x/y elementwise.</td></tr></table></div>
+<div class="cheat-card"><h3>7 · Fancy Indexing & Ordering</h3><table><tr><td><code>a[[0,2,4]]</code></td><td>Select explicit positions.</td></tr><tr><td><code>a[[0,2],[1,3]]</code></td><td>Select coordinate pairs in 2-D example.</td></tr><tr><td><code>np.argsort(a)</code></td><td>Indices that sort.</td></tr><tr><td><code>np.sort(a)</code></td><td>Sorted copy.</td></tr><tr><td><code>np.where(cond)[0]</code></td><td>Matching positions in shown 1-D pattern.</td></tr></table></div>
+<div class="cheat-card"><h3>8 · Reshape & Rearrange</h3><table><tr><td><code>a.reshape(r,c)</code></td><td>New shape; same element count.</td></tr><tr><td><code>a.reshape(3,-1)</code></td><td>Infer one dimension.</td></tr><tr><td><code>a.T</code></td><td>Transpose.</td></tr><tr><td><code>v[:, np.newaxis]</code></td><td><code>(n,) → (n,1)</code>.</td></tr><tr><td><code>v[np.newaxis,:]</code></td><td><code>(n,) → (1,n)</code>.</td></tr><tr><td><code>np.concatenate([a,b], axis=0)</code></td><td>Join existing axis.</td></tr><tr><td><code>np.vstack([a,b])</code></td><td>Stack vertically.</td></tr><tr><td><code>np.hstack([a,b])</code></td><td>Stack horizontally.</td></tr><tr><td><code>np.stack([a,b])</code></td><td>Create new axis.</td></tr><tr><td><code>np.split(a,n)</code></td><td>Split into pieces.</td></tr></table></div>
+<div class="cheat-card"><h3>9 · Broadcasting</h3><p class="memory">Compare shapes right → left.</p><ol><li>Same length → OK.</li><li>One side is 1 → stretch.</li><li>Otherwise → <code>ValueError</code>.</li></ol><table><tr><td><code>(3,1) + (4,)</code></td><td>→ <code>(3,4)</code></td></tr><tr><td><code>(3,4) + (3,)</code></td><td>Fails: 4 vs 3.</td></tr><tr><td><code>b[:,np.newaxis]</code></td><td>Common repair.</td></tr></table></div>
+<div class="cheat-card"><h3>10 · Ufuncs</h3><table><tr><td><code>np.sqrt(a)</code></td><td>Square root elementwise.</td></tr><tr><td><code>np.exp(a)</code></td><td>Exponential.</td></tr><tr><td><code>np.log(a)</code></td><td>Natural log.</td></tr><tr><td><code>np.abs(a)</code></td><td>Absolute values.</td></tr><tr><td><code>np.maximum(a,b)</code></td><td>Elementwise larger value.</td></tr><tr><td><code>np.round(a,3)</code> / <code>a.round(3)</code></td><td>Round values.</td></tr><tr><td><code>np.clip(a,lo,hi)</code></td><td>Clamp values to range.</td></tr></table></div>
+<div class="cheat-card"><h3>11 · Aggregations & Axis</h3><table><tr><td><code>a.sum()</code></td><td>Total.</td></tr><tr><td><code>a.mean()</code></td><td>Average.</td></tr><tr><td><code>a.min()/a.max()</code></td><td>Extremes.</td></tr><tr><td><code>a.std()/a.var()</code></td><td>Spread.</td></tr><tr><td><code>np.median(a)</code></td><td>Median.</td></tr><tr><td><code>a.sum(axis=0)</code></td><td>One result per column.</td></tr><tr><td><code>a.sum(axis=1)</code></td><td>One result per row.</td></tr><tr><td><code>keepdims=True</code></td><td>Keep reduced axis length 1.</td></tr><tr><td><code>a.argmax()</code></td><td>Flat maximum position.</td></tr><tr><td><code>np.unravel_index(i,a.shape)</code></td><td>Flat index → coordinates.</td></tr><tr><td><code>np.cumsum(a)</code></td><td>Running total.</td></tr></table></div>
+<div class="cheat-card"><h3>12 · Equality / Verification</h3><table><tr><td><code>np.allclose(a,b)</code></td><td>Approximate numeric equality; used repeatedly for verification.</td></tr><tr><td><code>np.array_equal(a,b)</code></td><td>Exact array equality in seed-repeatability example.</td></tr></table></div>
+<div class="cheat-card"><h3>13 · Random Generator</h3><table><tr><td><code>rng=np.random.default_rng(42)</code></td><td>Seeded generator.</td></tr><tr><td><code>rng.integers(1,7,size=5)</code></td><td>Random integers.</td></tr><tr><td><code>rng.random(3)</code></td><td>Uniform [0,1).</td></tr><tr><td><code>rng.normal(loc=70,scale=10,size=4)</code></td><td>Normal distribution.</td></tr><tr><td><code>rng.standard_normal(n)</code></td><td>Standard normal.</td></tr><tr><td><code>rng.choice(values,size=...)</code></td><td>Sample supplied values.</td></tr><tr><td><code>rng.shuffle(a)</code></td><td>In-place shuffle.</td></tr><tr><td><code>rng.permutation(n)</code></td><td>Shuffled copy/permutation.</td></tr></table></div>
+<div class="cheat-card"><h3>14 · Linear Algebra</h3><table><tr><td><code>A * B</code></td><td>Elementwise product.</td></tr><tr><td><code>A @ B</code></td><td>Matrix product.</td></tr><tr><td><code>np.dot(A,B)</code></td><td>Same as <code>@</code> in shown 2-D example.</td></tr><tr><td><code>np.linalg.det(A)</code></td><td>Determinant.</td></tr><tr><td><code>np.linalg.inv(A)</code></td><td>Inverse.</td></tr><tr><td><code>np.linalg.eig(A)</code></td><td>Eigenvalues/eigenvectors.</td></tr><tr><td><code>np.linalg.solve(A,b)</code></td><td>Solve <code>Ax=b</code>.</td></tr></table><p class="memory"><code>(m,n) @ (n,p) → (m,p)</code></p></div>
+<div class="cheat-card"><h3>15 · Standardisation</h3><pre><code># per column
+z = (data - data.mean(axis=0)) / data.std(axis=0)
+
+# per row
+z = (data - data.mean(axis=1, keepdims=True)) / data.std(axis=1, keepdims=True)</code></pre><p>Use <code>keepdims=True</code> when the reduced result must broadcast back row-wise.</p></div>
+<div class="cheat-card"><h3>16 · Image / uint8 Safety</h3><pre><code>safe = np.clip(
+    image.astype(np.int16) + 40,
+    0, 255
+).astype(np.uint8)</code></pre><p><b>Memory:</b> widen → calculate → clip → narrow.</p></div>
+<div class="cheat-card"><h3>17 · Performance Timing</h3><pre><code>t0 = time.perf_counter()
+# work here
+elapsed = time.perf_counter() - t0</code></pre><p>Class Task C4 asks for speed-up and <code>np.allclose</code> verification.</p></div>
+<div class="cheat-card"><h3>18 · Text Array I/O</h3><table><tr><td><code>np.savetxt("file.txt", a)</code></td><td>Save numeric array to text; required in C5.</td></tr><tr><td><code>a = np.loadtxt("file.txt")</code></td><td>Load numeric text file.</td></tr><tr><td><code>np.allclose(original, loaded)</code></td><td>Verify round trip.</td></tr></table><p class="tiny">These are required by C5 but not demonstrated in an earlier worked code cell.</p></div>
+<div class="cheat-card"><h3>19 · Task-only Methods</h3><table><tr><td><code>np.nditer(a)</code></td><td>Home Q2 explicitly requires iteration with <code>nditer</code>.</td></tr><tr><td><code>np.rot90(image)</code></td><td>Useful study-support syntax for Home Q11 rotation; not shown in instructor worked cells.</td></tr><tr><td>structured <code>dtype</code></td><td>Home Q7 requires name/height/class fields with appropriate dtypes.</td></tr></table></div>
+<div class="cheat-card"><h3>20 · Biggest Exam Traps</h3><ol><li><code>axis=0</code> vs <code>axis=1</code>.</li><li><code>(n,)</code> is not <code>(n,1)</code>.</li><li>Slice/view vs mask/fancy copy.</li><li><code>&amp;</code>/<code>|</code>/<code>~</code>, not <code>and/or/not</code>.</li><li>Broadcast from the right.</li><li><code>*</code> ≠ <code>@</code>.</li><li>Small integer / <code>uint8</code> overflow.</li><li><code>arange</code> with fractional steps can surprise; prefer <code>linspace</code>.</li><li>Reduced axis disappears unless <code>keepdims=True</code>.</li><li>Seed your random generator for reproducibility.</li></ol></div>
+</div>
+
+<div class="callout exam"><strong>60-second memory map</strong><div><b>Create → inspect shape/dtype → index/mask → reshape/newaxis → broadcast → vectorize/reduce with axis → seed random → use @ for matrix algebra → verify with allclose.</b> If an expression fails, print the shapes first.</div></div>
+<h3>Ultra-short syntax wall</h3>
+<pre><code># CREATE
+np.array(...); np.arange(...); np.linspace(...); np.zeros(...); np.ones(...); np.full(...); np.eye(...)
+
+# INSPECT
+a.shape; a.ndim; a.size; a.dtype; a.itemsize; a.nbytes
+
+# INDEX / FILTER
+a[r,c]; a[:,c]; a[r1:r2,c1:c2]; a[a&gt;50]; a[(a&gt;=50)&amp;(a&lt;85)]; np.where(cond,x,y)
+
+# VIEW / COPY
+a[2:5]        # view
+a.copy()      # copy
+a.ravel()     # view where possible
+a.flatten()   # copy
+
+# SHAPE
+a.reshape(...); a.T; v[:,np.newaxis]; np.concatenate(...); np.stack(...); np.split(...)
+
+# REDUCE / STATS
+a.sum(axis=...); a.mean(axis=...); a.std(axis=...); a.var(); np.median(a); a.argmax(); np.argsort(a)
+
+# RANDOM
+rng=np.random.default_rng(seed); rng.integers(...); rng.random(...); rng.normal(...); rng.choice(...)
+
+# LINALG
+A*B; A@B; np.linalg.det(A); np.linalg.inv(A); np.linalg.eig(A); np.linalg.solve(A,b)
+
+# VERIFY / SAFE NUMERIC WORK
+np.allclose(a,b); np.array_equal(a,b); np.clip(a,lo,hi); a.astype(dtype)</code></pre>
+</section>
+
+<div class="footer">Lab 07 study sheet generated from the uploaded FAST-NUCES notebook · Instructor source fully retained in the transcript.</div>
+</main>
+<script>
+const sections=[...document.querySelectorAll('.section[data-searchable]')];
+const search=document.getElementById('search');
+search?.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();sections.forEach(s=>{s.classList.toggle('hidden-by-search',q && !s.innerText.toLowerCase().includes(q));});});
+document.querySelectorAll('.copy-btn').forEach(btn=>btn.addEventListener('click',async()=>{const code=btn.closest('.code-card').querySelector('pre').innerText;await navigator.clipboard.writeText(code);const old=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=old,1000);}));
+const links=[...document.querySelectorAll('.nav a[href^="#"]')];const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('[id]').forEach(el=>{if(el.classList.contains('section'))obs.observe(el)});
+window.addEventListener('scroll',()=>{const h=document.documentElement;const p=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;document.getElementById('progress').style.width=Math.min(100,p)+'%';});
+document.getElementById('examBtn')?.addEventListener('click',()=>{document.body.classList.toggle('exam-mode');const on=document.body.classList.contains('exam-mode');document.getElementById('examBtn').textContent=on?'Full Notes':'Exam Mode';if(on)location.hash='cheat';});
+</script>
+</body></html>

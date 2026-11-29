@@ -1,0 +1,144 @@
+roll_no,course_code,term,marks,attendance,name,section,semester,city,cgpa,admission_year,course_title,credit_hours,department
+22K-1049,CS-2005,Fall 2026,89.0,76,Zainab Ansari,BAI-3A,3,Karachi,2.45,2022,Database Systems,3,Computer Science
+22K-1224,MT-2001,Fall 2026,92.0,92,Arsalan Khan,BAI-3A,3,Karachi,3.29,2022,Linear Algebra,3,Mathematics
+22K-1175,CS-2005,Fall 2026,60.0,76,Hira Hashmi,BAI-3A,3,Karachi,2.91,2022,Database Systems,3,Computer Science
+22K-1000,CS-2005,Fall 2026,81.0,52,Ali Khan,BAI-3A,3,Islamabad,4.0,2022,Database Systems,3,Computer Science
+22K-1112,AL-2002,Fall 2026,44.0,68,Faizan Khan,BAI-3A,3,Karachi,3.31,2022,Artificial Intelligence,3,AI & DS
+22K-1098,EE-2001,Fall 2026,65.0,71,Rizwan Nawaz,BAI-3C,1,Karachi,2.26,2023,Digital Logic Design,4,Electrical Engineering
+22K-1238,CS-2005,Fall 2026,71.0,89,Zohaib Shaikh,BAI-3A,3,Karachi,3.34,2022,Database Systems,3,Computer Science
+22K-1224,AL-2001,Fall 2026,66.0,98,Arsalan Khan,BAI-3A,3,Karachi,3.29,2022,Programming for AI,4,AI & DS
+22K-1035,MT-2001,Fall 2026,94.0,67,Ayesha Qureshi,BAI-3A,3,Karachi,3.24,2022,Linear Algebra,3,Mathematics
+22K-1245,SS-2001,Fall 2026,65.0,67,Mehwish Siddiqui,BAI-3A,3,Karachi,2.94,2022,Technical Writing,2,Humanities
+22K-1252,CS-2001,Fall 2026,57.0,65,Fahad Malik,BAI-3B,1,Karachi,2.51,2023,Data Structures,4,Computer Science
+22K-1119,CS-3001,Fall 2026,65.0,78,Komal Ahmed,BAI-3B,3,Lahore,2.94,2022,Operating Systems,3,Computer Science
+22K-1056,SS-2001,Fall 2026,54.0,86,Omar Rizvi,BAI-3A,3,Karachi,3.15,2022,Technical Writing,2,Humanities
+22K-1238,AL-2002,Fall 2026,62.0,75,Zohaib Shaikh,BAI-3A,3,Karachi,3.34,2022,Artificial Intelligence,3,AI & DS
+22K-1140,CS-3001,Fall 2026,76.0,94,Danish Malik,BAI-3C,1,Karachi,3.47,2023,Operating Systems,3,Computer Science
+22K-1259,CS-2005,Fall 2026,68.0,82,Anum Qureshi,BAI-3B,3,Karachi,3.42,2022,Database Systems,3,Computer Science
+22K-1098,CS-2005,Fall 2026,69.0,74,Rizwan Nawaz,BAI-3C,1,Karachi,2.26,2023,Database Systems,3,Computer Science
+22K-1140,CS-2001,Fall 2026,77.0,82,Danish Malik,BAI-3C,1,Karachi,3.47,2023,Data Structures,4,Computer Science
+22K-1084,AL-2001,Fall 2026,50.0,79,Taha Farooq,BAI-3A,3,Lahore,2.68,2022,Programming for AI,4,AI & DS
+22K-1049,CS-3001,Fall 2026,98.0,72,Zainab Ansari,BAI-3A,3,Karachi,2.45,2022,Operating Systems,3,Computer Science
+22K-1000,SS-2001,Fall 2026,48.0,95,Ali Khan,BAI-3A,3,Islamabad,4.0,2022,Technical Writing,2,Humanities
+22K-1203,CS-2005,Fall 2026,77.0,78,Nida Javed,BAI-3B,3,Quetta,2.94,2022,Database Systems,3,Computer Science
+22K-1266,AL-2002,Fall 2026,66.0,72,Tariq Baig,BAI-3C,3,Karachi,3.89,2022,Artificial Intelligence,3,AI & DS
+22K-1161,CS-2005,Fall 2026,83.0,85,Sana Ansari,BAI-3A,3,Karachi,2.72,2022,Database Systems,3,Computer Science
+22K-1084,CS-3001,Fall 2026,45.0,80,Taha Farooq,BAI-3A,3,Lahore,2.68,2022,Operating Systems,3,Computer Science
+22K-1000,EE-2001,Fall 2026,65.0,87,Ali Khan,BAI-3A,3,Islamabad,4.0,2022,Digital Logic Design,4,Electrical Engineering
+22K-1077,EE-2001,Fall 2026,87.0,89,Noor Abbasi,BAI-3A,3,Karachi,2.06,2022,Digital Logic Design,4,Electrical Engineering
+22K-1000,CS-3001,Fall 2026,73.0,83,Ali Khan,BAI-3A,3,Islamabad,4.0,2022,Operating Systems,3,Computer Science
+22K-1021,CS-2001,Fall 2026,91.0,87,Hina Siddiqui,BAI-3C,3,Karachi,2.69,2022,Data Structures,4,Computer Science
+22K-1203,SS-2001,Fall 2026,44.0,73,Nida Javed,BAI-3B,3,Quetta,2.94,2022,Technical Writing,2,Humanities
+22K-1217,AL-2002,Fall 2026,54.0,91,Sadia Raza,BAI-3A,3,Lahore,3.0,2022,Artificial Intelligence,3,AI & DS
+22K-1014,AL-2001,Fall 2026,66.0,94,Bilal Shaikh,BAI-3A,3,Islamabad,3.64,2022,Programming for AI,4,AI & DS
+22K-1035,SS-2001,Fall 2026,54.0,79,Ayesha Qureshi,BAI-3A,3,Karachi,3.24,2022,Technical Writing,2,Humanities
+22K-1056,AL-2002,Fall 2026,55.0,78,Omar Rizvi,BAI-3A,3,Karachi,3.15,2022,Artificial Intelligence,3,AI & DS
+22K-1105,EE-2001,Fall 2026,76.0,84,Amna Raza,BAI-3B,3,Lahore,2.99,2022,Digital Logic Design,4,Electrical Engineering
+22K-1091,CS-2001,Fall 2026,44.0,72,Mariam Javed,BAI-3A,1,Lahore,3.04,2023,Data Structures,4,Computer Science
+22K-1119,MT-2001,Fall 2026,83.0,88,Komal Ahmed,BAI-3B,3,Lahore,2.94,2022,Linear Algebra,3,Mathematics
+22K-1175,SS-2001,Fall 2026,67.0,82,Hira Hashmi,BAI-3A,3,Karachi,2.91,2022,Technical Writing,2,Humanities
+22K-1056,CS-2001,Fall 2026,61.0,86,Omar Rizvi,BAI-3A,3,Karachi,3.15,2022,Data Structures,4,Computer Science
+22K-1189,EE-2001,Fall 2026,73.0,87,Maria Abbasi,BAI-3A,1,Karachi,4.0,2023,Digital Logic Design,4,Electrical Engineering
+22K-1070,AL-2001,Fall 2026,80.0,100,Saad Memon,BAI-3A,1,Karachi,2.83,2023,Programming for AI,4,AI & DS
+22K-1210,AL-2001,Fall 2026,54.0,94,Waleed Nawaz,BAI-3B,3,Lahore,2.46,2022,Programming for AI,4,AI & DS
+22K-1203,AL-2002,Fall 2026,58.0,88,Nida Javed,BAI-3B,3,Quetta,2.94,2022,Artificial Intelligence,3,AI & DS
+22K-1133,EE-2001,Fall 2026,97.0,82,Iqra Siddiqui,BAI-3B,3,Karachi,2.61,2022,Digital Logic Design,4,Electrical Engineering
+22K-1238,MT-2001,Fall 2026,72.0,92,Zohaib Shaikh,BAI-3A,3,Karachi,3.34,2022,Linear Algebra,3,Mathematics
+22K-1070,CS-3001,Fall 2026,93.0,78,Saad Memon,BAI-3A,1,Karachi,2.83,2023,Operating Systems,3,Computer Science
+22K-1133,AL-2002,Fall 2026,66.0,78,Iqra Siddiqui,BAI-3B,3,Karachi,2.61,2022,Artificial Intelligence,3,AI & DS
+22K-1070,CS-2001,Fall 2026,95.0,78,Saad Memon,BAI-3A,1,Karachi,2.83,2023,Data Structures,4,Computer Science
+22K-1182,CS-2005,Fall 2026,66.0,78,Imran Memon,BAI-3A,1,Lahore,2.34,2023,Database Systems,3,Computer Science
+22K-1210,CS-3001,Fall 2026,83.0,78,Waleed Nawaz,BAI-3B,3,Lahore,2.46,2022,Operating Systems,3,Computer Science
+22K-1245,AL-2001,Fall 2026,76.0,70,Mehwish Siddiqui,BAI-3A,3,Karachi,2.94,2022,Programming for AI,4,AI & DS
+22K-1042,SS-2001,Fall 2026,75.0,96,Hamza Baig,BAI-3B,3,Lahore,2.98,2022,Technical Writing,2,Humanities
+22K-1119,AL-2001,Fall 2026,49.0,88,Komal Ahmed,BAI-3B,3,Lahore,2.94,2022,Programming for AI,4,AI & DS
+22K-1007,CS-2005,Fall 2026,65.0,84,Sara Ahmed,BAI-3C,1,Lahore,3.19,2023,Database Systems,3,Computer Science
+22K-1161,AL-2001,Fall 2026,89.0,74,Sana Ansari,BAI-3A,3,Karachi,2.72,2022,Programming for AI,4,AI & DS
+22K-1273,MT-2001,Fall 2026,86.0,96,Bushra Ansari,BAI-3A,3,Islamabad,2.9,2022,Linear Algebra,3,Mathematics
+22K-1112,SS-2001,Fall 2026,78.0,85,Faizan Khan,BAI-3A,3,Karachi,3.31,2022,Technical Writing,2,Humanities
+22K-1133,MT-2001,Fall 2026,65.0,87,Iqra Siddiqui,BAI-3B,3,Karachi,2.61,2022,Linear Algebra,3,Mathematics
+22K-1007,CS-2001,Fall 2026,67.0,85,Sara Ahmed,BAI-3C,1,Lahore,3.19,2023,Data Structures,4,Computer Science
+22K-1266,CS-2005,Fall 2026,50.0,77,Tariq Baig,BAI-3C,3,Karachi,3.89,2022,Database Systems,3,Computer Science
+22K-1154,CS-3001,Fall 2026,89.0,74,Junaid Baig,BAI-3A,3,Unknown,2.78,2022,Operating Systems,3,Computer Science
+22K-1266,MT-2001,Fall 2026,50.0,78,Tariq Baig,BAI-3C,3,Karachi,3.89,2022,Linear Algebra,3,Mathematics
+22K-1189,CS-2005,Fall 2026,74.0,79,Maria Abbasi,BAI-3A,1,Karachi,4.0,2023,Database Systems,3,Computer Science
+22K-1098,MT-2001,Fall 2026,66.0,97,Rizwan Nawaz,BAI-3C,1,Karachi,2.26,2023,Linear Algebra,3,Mathematics
+22K-1021,AL-2001,Fall 2026,51.0,81,Hina Siddiqui,BAI-3C,3,Karachi,2.69,2022,Programming for AI,4,AI & DS
+22K-1140,SS-2001,Fall 2026,62.0,93,Danish Malik,BAI-3C,1,Karachi,3.47,2023,Technical Writing,2,Humanities
+22K-1266,EE-2001,Fall 2026,67.0,78,Tariq Baig,BAI-3C,3,Karachi,3.89,2022,Digital Logic Design,4,Electrical Engineering
+22K-1231,SS-2001,Fall 2026,83.0,97,Laiba Ahmed,BAI-3A,3,Karachi,2.21,2022,Technical Writing,2,Humanities
+22K-1028,AL-2001,Fall 2026,32.0,57,Usman Malik,BAI-3C,3,Karachi,2.94,2022,Programming for AI,4,AI & DS
+22K-1231,CS-2001,Fall 2026,63.0,70,Laiba Ahmed,BAI-3A,3,Karachi,2.21,2022,Data Structures,4,Computer Science
+22K-1217,MT-2001,Fall 2026,77.0,80,Sadia Raza,BAI-3A,3,Lahore,3.0,2022,Linear Algebra,3,Mathematics
+22K-1182,MT-2001,Fall 2026,100.0,89,Imran Memon,BAI-3A,1,Lahore,2.34,2023,Linear Algebra,3,Mathematics
+22K-1126,CS-2005,Fall 2026,77.0,75,Shahid Shaikh,BAI-3B,1,Karachi,2.61,2023,Database Systems,3,Computer Science
+22K-1056,CS-3001,Fall 2026,67.0,97,Omar Rizvi,BAI-3A,3,Karachi,3.15,2022,Operating Systems,3,Computer Science
+22K-1007,SS-2001,Fall 2026,77.0,89,Sara Ahmed,BAI-3C,1,Lahore,3.19,2023,Technical Writing,2,Humanities
+22K-1077,SS-2001,Fall 2026,68.0,77,Noor Abbasi,BAI-3A,3,Karachi,2.06,2022,Technical Writing,2,Humanities
+22K-1063,MT-2001,Fall 2026,62.0,81,Fatima Hashmi,BAI-3B,3,Unknown,2.68,2022,Linear Algebra,3,Mathematics
+22K-1098,CS-3001,Fall 2026,63.0,78,Rizwan Nawaz,BAI-3C,1,Karachi,2.26,2023,Operating Systems,3,Computer Science
+22K-1175,CS-2001,Fall 2026,57.0,100,Hira Hashmi,BAI-3A,3,Karachi,2.91,2022,Data Structures,4,Computer Science
+22K-1147,CS-2005,Fall 2026,64.0,100,Rabia Qureshi,BAI-3A,3,Karachi,2.11,2022,Database Systems,3,Computer Science
+22K-1063,AL-2001,Fall 2026,62.0,95,Fatima Hashmi,BAI-3B,3,Unknown,2.68,2022,Programming for AI,4,AI & DS
+22K-1119,CS-2001,Fall 2026,63.0,70,Komal Ahmed,BAI-3B,3,Lahore,2.94,2022,Data Structures,4,Computer Science
+22K-1210,AL-2002,Fall 2026,64.0,94,Waleed Nawaz,BAI-3B,3,Lahore,2.46,2022,Artificial Intelligence,3,AI & DS
+22K-1259,MT-2001,Fall 2026,42.0,92,Anum Qureshi,BAI-3B,3,Karachi,3.42,2022,Linear Algebra,3,Mathematics
+22K-1161,MT-2001,Fall 2026,77.0,87,Sana Ansari,BAI-3A,3,Karachi,2.72,2022,Linear Algebra,3,Mathematics
+22K-1063,SS-2001,Fall 2026,60.0,81,Fatima Hashmi,BAI-3B,3,Unknown,2.68,2022,Technical Writing,2,Humanities
+22K-1063,EE-2001,Fall 2026,72.0,95,Fatima Hashmi,BAI-3B,3,Unknown,2.68,2022,Digital Logic Design,4,Electrical Engineering
+22K-1000,AL-2001,Fall 2026,92.0,92,Ali Khan,BAI-3A,3,Islamabad,4.0,2022,Programming for AI,4,AI & DS
+22K-1259,EE-2001,Fall 2026,66.0,82,Anum Qureshi,BAI-3B,3,Karachi,3.42,2022,Digital Logic Design,4,Electrical Engineering
+22K-1007,AL-2001,Fall 2026,52.0,83,Sara Ahmed,BAI-3C,1,Lahore,3.19,2023,Programming for AI,4,AI & DS
+22K-1112,MT-2001,Fall 2026,68.0,86,Faizan Khan,BAI-3A,3,Karachi,3.31,2022,Linear Algebra,3,Mathematics
+22K-1014,CS-2001,Fall 2026,61.0,78,Bilal Shaikh,BAI-3A,3,Islamabad,3.64,2022,Data Structures,4,Computer Science
+22K-1084,CS-2001,Fall 2026,79.0,68,Taha Farooq,BAI-3A,3,Lahore,2.68,2022,Data Structures,4,Computer Science
+22K-1175,MT-2001,Fall 2026,85.0,87,Hira Hashmi,BAI-3A,3,Karachi,2.91,2022,Linear Algebra,3,Mathematics
+22K-1049,AL-2002,Fall 2026,66.0,83,Zainab Ansari,BAI-3A,3,Karachi,2.45,2022,Artificial Intelligence,3,AI & DS
+22K-1259,AL-2001,Fall 2026,71.0,92,Anum Qureshi,BAI-3B,3,Karachi,3.42,2022,Programming for AI,4,AI & DS
+22K-1126,EE-2001,Fall 2026,80.0,100,Shahid Shaikh,BAI-3B,1,Karachi,2.61,2023,Digital Logic Design,4,Electrical Engineering
+22K-1035,AL-2001,Fall 2026,72.0,96,Ayesha Qureshi,BAI-3A,3,Karachi,3.24,2022,Programming for AI,4,AI & DS
+22K-1077,CS-2005,Fall 2026,41.0,87,Noor Abbasi,BAI-3A,3,Karachi,2.06,2022,Database Systems,3,Computer Science
+22K-1028,SS-2001,Fall 2026,78.0,81,Usman Malik,BAI-3C,3,Karachi,2.94,2022,Technical Writing,2,Humanities
+22K-1056,AL-2001,Fall 2026,55.0,79,Omar Rizvi,BAI-3A,3,Karachi,3.15,2022,Programming for AI,4,AI & DS
+22K-1154,MT-2001,Fall 2026,78.0,77,Junaid Baig,BAI-3A,3,Unknown,2.78,2022,Linear Algebra,3,Mathematics
+22K-1112,EE-2001,Fall 2026,67.0,89,Faizan Khan,BAI-3A,3,Karachi,3.31,2022,Digital Logic Design,4,Electrical Engineering
+22K-1210,SS-2001,Fall 2026,81.0,88,Waleed Nawaz,BAI-3B,3,Lahore,2.46,2022,Technical Writing,2,Humanities
+22K-1168,EE-2001,Fall 2026,82.0,87,Kashif Rizvi,BAI-3A,1,Karachi,3.03,2023,Digital Logic Design,4,Electrical Engineering
+22K-1168,CS-2001,Fall 2026,77.0,70,Kashif Rizvi,BAI-3A,1,Karachi,3.03,2023,Data Structures,4,Computer Science
+22K-1021,AL-2002,Fall 2026,75.0,99,Hina Siddiqui,BAI-3C,3,Karachi,2.69,2022,Artificial Intelligence,3,AI & DS
+22K-1196,AL-2001,Fall 2026,58.0,79,Asad Farooq,BAI-3B,1,Karachi,3.05,2023,Programming for AI,4,AI & DS
+22K-1147,AL-2001,Fall 2026,73.0,95,Rabia Qureshi,BAI-3A,3,Karachi,2.11,2022,Programming for AI,4,AI & DS
+22K-1196,CS-3001,Fall 2026,55.0,89,Asad Farooq,BAI-3B,1,Karachi,3.05,2023,Operating Systems,3,Computer Science
+22K-1182,EE-2001,Fall 2026,74.0,95,Imran Memon,BAI-3A,1,Lahore,2.34,2023,Digital Logic Design,4,Electrical Engineering
+22K-1238,SS-2001,Fall 2026,77.0,82,Zohaib Shaikh,BAI-3A,3,Karachi,3.34,2022,Technical Writing,2,Humanities
+22K-1273,CS-2001,Fall 2026,53.0,97,Bushra Ansari,BAI-3A,3,Islamabad,2.9,2022,Data Structures,4,Computer Science
+22K-1112,CS-3001,Fall 2026,94.0,69,Faizan Khan,BAI-3A,3,Karachi,3.31,2022,Operating Systems,3,Computer Science
+22K-1042,CS-2005,Fall 2026,80.0,88,Hamza Baig,BAI-3B,3,Lahore,2.98,2022,Database Systems,3,Computer Science
+22K-1070,CS-2005,Fall 2026,64.0,82,Saad Memon,BAI-3A,1,Karachi,2.83,2023,Database Systems,3,Computer Science
+22K-1273,CS-2005,Fall 2026,62.0,80,Bushra Ansari,BAI-3A,3,Islamabad,2.9,2022,Database Systems,3,Computer Science
+22K-1126,CS-3001,Fall 2026,64.0,95,Shahid Shaikh,BAI-3B,1,Karachi,2.61,2023,Operating Systems,3,Computer Science
+22K-1091,CS-3001,Fall 2026,69.0,75,Mariam Javed,BAI-3A,1,Lahore,3.04,2023,Operating Systems,3,Computer Science
+22K-1091,EE-2001,Fall 2026,53.0,75,Mariam Javed,BAI-3A,1,Lahore,3.04,2023,Digital Logic Design,4,Electrical Engineering
+22K-1007,CS-3001,Fall 2026,59.0,94,Sara Ahmed,BAI-3C,1,Lahore,3.19,2023,Operating Systems,3,Computer Science
+22K-1252,CS-3001,Fall 2026,71.0,92,Fahad Malik,BAI-3B,1,Karachi,2.51,2023,Operating Systems,3,Computer Science
+22K-1189,CS-3001,Fall 2026,80.0,87,Maria Abbasi,BAI-3A,1,Karachi,4.0,2023,Operating Systems,3,Computer Science
+22K-1021,CS-2005,Fall 2026,63.0,65,Hina Siddiqui,BAI-3C,3,Karachi,2.69,2022,Database Systems,3,Computer Science
+22K-1028,CS-2001,Fall 2026,73.0,73,Usman Malik,BAI-3C,3,Karachi,2.94,2022,Data Structures,4,Computer Science
+22K-1105,CS-2005,Fall 2026,45.0,79,Amna Raza,BAI-3B,3,Lahore,2.99,2022,Database Systems,3,Computer Science
+22K-1175,AL-2001,Fall 2026,61.0,76,Hira Hashmi,BAI-3A,3,Karachi,2.91,2022,Programming for AI,4,AI & DS
+22K-1168,SS-2001,Fall 2026,62.0,83,Kashif Rizvi,BAI-3A,1,Karachi,3.03,2023,Technical Writing,2,Humanities
+22K-1105,MT-2001,Fall 2026,83.0,89,Amna Raza,BAI-3B,3,Lahore,2.99,2022,Linear Algebra,3,Mathematics
+22K-1252,AL-2001,Fall 2026,45.0,95,Fahad Malik,BAI-3B,1,Karachi,2.51,2023,Programming for AI,4,AI & DS
+22K-1014,EE-2001,Fall 2026,93.0,80,Bilal Shaikh,BAI-3A,3,Islamabad,3.64,2022,Digital Logic Design,4,Electrical Engineering
+22K-1196,SS-2001,Fall 2026,59.0,94,Asad Farooq,BAI-3B,1,Karachi,3.05,2023,Technical Writing,2,Humanities
+22K-1210,CS-2001,Fall 2026,69.0,82,Waleed Nawaz,BAI-3B,3,Lahore,2.46,2022,Data Structures,4,Computer Science
+22K-1105,AL-2002,Fall 2026,60.0,91,Amna Raza,BAI-3B,3,Lahore,2.99,2022,Artificial Intelligence,3,AI & DS
+22K-1154,EE-2001,Fall 2026,64.0,84,Junaid Baig,BAI-3A,3,Unknown,2.78,2022,Digital Logic Design,4,Electrical Engineering
+22K-1196,EE-2001,Fall 2026,65.0,97,Asad Farooq,BAI-3B,1,Karachi,3.05,2023,Digital Logic Design,4,Electrical Engineering
+22K-1084,MT-2001,Fall 2026,58.0,77,Taha Farooq,BAI-3A,3,Lahore,2.68,2022,Linear Algebra,3,Mathematics
+22K-1189,SS-2001,Fall 2026,67.0,95,Maria Abbasi,BAI-3A,1,Karachi,4.0,2023,Technical Writing,2,Humanities
+22K-1147,AL-2002,Fall 2026,80.0,90,Rabia Qureshi,BAI-3A,3,Karachi,2.11,2022,Artificial Intelligence,3,AI & DS
+22K-1245,CS-2001,Fall 2026,61.0,88,Mehwish Siddiqui,BAI-3A,3,Karachi,2.94,2022,Data Structures,4,Computer Science
+22K-1238,CS-2001,Fall 2026,71.0,71,Zohaib Shaikh,BAI-3A,3,Karachi,3.34,2022,Data Structures,4,Computer Science
+22K-1189,AL-2002,Fall 2026,69.0,91,Maria Abbasi,BAI-3A,1,Karachi,4.0,2023,Artificial Intelligence,3,AI & DS
+22K-1147,CS-2001,Fall 2026,32.0,65,Rabia Qureshi,BAI-3A,3,Karachi,2.11,2022,Data Structures,4,Computer Science
